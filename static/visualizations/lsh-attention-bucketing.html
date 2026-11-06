@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSH Bucketing in Reformer</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1c1c1c;
+      --border: rgba(255,255,255,0.12);
+      --text: #ffffff;
+      --muted: #d0d0d0;
+      --orange: #ffa500;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(62,208,240,0.14), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(255,165,0,0.12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Pro', serif;
+    }
+    .app {
+      height: 100vh;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; max-width: 820px; }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.045);
+    }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.23); transform: translateY(-1px); }
+    .btn[aria-pressed="true"] { background: rgba(255,165,0,0.28); border-color: var(--orange); }
+    select {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .lbl { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .spacer { flex: 1; }
+    .steps { display: flex; gap: 5px; }
+    .pip { width: 22px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.15); transition: background 200ms ease; }
+    .pip.on { background: var(--orange); }
+    .stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 10px;
+    }
+    .card {
+      min-height: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(35,35,35,0.92);
+      overflow: hidden;
+      position: relative;
+    }
+    .card h2 { margin: 0; font-style: italic; font-size: 19px; }
+    .circle-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+    .circle-title {
+      position: absolute; left: 12px; top: 10px; z-index: 2;
+      color: #d0d0d0; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .right { padding: 12px; display: grid; grid-template-rows: auto auto minmax(90px, 1fr) auto; gap: 10px; }
+    .caption { margin: 0; font-size: 16px; line-height: 1.45; color: #ececec; min-height: 4.4em; }
+    .strip-wrap { position: relative; min-height: 0; border-radius: 10px; background: #171717; border: 1px solid rgba(255,255,255,0.08); }
+    .strip-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .metric { padding: 8px; border-radius: 10px; background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.08); }
+    .metric .k { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .metric .v { margin-top: 3px; font-family: 'JetBrains Mono', monospace; font-size: clamp(13px, 1.6vw, 18px); font-weight: 700; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .sw { display: inline-flex; align-items: center; gap: 6px; }
+    .ln { width: 18px; height: 0; border-top: 2px solid; display: inline-block; }
+    @media (max-width: 640px) {
+      body { overflow: auto; height: auto; }
+      .app { height: auto; min-height: 100vh; padding: 12px; }
+      .stage { grid-template-columns: 1fr; }
+      .circle-card { height: 360px; }
+      .strip-wrap { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Locality-sensitive hashing: find the big scores without computing them</h1>
+      <div class="subtitle">Each dot is one token's shared query/key vector, drawn in 2D. Only its direction matters for the hash. Click any dot to make it the query. Step through one round of hashing, the sort into chunks, and a second round that catches some of what the first one missed.</div>
+    </header>
+
+    <div class="controls">
+      <button class="btn" id="playBtn" aria-pressed="false">▶ Play</button>
+      <button class="btn" id="stepBtn">Step ›</button>
+      <button class="btn" id="resetBtn">↺ Reset</button>
+      <button class="btn" id="rehashBtn">New random rotation</button>
+      <span class="lbl">buckets</span>
+      <select id="bucketSel" aria-label="Number of buckets">
+        <option value="4">4</option>
+        <option value="6" selected>6</option>
+        <option value="8">8</option>
+      </select>
+      <span class="spacer"></span>
+      <div class="steps" id="pips"></div>
+    </div>
+
+    <section class="stage">
+      <article class="card circle-card">
+        <div class="circle-title" id="circleTitle">vector space</div>
+        <canvas id="circle" aria-label="Token vectors and hash buckets"></canvas>
+      </article>
+      <article class="card right">
+        <h2 id="stepTitle">1 · Tokens as vectors</h2>
+        <p class="caption" id="caption"></p>
+        <div class="strip-wrap"><canvas id="strip" aria-label="Token sequence sorted by bucket"></canvas></div>
+        <div class="metrics">
+          <div class="metric"><div class="k">pairs scored</div><div class="v" id="mPairs">–</div></div>
+          <div class="metric"><div class="k">query's top-3 found</div><div class="v" id="mQuery">–</div></div>
+          <div class="metric"><div class="k">avg top-3 recall</div><div class="v" id="mAvg">–</div></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="legend">
+      <span class="sw"><span class="ln" style="border-color:#ffffff"></span>attends (same bucket)</span>
+      <span class="sw"><span class="ln" style="border-color:#ff60ad;border-top-style:dashed"></span>true top-3 neighbour missed</span>
+      <span class="sw"><span class="ln" style="border-color:#ffe066"></span>recovered by round 2</span>
+      <span class="sw"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #ffd591"></span>true top-3 by dot product</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const T = 20;
+      const CHUNK = 4;
+      const COLORS = ['#3ed0f0', '#ffa500', '#ff60ad', '#b0f580', '#b69cff', '#ffe066', '#7ef0c8', '#ff9a6b'];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function rng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6D2B79F5) >>> 0;
+          let t = s;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const r0 = rng(42);
+      const centres = [0.3, 1.5, 2.6, 3.9, 5.2];
+      const tokens = Array.from({ length: T }, (_, i) => {
+        const c = centres[i % centres.length];
+        const ang = c + (r0() - 0.5) * 0.9;
+        return { ang, rad: 0.72 + r0() * 0.26 };
+      });
+      const seqOrder = Array.from({ length: T }, (_, i) => i);
+      for (let i = T - 1; i > 0; i--) {
+        const j = Math.floor(r0() * (i + 1));
+        [seqOrder[i], seqOrder[j]] = [seqOrder[j], seqOrder[i]];
+      }
+      const seqPos = new Array(T);
+      seqOrder.forEach((tok, p) => { seqPos[tok] = p; });
+
+      function cosSim(a, b) { return Math.cos(tokens[a].ang - tokens[b].ang); }
+      const top3 = tokens.map((_, i) =>
+        Array.from({ length: T }, (_, j) => j).filter(j => j !== i)
+          .sort((a, b) => cosSim(i, b) - cosSim(i, a)).slice(0, 3));
+
+      let nb = 6;
+      let rot = { a: 0.4, b: 2.1 };
+      let rr = rng(7);
+      function newRotations() { rot = { a: rr() * Math.PI * 2, b: rr() * Math.PI * 2 }; }
+
+      function bucketOf(ang, theta) {
+        const step = (Math.PI * 2) / nb;
+        let rel = ang - theta + step / 2;
+        rel = ((rel % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        return Math.floor(rel / step);
+      }
+      function buckets(theta) { return tokens.map(t => bucketOf(t.ang, theta)); }
+
+      function sortedPositions(b) {
+        const idx = Array.from({ length: T }, (_, i) => i).sort((x, y) => b[x] - b[y] || seqPos[x] - seqPos[y]);
+        const pos = new Array(T);
+        idx.forEach((tok, p) => { pos[tok] = p; });
+        return pos;
+      }
+
+      const state = {
+        step: 0,
+        theta: 0,
+        wedgeA: 0,
+        colorT: 0,
+        sortFrom: seqPos.slice(),
+        sortTo: seqPos.slice(),
+        sortT: 0,
+        linkT: 0,
+        round2T: 0,
+        query: 0
+      };
+      let b1 = buckets(rot.a), b2 = buckets(rot.b);
+      let pos1 = sortedPositions(b1), pos2 = sortedPositions(b2);
+
+      const steps = [
+        { title: '1 · Tokens as vectors', text: 'Each token has one vector that serves as both its query and its key. The ringed dots are the query\'s true top-3 neighbours: the keys with the largest dot products, which would get most of the softmax weight.' },
+        { title: '2 · Random rotation', text: 'Pick a random rotation and split the space into equal angular sectors. In Reformer this is h(x) = argmax([xR ; −xR]) with a random matrix R. Vectors pointing in similar directions usually land in the same sector.' },
+        { title: '3 · Bucket', text: 'Each token gets the label of its sector. No scores have been computed yet. Hashing costs O(N), one small projection per token.' },
+        { title: '4 · Sort and chunk', text: 'Sort the sequence by bucket so tokens from the same bucket sit next to each other, then cut it into equal chunks. This is the O(N log N) step. Each chunk can now attend as one small dense block.' },
+        { title: '5 · Attend within the bucket', text: 'The query scores only tokens in its own bucket. Most of the softmax weight is usually there. A neighbour just across a sector boundary is missed, and the model cannot see it at all.' },
+        { title: '6 · Second hash round', text: 'Hash again with a different random rotation and attend over the union of both buckets. Neighbours split by the first boundary are often together this time. More rounds give better recall at proportionally higher cost.' }
+      ];
+
+      const pips = document.getElementById('pips');
+      steps.forEach(() => { const p = document.createElement('span'); p.className = 'pip'; pips.appendChild(p); });
+
+      const circle = document.getElementById('circle');
+      const cctx = circle.getContext('2d');
+      const strip = document.getElementById('strip');
+      const sctx = strip.getContext('2d');
+
+      function fit(canvas, ctx) {
+        const r = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.round(r.width * dpr));
+        canvas.height = Math.max(1, Math.round(r.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: r.width, h: r.height };
+      }
+      function hexA(hex, a) {
+        const v = parseInt(hex.slice(1), 16);
+        return `rgba(${(v >> 16) & 255},${(v >> 8) & 255},${v & 255},${a})`;
+      }
+      function mix(c1, c2, t) {
+        const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+        const ch = s => Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t);
+        return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+      }
+
+      function currentBuckets() { return state.round2T > 0.5 ? b2 : b1; }
+
+      function attendSet(q) {
+        const s1 = new Set(), s2 = new Set();
+        for (let j = 0; j < T; j++) {
+          if (j === q) continue;
+          if (b1[j] === b1[q]) s1.add(j);
+          if (b2[j] === b2[q]) s2.add(j);
+        }
+        return { s1, s2 };
+      }
+
+      function circleGeom() {
+        const r = circle.getBoundingClientRect();
+        const R = Math.min(r.width, r.height) * 0.4;
+        return { cx: r.width / 2, cy: r.height / 2 + 8, R };
+      }
+      function ptOf(i) {
+        const { cx, cy, R } = circleGeom();
+        const t = tokens[i];
+        return { x: cx + Math.cos(t.ang) * R * t.rad, y: cy - Math.sin(t.ang) * R * t.rad };
+      }
+
+      function drawCircle() {
+        const { w, h } = fit(circle, cctx);
+        const ctx = cctx;
+        ctx.clearRect(0, 0, w, h);
+        const { cx, cy, R } = circleGeom();
+        const stepA = (Math.PI * 2) / nb;
+        const bk = currentBuckets();
+
+        if (state.wedgeA > 0) {
+          for (let k = 0; k < nb; k++) {
+            const mid = state.theta + k * stepA;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, R * 1.12, -(mid + stepA / 2), -(mid - stepA / 2));
+            ctx.closePath();
+            ctx.fillStyle = hexA(COLORS[k % COLORS.length], 0.10 * state.wedgeA * Math.max(0.35, state.colorT));
+            ctx.fill();
+            ctx.strokeStyle = `rgba(255,255,255,${0.28 * state.wedgeA})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(mid + stepA / 2) * R * 1.12, cy - Math.sin(mid + stepA / 2) * R * 1.12);
+            ctx.stroke();
+          }
+          ctx.save();
+          ctx.globalAlpha = state.wedgeA;
+          ctx.strokeStyle = '#ffd591';
+          ctx.lineWidth = 2;
+          const ax = state.theta;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(ax) * R * 1.2, cy - Math.sin(ax) * R * 1.2);
+          ctx.stroke();
+          ctx.fillStyle = '#ffd591';
+          ctx.font = '700 10px JetBrains Mono, monospace';
+          ctx.fillText(state.round2T > 0.5 ? 'rotation 2' : 'rotation 1', cx + Math.cos(ax) * R * 1.24 - 20, cy - Math.sin(ax) * R * 1.24);
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.setLineDash([3, 5]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const q = state.query;
+        const qp = ptOf(q);
+        const { s1, s2 } = attendSet(q);
+
+        if (state.linkT > 0) {
+          for (let j = 0; j < T; j++) {
+            if (j === q) continue;
+            const p = ptOf(j);
+            const inR1 = s1.has(j);
+            const inR2 = s2.has(j) && !inR1;
+            const isTop = top3[q].includes(j);
+            let color = null, dash = [], alpha = state.linkT;
+            if (inR1) color = '#ffffff';
+            else if (inR2 && state.round2T > 0) { color = '#ffe066'; alpha = state.round2T; }
+            else if (isTop) { color = '#ff60ad'; dash = [5, 4]; }
+            if (!color) continue;
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.9;
+            ctx.strokeStyle = color;
+            ctx.setLineDash(dash);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(qp.x, qp.y);
+            ctx.lineTo(qp.x + (p.x - qp.x) * Math.min(1, alpha * 1.2), qp.y + (p.y - qp.y) * Math.min(1, alpha * 1.2));
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        for (let i = 0; i < T; i++) {
+          const p = ptOf(i);
+          const base = '#8c8c8c';
+          const col = mix(base, COLORS[bk[i] % COLORS.length], state.colorT);
+          ctx.save();
+          ctx.globalAlpha = 0.35;
+          ctx.strokeStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ctx.restore();
+
+          if (top3[q].includes(i)) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 11, 0, Math.PI * 2);
+            ctx.strokeStyle = '#ffd591';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, i === q ? 9 : 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          if (i === q) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#e8e8e8';
+          ctx.font = '400 10px JetBrains Mono, monospace';
+          const lx = cx + Math.cos(tokens[i].ang) * R * (tokens[i].rad + 0.13);
+          const ly = cy - Math.sin(tokens[i].ang) * R * (tokens[i].rad + 0.13);
+          ctx.textAlign = 'center';
+          ctx.fillText(`t${seqPos[i] + 1}`, lx, ly + 3);
+        }
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 11px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`query = t${seqPos[q] + 1}`, qp.x, qp.y - 16);
+      }
+
+      function drawStrip() {
+        const { w, h } = fit(strip, sctx);
+        const ctx = sctx;
+        ctx.clearRect(0, 0, w, h);
+        const pad = 12;
+        const cellW = (w - pad * 2) / T;
+        const boxH = Math.min(34, h * 0.32);
+        const y = h / 2 - boxH / 2 + 6;
+        const bk = currentBuckets();
+        const q = state.query;
+
+        ctx.fillStyle = '#bdbdbd';
+        ctx.font = '700 10px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(state.sortT > 0.5 || state.step >= 3 ? 'sequence sorted by bucket, cut into chunks of ' + CHUNK : 'sequence in original order', pad, 16);
+
+        if (state.step >= 3) {
+          const nChunks = Math.ceil(T / CHUNK);
+          for (let c = 0; c < nChunks; c++) {
+            const x0 = pad + c * CHUNK * cellW;
+            ctx.strokeStyle = `rgba(255,213,145,${0.6 * state.sortT})`;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(x0 + 1, y - 8, CHUNK * cellW - 2, boxH + 16);
+            ctx.setLineDash([]);
+            ctx.fillStyle = `rgba(255,213,145,${0.8 * state.sortT})`;
+            ctx.font = '400 9px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(`chunk ${c + 1}`, x0 + CHUNK * cellW / 2, y + boxH + 22);
+          }
+        }
+
+        const { s1, s2 } = attendSet(q);
+        for (let i = 0; i < T; i++) {
+          const p = state.sortFrom[i] + (state.sortTo[i] - state.sortFrom[i]) * state.sortT;
+          const x = pad + p * cellW;
+          const col = mix('#8c8c8c', COLORS[bk[i] % COLORS.length], state.colorT);
+          ctx.beginPath();
+          ctx.roundRect(x + 2, y, cellW - 4, boxH, 6);
+          let fillA = 0.32;
+          if (state.linkT > 0 && (i === q || s1.has(i) || (state.round2T > 0.5 && s2.has(i)))) fillA = 0.75;
+          ctx.fillStyle = col.replace('rgb', 'rgba').replace(')', `,${fillA})`);
+          ctx.fill();
+          if (i === q) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke(); }
+          ctx.fillStyle = '#fff';
+          ctx.font = `700 ${Math.max(8, Math.min(11, cellW * 0.38))}px JetBrains Mono, monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(`t${seqPos[i] + 1}`, x + cellW / 2, y + boxH / 2 + 4);
+        }
+      }
+
+      function pairsFor(b) {
+        const counts = {};
+        b.forEach(x => { counts[x] = (counts[x] || 0) + 1; });
+        return Object.values(counts).reduce((s, c) => s + c * c, 0);
+      }
+      function recall(useR2) {
+        let found = 0;
+        for (let i = 0; i < T; i++) {
+          top3[i].forEach(j => {
+            if (b1[i] === b1[j] || (useR2 && b2[i] === b2[j])) found++;
+          });
+        }
+        return found / (3 * T);
+      }
+
+      function updateMetrics() {
+        const q = state.query;
+        const useR2 = state.step >= 5;
+        const mPairs = document.getElementById('mPairs');
+        const mQuery = document.getElementById('mQuery');
+        const mAvg = document.getElementById('mAvg');
+        if (state.step < 2) {
+          mPairs.textContent = `${T * T} (dense)`;
+          mQuery.textContent = '–';
+          mAvg.textContent = '–';
+          return;
+        }
+        let pairs = pairsFor(b1);
+        if (useR2) {
+          pairs = 0;
+          for (let i = 0; i < T; i++) for (let j = 0; j < T; j++) if (b1[i] === b1[j] || b2[i] === b2[j]) pairs++;
+        }
+        mPairs.textContent = `${pairs} / ${T * T}`;
+        if (state.step < 4) { mQuery.textContent = '–'; mAvg.textContent = '–'; return; }
+        const f = top3[q].filter(j => b1[q] === b1[j] || (useR2 && b2[q] === b2[j])).length;
+        mQuery.textContent = `${f} / 3`;
+        mAvg.textContent = `${Math.round(100 * recall(useR2))}%` + (useR2 ? ` (1 round: ${Math.round(100 * recall(false))}%)` : '');
+        mAvg.style.fontSize = useR2 ? '13px' : '';
+      }
+
+      function redraw() { drawCircle(); drawStrip(); updateMetrics(); }
+
+      function tween(props, dur) {
+        if (reduce) { Object.assign(state, props); redraw(); return null; }
+        return gsap.to(state, Object.assign({}, props, { duration: dur, ease: 'power2.inOut', onUpdate: redraw }));
+      }
+
+      function setStep(k) {
+        state.step = k;
+        document.getElementById('stepTitle').textContent = steps[k].title;
+        document.getElementById('caption').textContent = steps[k].text;
+        [...pips.children].forEach((p, i) => p.classList.toggle('on', i <= k));
+        document.getElementById('circleTitle').textContent = k >= 5 ? 'vector space · round 2' : (k >= 1 ? 'vector space · round 1' : 'vector space');
+        gsap.killTweensOf(state);
+        if (k === 0) {
+          Object.assign(state, { wedgeA: 0, colorT: 0, sortT: 0, linkT: 0, round2T: 0, sortFrom: seqPos.slice(), sortTo: seqPos.slice(), theta: rot.a - 1.2 });
+          redraw();
+        } else if (k === 1) {
+          Object.assign(state, { colorT: 0, linkT: 0, round2T: 0, sortT: 0 });
+          state.theta = rot.a - 1.2;
+          tween({ wedgeA: 1, theta: rot.a }, 1.2);
+        } else if (k === 2) {
+          state.theta = rot.a; state.wedgeA = 1;
+          tween({ colorT: 1 }, 0.8);
+        } else if (k === 3) {
+          Object.assign(state, { colorT: 1, sortFrom: seqPos.slice(), sortTo: pos1.slice(), sortT: 0 });
+          tween({ sortT: 1 }, 1.2);
+        } else if (k === 4) {
+          Object.assign(state, { sortFrom: seqPos.slice(), sortTo: pos1.slice(), sortT: 1, colorT: 1 });
+          tween({ linkT: 1 }, 0.9);
+        } else if (k === 5) {
+          Object.assign(state, { linkT: 1, round2T: 0, sortFrom: pos1.slice(), sortTo: pos2.slice(), sortT: 0 });
+          if (reduce) { Object.assign(state, { theta: rot.b, round2T: 1, sortT: 1 }); redraw(); return; }
+          const tl = gsap.timeline({ onUpdate: redraw });
+          tl.to(state, { theta: rot.b, duration: 1.1, ease: 'power2.inOut', onUpdate: redraw })
+            .to(state, { round2T: 1, duration: 0.6, ease: 'power1.out', onUpdate: redraw })
+            .to(state, { sortT: 1, duration: 1.0, ease: 'power2.inOut', onUpdate: redraw }, '-=0.2');
+        }
+        redraw();
+      }
+
+      let playTimer = null;
+      function stopPlay() {
+        if (playTimer) clearTimeout(playTimer);
+        playTimer = null;
+        const b = document.getElementById('playBtn');
+        b.textContent = '▶ Play';
+        b.setAttribute('aria-pressed', 'false');
+      }
+      function playNext() {
+        if (state.step >= steps.length - 1) { stopPlay(); return; }
+        setStep(state.step + 1);
+        playTimer = setTimeout(playNext, state.step === 5 ? 3200 : 2600);
+      }
+
+      document.getElementById('playBtn').addEventListener('click', () => {
+        if (playTimer) { stopPlay(); return; }
+        const b = document.getElementById('playBtn');
+        b.textContent = '❚❚ Pause';
+        b.setAttribute('aria-pressed', 'true');
+        if (state.step >= steps.length - 1) setStep(0);
+        playTimer = setTimeout(playNext, 600);
+      });
+      document.getElementById('stepBtn').addEventListener('click', () => {
+        stopPlay();
+        setStep(state.step >= steps.length - 1 ? 0 : state.step + 1);
+      });
+      document.getElementById('resetBtn').addEventListener('click', () => { stopPlay(); setStep(0); });
+
+      function rehash() {
+        b1 = buckets(rot.a); b2 = buckets(rot.b);
+        pos1 = sortedPositions(b1); pos2 = sortedPositions(b2);
+      }
+      document.getElementById('rehashBtn').addEventListener('click', () => {
+        stopPlay();
+        newRotations();
+        rehash();
+        setStep(Math.max(1, Math.min(state.step, 4)));
+      });
+      document.getElementById('bucketSel').addEventListener('change', e => {
+        nb = Number(e.target.value);
+        rehash();
+        setStep(state.step);
+      });
+
+      circle.addEventListener('click', e => {
+        const r = circle.getBoundingClientRect();
+        const mx = e.clientX - r.left, my = e.clientY - r.top;
+        let best = -1, bd = 1e9;
+        for (let i = 0; i < T; i++) {
+          const p = ptOf(i);
+          const dd = (p.x - mx) ** 2 + (p.y - my) ** 2;
+          if (dd < bd) { bd = dd; best = i; }
+        }
+        if (best >= 0 && bd < 30 * 30) { state.query = best; redraw(); }
+      });
+      window.addEventListener('resize', redraw);
+
+      // Start on a query whose nearest neighbour sits across a round-1 boundary, so step 5 shows a miss.
+      function pickInterestingQuery() {
+        for (let i = 0; i < T; i++) {
+          const missed = top3[i].some(j => b1[i] !== b1[j]);
+          const recovered = top3[i].some(j => b1[i] !== b1[j] && b2[i] === b2[j]);
+          if (missed && recovered) return i;
+        }
+        for (let i = 0; i < T; i++) if (top3[i].some(j => b1[i] !== b1[j])) return i;
+        return 0;
+      }
+      state.query = pickInterestingQuery();
+      setStep(0);
+    })();
+  </script>
+</body>
+</html>
