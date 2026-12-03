@@ -1,6 +1,6 @@
 ---
 title: "Attention Mechanisms, Part 3: Escaping N² — The Approximation Era"
-date: 2026-10-20
+date: 2026-12-03
 draft: false
 hero: hero.png
 tags: ["deep learning", "attention", "transformers", "efficient transformers"]
@@ -359,7 +359,7 @@ The turning point came from a short paper that proposed no new architecture.
 
 The paper got less attention than the architectures above because it did not make models more capable. What it did was change the question. The problem was never the arithmetic. It was the decision to write the full intermediate matrix to memory.
 
-The [next post](/posts/flash-attention-deep-dive/) picks up from there. FlashAttention takes the same streaming softmax, asks what it costs to move data between GPU main memory and the small, fast on-chip memory, and makes exact attention both faster and linear in memory. That made most of this era unnecessary.
+The next post picks up from there. FlashAttention takes the same streaming softmax, asks what it costs to move data between GPU main memory and the small, fast on-chip memory, and makes exact attention both faster and linear in memory. That made most of this era unnecessary.
 
 ## References
 
