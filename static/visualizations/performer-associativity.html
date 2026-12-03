@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performer matrix associativity trick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text: #0f172a;
+      --muted: #475569;
+      --card-bg: rgba(15, 23, 42, 0.03);
+      --card-border: rgba(15, 23, 42, 0.12);
+      --bad: #db2777;
+      --bad-fill: rgba(219, 39, 119, 0.15);
+      --good: #0284c7;
+      --good-fill: rgba(2, 132, 199, 0.16);
+      --mat-q: rgba(2, 132, 199, 0.18);
+      --mat-k: rgba(217, 119, 6, 0.20);
+      --mat-v: rgba(124, 58, 237, 0.18);
+      --mat-out: rgba(15, 23, 42, 0.10);
+      --stroke-q: #0284c7;
+      --stroke-k: #d97706;
+      --stroke-v: #7c3aed;
+      --stroke-out: #475569;
+      --accent: #0284c7;
+      --pill-bg: rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] {
+      --text: #e8eef6;
+      --muted: #94a3b8;
+      --card-bg: rgba(148, 163, 184, 0.055);
+      --card-border: rgba(148, 163, 184, 0.16);
+      --bad: #ff60ad;
+      --bad-fill: rgba(255, 96, 173, 0.18);
+      --good: #38bdf8;
+      --good-fill: rgba(56, 189, 248, 0.20);
+      --mat-q: rgba(56, 189, 248, 0.20);
+      --mat-k: rgba(251, 191, 36, 0.18);
+      --mat-v: rgba(182, 156, 255, 0.20);
+      --mat-out: rgba(148, 163, 184, 0.16);
+      --stroke-q: #38bdf8;
+      --stroke-k: #fbbf24;
+      --stroke-v: #b69cff;
+      --stroke-out: #94a3b8;
+      --accent: #38bdf8;
+      --pill-bg: rgba(148, 163, 184, 0.12);
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --text: #e8eef6;
+        --muted: #94a3b8;
+        --card-bg: rgba(148, 163, 184, 0.055);
+        --card-border: rgba(148, 163, 184, 0.16);
+        --bad: #ff60ad;
+        --bad-fill: rgba(255, 96, 173, 0.18);
+        --good: #38bdf8;
+        --good-fill: rgba(56, 189, 248, 0.20);
+        --mat-q: rgba(56, 189, 248, 0.20);
+        --mat-k: rgba(251, 191, 36, 0.18);
+        --mat-v: rgba(182, 156, 255, 0.20);
+        --mat-out: rgba(148, 163, 184, 0.16);
+        --stroke-q: #38bdf8;
+        --stroke-k: #fbbf24;
+        --stroke-v: #b69cff;
+        --stroke-out: #94a3b8;
+        --accent: #38bdf8;
+        --pill-bg: rgba(148, 163, 184, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      color: var(--text);
+      font-family: Nunito, Inter, system-ui, sans-serif;
+    }
+    .app {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 12.5px/1 Nunito, system-ui, sans-serif;
+      color: var(--muted);
+    }
+    .slider-wrap strong {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--text);
+      min-width: 48px;
+      display: inline-block;
+    }
+    input[type="range"] {
+      width: 180px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .constants {
+      font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace;
+      color: var(--muted);
+      background: var(--pill-bg);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    .stage {
+      width: 100%;
+      flex: 0 1 auto;
+      aspect-ratio: 640 / 318;
+      max-height: calc(100% - 68px);
+    }
+    svg { display: block; width: 100%; height: 100%; }
+    .readout {
+      margin: 0;
+      color: var(--muted);
+      font: 500 13px/1.4 Nunito, system-ui, sans-serif;
+      flex: 0 0 auto;
+    }
+    .readout strong { color: var(--text); font-weight: 700; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    @media (max-width: 640px) {
+      input[type="range"] { width: 130px; }
+      .readout { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="controls">
+      <label class="slider-wrap" for="nSlider">
+        Sequence length N = <strong id="nVal">8,192</strong>
+        <input id="nSlider" type="range" min="7" max="15" step="1" value="13" aria-label="Sequence length exponent">
+      </label>
+      <span class="constants">one head · r = 256 · d = 64</span>
+    </div>
+    <section class="stage">
+      <svg id="diagram" viewBox="0 0 640 318" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Comparison of matrix multiplication order in Performer attention"></svg>
+    </section>
+    <p class="readout" id="readout"></p>
+  </main>
+
+  <script>
+    const R = 256;
+    const D = 64;
+    let N = 8192;
+
+    function fmtCount(x) {
+      if (x >= 1e9) return `${(x / 1e9).toFixed(x >= 1e10 ? 0 : 1)}B`;
+      if (x >= 1e6) return `${(x / 1e6).toFixed(x >= 1e7 ? 0 : 1)}M`;
+      if (x >= 1e3) return `${(x / 1e3).toFixed(x >= 1e4 ? 0 : 1)}k`;
+      return String(Math.round(x));
+    }
+    function fmtN(n) {
+      return n >= 1024 ? `${n / 1024}k` : String(n);
+    }
+
+    // Smooth visual size for dimension N (128 -> 24px, 32k -> 84px)
+    function visN(n) {
+      const t = (Math.log2(n) - 7) / (15 - 7);
+      return 24 + t * 60;
+    }
+    const visR = 32;
+    const visD = 18;
+
+    function rectBox(x, cy, w, h, fill, stroke, label, dim, emph) {
+      const y = cy - h / 2;
+      const strokeW = emph ? 2.1 : 1.35;
+      const inside = w >= 30 && h >= 24;
+      const lblY = inside ? (emph && h >= 44 ? cy - 6 : cy) : y - 8;
+      const dimY = y + h + 12;
+      const fontSz = emph && w >= 52 ? 11.5 : 9.5;
+      return `
+        <g>
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="5"
+                fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"/>
+          <text class="mono" x="${(x + w / 2).toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle"
+                dominant-baseline="middle" fill="${emph ? stroke : 'var(--text)'}" font-size="${fontSz}" font-weight="700">${label}</text>
+          ${inside && emph && h >= 44 ? `<text class="mono" x="${(x + w / 2).toFixed(1)}" y="${(cy + 10).toFixed(1)}" text-anchor="middle" fill="${stroke}" font-size="9" font-weight="600">${dim}</text>` : ''}
+          ${!(inside && emph && h >= 44) ? `<text class="mono" x="${(x + w / 2).toFixed(1)}" y="${dimY.toFixed(1)}" text-anchor="middle" fill="var(--muted)" font-size="9">${dim}</text>` : ''}
+        </g>
+      `;
+    }
+
+    function op(x, cy, sym) {
+      return `<text class="mono" x="${x.toFixed(1)}" y="${(cy + 1).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="var(--muted)" font-size="14" font-weight="700">${sym}</text>`;
+    }
+
+    function draw() {
+      const svg = document.getElementById("diagram");
+      const nPx = visN(N);
+      const nLbl = fmtN(N);
+
+      const denseOps = 2 * N * N * D;
+      const reordOps = 2 * N * R * D;
+      const ratio = N / R;
+      const bigEntries = N * N;
+      const smallEntries = R * D;
+
+      const row1Y = 88;
+      const row2Y = 248;
+
+      let out = `
+        <rect x="2" y="4" width="636" height="148" rx="11" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1"/>
+        <text class="mono" x="14" y="22" fill="var(--bad)" font-size="10.5" font-weight="700">LEFT-TO-RIGHT: (φ(Q)·φ(K)ᵀ)·V</text>
+        <text class="mono" x="626" y="22" text-anchor="end" fill="var(--bad)" font-size="10" font-weight="700">${fmtCount(bigEntries)} table · ${fmtCount(denseOps)} MACs</text>
+
+        <rect x="2" y="164" width="636" height="148" rx="11" fill="var(--card-bg)" stroke="var(--card-border)" stroke-width="1"/>
+        <text class="mono" x="14" y="182" fill="var(--good)" font-size="10.5" font-weight="700">REORDERED: φ(Q)·(φ(K)ᵀ·V)</text>
+        <text class="mono" x="626" y="182" text-anchor="end" fill="var(--good)" font-size="10" font-weight="700">${fmtCount(smallEntries)} summary · ${fmtCount(reordOps)} MACs</text>
+      `;
+
+      // Row 1 centered horizontally
+      const w1 = visR + 24 + nPx + 42 + nPx + 32 + visD + 32 + visD;
+      let x = (640 - w1) / 2;
+      const b1H = Math.max(nPx, visR) + 28;
+      out += `<rect x="${(x - 8).toFixed(1)}" y="${(row1Y - b1H / 2 + 2).toFixed(1)}" width="${(visR + 24 + nPx + 16).toFixed(1)}" height="${b1H.toFixed(1)}" rx="7" fill="none" stroke="var(--bad)" stroke-width="1.15" stroke-dasharray="4 3" opacity="0.7"/>`;
+      out += rectBox(x, row1Y, visR, nPx, "var(--mat-q)", "var(--stroke-q)", "φ(Q)", `${nLbl}×r`, false);
+      x += visR + 12;
+      out += op(x, row1Y, "×");
+      x += 12;
+      out += rectBox(x, row1Y, nPx, visR, "var(--mat-k)", "var(--stroke-k)", "φ(K)ᵀ", `r×${nLbl}`, false);
+      x += nPx + 24;
+      out += op(x, row1Y, "→");
+      x += 18;
+      out += rectBox(x, row1Y, nPx, nPx, "var(--bad-fill)", "var(--bad)", `${nLbl}×${nLbl}`, "N×N", true);
+      x += nPx + 16;
+      out += op(x, row1Y, "×");
+      x += 16;
+      out += rectBox(x, row1Y, visD, nPx, "var(--mat-v)", "var(--stroke-v)", "V", `${nLbl}×d`, false);
+      x += visD + 16;
+      out += op(x, row1Y, "=");
+      x += 16;
+      out += rectBox(x, row1Y, visD, nPx, "var(--mat-out)", "var(--stroke-out)", "Out", `${nLbl}×d`, false);
+
+      // Row 2 centered horizontally: φ(Q) × (φ(K)ᵀ × V) → φ(Q) × [r×d] = Out
+      const sumW = visR;
+      const sumH = visD + 8;
+      const w2 = visR + 30 + nPx + 24 + visD + 42 + visR + 24 + sumW + 30 + visD;
+      let x2 = (640 - w2) / 2;
+      out += rectBox(x2, row2Y, visR, nPx, "var(--mat-q)", "var(--stroke-q)", "φ(Q)", `${nLbl}×r`, false);
+      x2 += visR + 14;
+      out += op(x2, row2Y, "×");
+      x2 += 16;
+      const b2H = Math.max(nPx, visR) + 34;
+      out += `<rect x="${(x2 - 8).toFixed(1)}" y="${(row2Y - b2H / 2 - 2).toFixed(1)}" width="${(nPx + 24 + visD + 16).toFixed(1)}" height="${b2H.toFixed(1)}" rx="7" fill="none" stroke="var(--good)" stroke-width="1.15" stroke-dasharray="4 3" opacity="0.75"/>`;
+      out += rectBox(x2, row2Y, nPx, visR, "var(--mat-k)", "var(--stroke-k)", "φ(K)ᵀ", `r×${nLbl}`, false);
+      x2 += nPx + 12;
+      out += op(x2, row2Y, "×");
+      x2 += 12;
+      out += rectBox(x2, row2Y, visD, nPx, "var(--mat-v)", "var(--stroke-v)", "V", `${nLbl}×d`, false);
+      x2 += visD + 24;
+      out += op(x2, row2Y, "→");
+      x2 += 18;
+      out += rectBox(x2, row2Y, visR, nPx, "var(--mat-q)", "var(--stroke-q)", "φ(Q)", `${nLbl}×r`, false);
+      x2 += visR + 12;
+      out += op(x2, row2Y, "×");
+      x2 += 12;
+      out += rectBox(x2, row2Y, sumW, sumH, "var(--good-fill)", "var(--good)", "r×d", "fixed!", true);
+      x2 += sumW + 15;
+      out += op(x2, row2Y, "=");
+      x2 += 15;
+      out += rectBox(x2, row2Y, visD, nPx, "var(--mat-out)", "var(--stroke-out)", "Out", `${nLbl}×d`, false);
+
+      svg.innerHTML = out;
+
+      document.getElementById("nVal").textContent = N.toLocaleString();
+      const el = document.getElementById("readout");
+      if (N < R) {
+        el.innerHTML = `At <strong>N = ${N.toLocaleString()}</strong> (&lt; r = ${R}), dense attention is <strong style="color:var(--bad)">${(R / N).toFixed(0)}× cheaper</strong>. Reordering only pays off once N grows well past r.`;
+      } else if (N === R) {
+        el.innerHTML = `At <strong>N = ${N.toLocaleString()}</strong> (= r), both orders do the same work (<strong>break-even</strong>). Slide right to watch the gap open.`;
+      } else {
+        el.innerHTML = `At <strong>N = ${N.toLocaleString()}</strong>, the <strong style="color:var(--bad)">N × N table</strong> holds <strong style="color:var(--bad)">${fmtCount(bigEntries)}</strong> entries while the <strong style="color:var(--good)">r × d summary</strong> stays at <strong style="color:var(--good)">${fmtCount(smallEntries)}</strong> — <strong>${ratio}× fewer</strong> multiply-adds.`;
+      }
+    }
+
+    document.getElementById("nSlider").addEventListener("input", (e) => {
+      N = 2 ** Number(e.target.value);
+      draw();
+    });
+
+    (function syncTheme() {
+      function apply(theme) {
+        if (theme) document.documentElement.setAttribute("data-theme", theme);
+        else document.documentElement.removeAttribute("data-theme");
+      }
+      function readParent() {
+        try { return window.parent.document.documentElement.getAttribute("data-theme"); }
+        catch (e) { return null; }
+      }
+      apply(readParent());
+      try {
+        const obs = new MutationObserver(() => apply(readParent()));
+        obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      } catch (e) {}
+    })();
+
+    draw();
+  </script>
+</body>
+</html>

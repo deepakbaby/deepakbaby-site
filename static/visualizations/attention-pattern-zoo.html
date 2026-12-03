@@ -235,6 +235,7 @@
     <div class="controls">
       <button class="btn" id="playBtn" aria-pressed="false">▶ Play</button>
       <button class="btn" id="stepBtn">Step ›</button>
+      <button class="btn" id="hopBtn" aria-pressed="false">2-hop reach</button>
       <button class="btn" id="sortBtn" aria-pressed="false">Sort LSH by bucket</button>
       <span class="row-readout" id="rowReadout">query 1 of 48</span>
       <span class="spacer"></span>
@@ -246,7 +247,7 @@
 
     <section class="zoo" id="zoo"></section>
 
-    <footer id="foot">All patterns are drawn bidirectional (encoder-style) so they line up; the Sparse Transformer paper used the causal half. Memory is the fp16 score table for one head in one layer. FLOPs count QKᵀ and the weighted sum of V with head dimension 64.</footer>
+    <footer id="foot">All patterns are drawn bidirectional (encoder-style) so they line up; the Sparse Transformer paper used the causal half. Memory is the fp16 score table for one head in one layer. Turn on <strong>2-hop reach</strong> to see which keys a query reaches after two stacked layers.</footer>
   </main>
 
   <script>
@@ -348,7 +349,7 @@
           <div class="stats">
             <div class="stat"><div class="k">scores</div><div class="v" data-k="entries">–</div></div>
             <div class="stat"><div class="k">of dense</div><div class="v" data-k="pct">–</div></div>
-            <div class="stat"><div class="k">MB / head</div><div class="v" data-k="mem">–</div></div>
+            <div class="stat"><div class="k">mem / head</div><div class="v" data-k="mem">–</div></div>
             <div class="bar-track"><div class="bar" style="background:${p.color}"></div></div>
           </div>`;
         zoo.appendChild(card);
@@ -367,7 +368,21 @@
       let playing = false;
       let playTween = null;
       let sorted = false;
+      let showTwoHop = false;
       let N = 8192;
+
+      function twoHopKeys(p, row) {
+        const reach = new Set();
+        if (p.lowRank) return reach;
+        const hop1 = [];
+        for (let k = 0; k < n; k++) if (p.mask(row, k)) hop1.push(k);
+        for (const k of hop1) {
+          for (let j = 0; j < n; j++) {
+            if (p.mask(k, j) && !p.mask(row, j)) reach.add(j);
+          }
+        }
+        return reach;
+      }
 
       function fit(canvas, ctx) {
         const r = canvas.getBoundingClientRect();
@@ -380,9 +395,9 @@
 
       function geom(p) {
         const r = p.canvas.getBoundingClientRect();
-        const size = Math.max(40, Math.min(r.width - 40, r.height - 30));
+        const size = Math.max(40, Math.min(r.width - 42, r.height - 38));
         const left = (r.width - size) / 2 + 8;
-        const top = (r.height - size) / 2 + 2;
+        const top = (r.height - size) / 2 - 4;
         return { size, left, top, cell: size / n };
       }
 
@@ -430,16 +445,23 @@
           ctx.fillText(`${n} keys mixed into k=${toy.k}`, cx, top + size / 2 + 8);
           ctx.fillText('summary columns', cx, top + size / 2 + 21);
         } else {
+          const hop2 = showTwoHop ? twoHopKeys(p, activeRow) : null;
           for (let i = 0; i < n; i++) {
             const yi = posOf(p, i);
             for (let j = 0; j < n; j++) {
-              if (!p.mask(i, j)) continue;
+              const direct = p.mask(i, j);
+              const isHop2 = i === activeRow && hop2 && hop2.has(j);
+              if (!direct && !isHop2) continue;
               const xj = posOf(p, j);
               const isActive = i === activeRow;
               let color = p.color;
               if (p.id === 'lsh') color = bucketColors[buckets[i] % bucketColors.length];
               const near = Math.abs(i - j) <= 1 ? 0.15 : 0;
-              ctx.fillStyle = isActive ? hexA('#ffffff', 0.9) : hexA(color, 0.42 + near);
+              if (isHop2) {
+                ctx.fillStyle = hexA('#ffe066', 0.65);
+              } else {
+                ctx.fillStyle = isActive ? hexA('#ffffff', 0.9) : hexA(color, 0.42 + near);
+              }
               ctx.fillRect(left + xj * cell + 0.5, top + yi * cell + 0.5, cell - 1, cell - 1);
             }
           }
@@ -459,18 +481,25 @@
         ctx.textAlign = 'center';
         ctx.fillText(p.lowRank ? 'k summary keys' : 'keys →', p.lowRank ? left + toy.k * cell / 2 : left + size / 2, top + size + 13);
         ctx.save();
-        ctx.translate(left - 8, top + size / 2);
+        ctx.translate(left - 10, top + size / 2);
         ctx.rotate(-Math.PI / 2);
-        ctx.fillText('queries →', 0, 0);
+        ctx.fillText('← queries', 0, 0);
         ctx.restore();
 
         let reads = 0;
+        let hop2Count = 0;
         if (p.lowRank) reads = toy.k;
-        else for (let j = 0; j < n; j++) if (p.mask(activeRow, j)) reads++;
+        else {
+          for (let j = 0; j < n; j++) if (p.mask(activeRow, j)) reads++;
+          if (showTwoHop) hop2Count = twoHopKeys(p, activeRow).size;
+        }
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#ffd591';
+        ctx.fillStyle = showTwoHop && hop2Count > 0 ? '#ffe066' : '#ffd591';
         ctx.font = '700 10px JetBrains Mono, monospace';
-        ctx.fillText(`row reads ${reads}/${n}`, w - 6, h - 4);
+        const readText = showTwoHop && !p.lowRank
+          ? `1-hop ${reads} · 2-hop ${reads + hop2Count}/${n}`
+          : `row reads ${reads}/${n}`;
+        ctx.fillText(readText, w - 6, h - 5);
       }
 
       function drawAll() { patterns.forEach(draw); }
@@ -562,6 +591,11 @@
 
       document.getElementById('playBtn').addEventListener('click', () => { playing ? stopPlay() : startPlay(); });
       document.getElementById('stepBtn').addEventListener('click', () => { stopPlay(); setRow(Math.floor(state.row) + 1); });
+      document.getElementById('hopBtn').addEventListener('click', e => {
+        showTwoHop = !showTwoHop;
+        e.currentTarget.setAttribute('aria-pressed', String(showTwoHop));
+        drawAll();
+      });
       document.getElementById('sortBtn').addEventListener('click', e => {
         sorted = !sorted;
         e.currentTarget.setAttribute('aria-pressed', String(sorted));

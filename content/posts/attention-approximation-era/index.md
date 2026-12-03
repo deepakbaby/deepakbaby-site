@@ -167,14 +167,14 @@ The survey by [Tay et al. (2020)](https://arxiv.org/abs/2009.06732) uses a simil
       <span class="sr-only">Toggle fullscreen for attention pattern zoo</span>
     </button>
   </div>
-  <iframe class="tall" src="/visualizations/attention-pattern-zoo.html" loading="lazy" allowfullscreen frameborder="0" scrolling="no" title="Attention pattern zoo: dense, strided, sliding window, BigBird, LSH, and low-rank masks"></iframe>
+  <iframe class="tall" src="/visualizations/attention-pattern-zoo.html" loading="lazy" allowfullscreen frameborder="0" title="Attention pattern zoo: dense, strided, sliding window, BigBird, LSH, and low-rank masks"></iframe>
 </div>
 
 ## How Big the N² Table Really Gets
 
 During inference you can compute attention one row at a time and throw each row away. During training you cannot. The backward pass needs the softmax probabilities, so every head in every layer keeps its full $N \times N$ table in memory until the gradients are computed.
 
-The size is easy to work out: $N^2$ entries, 2 bytes each in fp16. For a BERT-large-sized model (24 layers, 16 heads), one training sequence needs the memory shown below. Sequence length is plotted linearly so the quadratic blow-up is visible; memory uses a log scale so the range from kilobytes to terabytes still fits.
+The size is easy to work out: $N^2$ entries, 2 bytes each in fp16. For a BERT-large-sized model (24 layers, 16 heads), one training sequence needs the memory shown below. On the default linear scale, the $N^2$ curve bends sharply past an 80 GB GPU; switch to log–log to inspect all the way to 128k.
 
 <div class="embedded-html-wrapper inline-plot" data-src="/visualizations/attention-activation-memory.html">
   <iframe src="/visualizations/attention-activation-memory.html" loading="lazy" frameborder="0" scrolling="no" title="Interactive chart of attention activation memory versus sequence length" allowtransparency="true"></iframe>
@@ -225,7 +225,7 @@ Hashing is random, so sometimes a query and its best key fall on opposite sides 
       <span class="sr-only">Toggle fullscreen for LSH bucketing visualization</span>
     </button>
   </div>
-  <iframe class="tall" src="/visualizations/lsh-attention-bucketing.html" loading="lazy" allowfullscreen frameborder="0" scrolling="no" title="LSH bucketing in Reformer"></iframe>
+  <iframe class="tall" src="/visualizations/lsh-attention-bucketing.html" loading="lazy" allowfullscreen frameborder="0" title="LSH bucketing in Reformer"></iframe>
 </div>
 
 Reformer also attacked memory in a second way. With **reversible layers**, borrowed from RevNets, each layer's input can be recomputed exactly from its output, so the backward pass rebuilds activations instead of storing them. Keep this in mind: recomputing instead of storing is also the central trick of FlashAttention, two years later.
@@ -275,6 +275,10 @@ Then the attention numerator becomes $\phi(Q)\phi(K)^\top V$, a product of three
 $$\left(\phi(Q)\phi(K)^\top\right)V \quad = \quad \phi(Q)\left(\phi(K)^\top V\right)$$
 
 Both sides give the same numbers, but look at the shapes. $\phi(Q)$ and $\phi(K)$ are $N \times r$, and $V$ is $N \times d$. On the left, $\phi(Q)\phi(K)^\top$ is $N \times N$: the table we were trying to avoid. On the right, $\phi(K)^\top V$ is only $r \times d$, a small summary of all keys and values whose size does not depend on $N$. Each query then reads from that summary. The total cost is $O(Nrd)$, linear in $N$. Nothing is skipped; the $N \times N$ matrix simply never appears.
+
+<div class="embedded-html-wrapper inline-plot" data-src="/visualizations/performer-associativity.html">
+  <iframe src="/visualizations/performer-associativity.html" loading="lazy" frameborder="0" scrolling="no" title="Interactive comparison of matrix multiplication order in Performer attention" allowtransparency="true"></iframe>
+</div>
 
 For one head at $N = 8192$, $r = 256$, $d = 64$, ignoring the cost of computing the features: the dense path takes about $8.6 \times 10^9$ multiply-adds and the reordered path about $2.7 \times 10^8$, roughly 32 times fewer. The ratio is $N / r$, so the reordering only pays off when $N$ is well above $r$. For short sequences, dense attention is cheaper.
 
@@ -334,7 +338,7 @@ FlashAttention still does $O(N^2)$ arithmetic, though. At very long lengths comp
       <span class="sr-only">Toggle fullscreen for attention complexity scaling chart</span>
     </button>
   </div>
-  <iframe class="tall" src="/visualizations/attention-complexity-scaling.html" loading="lazy" allowfullscreen frameborder="0" scrolling="no" title="Attention memory versus sequence length for dense and approximate attention"></iframe>
+  <iframe class="tall" src="/visualizations/attention-complexity-scaling.html" loading="lazy" allowfullscreen frameborder="0" title="Attention memory versus sequence length for dense and approximate attention"></iframe>
 </div>
 
 | Method | Cost per head | Core idea | Did it last? |

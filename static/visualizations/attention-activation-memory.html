@@ -15,6 +15,7 @@
       --one: #0284c7;
       --all: #c026d3;
       --warn: #b45309;
+      --warn-ink: #ffffff;
       --danger: #dc2626;
       --grid: rgba(15, 23, 42, 0.08);
       --grid-strong: rgba(15, 23, 42, 0.22);
@@ -22,8 +23,10 @@
       --toggle-border: rgba(15, 23, 42, 0.18);
       --toggle-bg: rgba(15, 23, 42, 0.04);
       --toggle-text: #334155;
-      --marker-one: #0c4a6e;
-      --marker-all: #86198f;
+      --seg-active-bg: #0f172a;
+      --seg-active-text: #ffffff;
+      --cursor: rgba(15, 23, 42, 0.35);
+      --marker-ring: #ffffff;
     }
     html[data-theme="dark"] {
       --text: #e8eef6;
@@ -31,15 +34,18 @@
       --one: #38bdf8;
       --all: #e879f9;
       --warn: #fbbf24;
+      --warn-ink: #0f172a;
       --danger: #f87171;
-      --grid: rgba(148, 163, 184, 0.14);
-      --grid-strong: rgba(148, 163, 184, 0.38);
-      --band: rgba(148, 163, 184, 0.045);
-      --toggle-border: rgba(148, 163, 184, 0.22);
-      --toggle-bg: rgba(148, 163, 184, 0.1);
+      --grid: rgba(148, 163, 184, 0.13);
+      --grid-strong: rgba(148, 163, 184, 0.34);
+      --band: rgba(148, 163, 184, 0.04);
+      --toggle-border: rgba(148, 163, 184, 0.24);
+      --toggle-bg: rgba(148, 163, 184, 0.10);
       --toggle-text: #cbd5e1;
-      --marker-one: #dff7ff;
-      --marker-all: #ffd6f5;
+      --seg-active-bg: #e2e8f0;
+      --seg-active-text: #0f172a;
+      --cursor: rgba(226, 232, 240, 0.42);
+      --marker-ring: #0f172a;
     }
     @media (prefers-color-scheme: dark) {
       html:not([data-theme]) {
@@ -48,15 +54,18 @@
         --one: #38bdf8;
         --all: #e879f9;
         --warn: #fbbf24;
+        --warn-ink: #0f172a;
         --danger: #f87171;
-        --grid: rgba(148, 163, 184, 0.14);
-        --grid-strong: rgba(148, 163, 184, 0.38);
-        --band: rgba(148, 163, 184, 0.045);
-        --toggle-border: rgba(148, 163, 184, 0.22);
-        --toggle-bg: rgba(148, 163, 184, 0.1);
+        --grid: rgba(148, 163, 184, 0.13);
+        --grid-strong: rgba(148, 163, 184, 0.34);
+        --band: rgba(148, 163, 184, 0.04);
+        --toggle-border: rgba(148, 163, 184, 0.24);
+        --toggle-bg: rgba(148, 163, 184, 0.10);
         --toggle-text: #cbd5e1;
-        --marker-one: #dff7ff;
-        --marker-all: #ffd6f5;
+        --seg-active-bg: #e2e8f0;
+        --seg-active-text: #0f172a;
+        --cursor: rgba(226, 232, 240, 0.42);
+        --marker-ring: #0f172a;
       }
     }
     * { box-sizing: border-box; }
@@ -79,9 +88,30 @@
     }
     .toolbar {
       display: flex;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 8px;
       flex: 0 0 auto;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--toggle-border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--toggle-bg);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--toggle-text);
+      padding: 5px 11px;
+      font: 600 12px/1 Nunito, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--seg-active-bg);
+      color: var(--seg-active-text);
     }
     .toggle {
       border: 1px solid var(--toggle-border);
@@ -93,7 +123,7 @@
       cursor: pointer;
     }
     .toggle.active {
-      color: #fff;
+      color: var(--warn-ink);
       background: var(--warn);
       border-color: var(--warn);
     }
@@ -101,11 +131,11 @@
       position: relative;
       flex: 0 1 auto;
       width: 100%;
-      aspect-ratio: 960 / 360;
-      max-height: calc(100% - 78px);
+      aspect-ratio: 960 / 335;
+      max-height: calc(100% - 76px);
       overflow: hidden;
     }
-    svg { display: block; width: 100%; height: 100%; }
+    svg { display: block; width: 100%; height: 100%; touch-action: none; }
     .footer {
       display: flex;
       flex-direction: column;
@@ -138,7 +168,6 @@
       font: 500 13px/1.4 Nunito, system-ui, sans-serif;
     }
     .readout strong { color: var(--text); font-weight: 700; }
-    .hit { cursor: pointer; }
     .tick-label, .x-title, .y-title {
       fill: var(--muted);
       font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -148,6 +177,7 @@
       fill: var(--warn);
       font-family: "IBM Plex Mono", ui-monospace, monospace;
       font-size: 11px;
+      font-weight: 600;
     }
     @media (max-width: 700px) {
       .readout { font-size: 12px; }
@@ -157,15 +187,19 @@
 <body>
   <main class="app">
     <div class="toolbar">
+      <div class="seg" role="group" aria-label="Scale">
+        <button type="button" data-mode="linear" aria-pressed="true">Linear (0–32k)</button>
+        <button type="button" data-mode="log" aria-pressed="false">Log–log (512–128k)</button>
+      </div>
       <button type="button" class="toggle active" id="a100Toggle" aria-pressed="true">A100 80 GB</button>
     </div>
     <section class="stage">
-      <svg id="chart" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Attention activation memory versus sequence length, showing quadratic growth"></svg>
+      <svg id="chart" viewBox="0 0 960 335" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Attention activation memory versus sequence length, showing quadratic growth"></svg>
     </section>
     <div class="footer">
       <div class="legend" aria-hidden="true">
         <span><i style="--c:var(--one)"></i> one head</span>
-        <span><i style="--c:var(--all)"></i> 16 heads × 24 layers</span>
+        <span><i style="--c:var(--all)"></i> 16 heads × 24 layers (384 tables)</span>
         <span><i class="dot" style="--c:var(--warn)"></i> A100 80 GB</span>
       </div>
       <p class="readout" id="readout"></p>
@@ -176,164 +210,200 @@
     const BYTES = 2;
     const HEADS = 16;
     const LAYERS = 24;
-    const A100 = 80 * 1024 ** 3;
+    const TABLES = HEADS * LAYERS; // 384
+    const A100 = 80e9; // 80 GB (decimal, matches prose & closing chart)
 
-    const X_MIN_N = 0;
-    const X_MAX_N = 131072;
-    const X_TICKS = [0, 16384, 32768, 65536, 98304, 131072];
-    const X_FOCUS = [512, 2048, 8192, 32768, 131072];
+    const LANDMARKS_LIN = [2048, 8192, 16384, 24576, 32768];
+    const LANDMARKS_LOG = [512, 2048, 8192, 32768, 131072];
 
-    const NS = [];
-    for (let n = 256; n <= X_MAX_N; n += 256) NS.push(n);
-
-    const POINTS = NS.map((n) => {
-      const one = n * n * BYTES;
-      const all = one * HEADS * LAYERS;
-      return { n, one, all, over: all > A100 };
-    });
-
-    const FOCUS_POINTS = X_FOCUS.map((n) => {
-      const one = n * n * BYTES;
-      const all = one * HEADS * LAYERS;
-      return {
-        n,
-        label: formatN(n),
-        one,
-        all,
-        over: all > A100
-      };
-    });
-
+    let mode = "linear"; // "linear" (0..32k, true parabola) | "log" (512..128k, log-log)
     let showA100 = true;
     let activeN = 8192;
 
-    const yMin = 3;
-    const yMax = 13.2;
-    const yDecades = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+    const W = 960, H = 335;
+    const pad = { t: 14, r: 22, b: 42, l: 70 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+
+    function memOne(n) { return n * n * BYTES; }
+    function memAll(n) { return memOne(n) * TABLES; }
 
     function formatN(n) {
       if (n >= 1024) {
         const k = n / 1024;
-        return Number.isInteger(k) ? `${k}k` : `${k.toFixed(1)}k`;
+        return Math.abs(k - Math.round(k)) < 0.05 ? `${Math.round(k)}k` : `${k.toFixed(1)}k`;
       }
-      return String(n);
+      return String(Math.round(n));
     }
 
     function fmt(bytes) {
-      if (bytes >= 1e12) return `${(bytes / 1e12).toFixed(0)} TB`;
-      if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(0)} GB`;
-      if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(0)} MB`;
-      if (bytes >= 1e3) return `${(bytes / 1e3).toFixed(0)} KB`;
-      return `${bytes} B`;
-    }
-
-    function setReadout(p) {
-      const el = document.getElementById("readout");
-      if (!p) {
-        el.textContent = "Hover a marked point. Sequence length is linear, so the N² curve steepens visibly.";
-        return;
+      const units = [["TB", 1e12], ["GB", 1e9], ["MB", 1e6], ["KB", 1e3]];
+      for (const [u, v] of units) {
+        if (bytes >= v) {
+          const val = bytes / v;
+          return `${val >= 100 ? val.toFixed(0) : val.toFixed(1)} ${u}`;
+        }
       }
-      el.innerHTML = p.over
-        ? `At <strong>N = ${p.label}</strong>, one head needs <strong style="color:var(--one)">${fmt(p.one)}</strong>. All 384 tables need <strong style="color:var(--all)">${fmt(p.all)}</strong> — about <strong style="color:var(--danger)">${(p.all / A100).toFixed(1)}×</strong> one A100.`
-        : `At <strong>N = ${p.label}</strong>, one head needs <strong style="color:var(--one)">${fmt(p.one)}</strong>. All 384 tables need <strong style="color:var(--all)">${fmt(p.all)}</strong> — still under one A100, before weights and gradients.`;
+      return `${Math.round(bytes)} B`;
     }
 
-    function highlight() {
-      document.querySelectorAll(".marker").forEach((node) => {
-        const selected = Number(node.dataset.n) === activeN;
-        node.setAttribute("r", selected ? "6.5" : "5");
-        node.setAttribute("stroke", selected ? node.dataset.stroke : "transparent");
-        node.setAttribute("stroke-width", selected ? "1.6" : "0");
-      });
-      setReadout(FOCUS_POINTS.find((p) => p.n === activeN));
+    function getScales() {
+      if (mode === "linear") {
+        const xMax = 32768;
+        const yMax = 900e9; // 900 GB (32k = 825 GB)
+        return {
+          x: (n) => pad.l + plotW * (n / xMax),
+          y: (b) => pad.t + plotH * (1 - b / yMax),
+          invX: (px) => Math.max(512, Math.min(xMax, ((px - pad.l) / plotW) * xMax)),
+          landmarks: LANDMARKS_LIN
+        };
+      }
+      const xMin = Math.log2(512), xMax = Math.log2(131072);
+      const yMin = 5, yMax = 13.3; // 100 KB .. ~20 TB
+      return {
+        x: (n) => pad.l + plotW * ((Math.log2(n) - xMin) / (xMax - xMin)),
+        y: (b) => pad.t + plotH * (1 - (Math.log10(b) - yMin) / (yMax - yMin)),
+        invX: (px) => {
+          const t = Math.max(0, Math.min(1, (px - pad.l) / plotW));
+          return 2 ** (xMin + t * (xMax - xMin));
+        },
+        landmarks: LANDMARKS_LOG
+      };
+    }
+
+    function updateReadout() {
+      const el = document.getElementById("readout");
+      const one = memOne(activeN);
+      const all = memAll(activeN);
+      const ratio = all / A100;
+      el.innerHTML = all > A100
+        ? `At <strong>N = ${formatN(activeN)}</strong>, one head needs <strong style="color:var(--one)">${fmt(one)}</strong>. All ${TABLES} tables need <strong style="color:var(--all)">${fmt(all)}</strong> — about <strong style="color:var(--danger)">${ratio.toFixed(1)}×</strong> one A100.`
+        : `At <strong>N = ${formatN(activeN)}</strong>, one head needs <strong style="color:var(--one)">${fmt(one)}</strong>. All ${TABLES} tables need <strong style="color:var(--all)">${fmt(all)}</strong> — still under one A100, before weights and gradients.`;
     }
 
     function draw() {
       const svg = document.getElementById("chart");
-      const W = 960, H = 360;
-      const pad = { t: 10, r: 18, b: 42, l: 68 };
-      const plotW = W - pad.l - pad.r;
-      const plotH = H - pad.t - pad.b;
-
-      const x = (n) => pad.l + plotW * ((n - X_MIN_N) / (X_MAX_N - X_MIN_N));
-      const y = (bytes) => pad.t + plotH * (1 - (Math.log10(bytes) - yMin) / (yMax - yMin));
-
+      const s = getScales();
       let grid = "";
 
-      yDecades.forEach((tick, i) => {
-        if (i === yDecades.length - 1) return;
-        const y0 = y(10 ** tick);
-        const y1 = y(10 ** (tick + 1));
-        if (i % 2 === 0) {
-          grid += `<rect x="${pad.l}" y="${y1}" width="${plotW}" height="${y0 - y1}" fill="var(--band)"/>`;
-        }
-      });
-
-      yDecades.forEach((tick) => {
-        const yy = y(10 ** tick);
-        grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid-strong)" stroke-width="1.2"/>`;
-        grid += `<text class="tick-label" x="${pad.l - 10}" y="${yy + 4}" text-anchor="end">${fmt(10 ** tick)}</text>`;
-        if (tick < 13) {
-          for (const m of [2, 3, 4, 5, 6, 7, 8, 9]) {
-            const yyMinor = y(m * 10 ** tick);
-            grid += `<line x1="${pad.l}" y1="${yyMinor}" x2="${W - pad.r}" y2="${yyMinor}" stroke="var(--grid)" stroke-width="0.75"/>`;
+      if (mode === "linear") {
+        const yTicks = [0, 200e9, 400e9, 600e9, 800e9];
+        yTicks.forEach((b) => {
+          const yy = s.y(b);
+          grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid-strong)" stroke-width="1"/>`;
+          grid += `<text class="tick-label" x="${pad.l - 10}" y="${yy + 4}" text-anchor="end">${b === 0 ? "0" : `${b / 1e9} GB`}</text>`;
+        });
+        [0, 8192, 16384, 24576, 32768].forEach((n) => {
+          const xx = s.x(n);
+          grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + plotH}" stroke="var(--grid)" stroke-width="0.9"/>`;
+          grid += `<text class="tick-label" x="${xx}" y="${H - 16}" text-anchor="middle">${formatN(n)}</text>`;
+        });
+      } else {
+        const yDecades = [5, 6, 7, 8, 9, 10, 11, 12, 13];
+        yDecades.forEach((d, i) => {
+          if (i < yDecades.length - 1 && i % 2 === 0) {
+            const y0 = s.y(10 ** d), y1 = s.y(10 ** (d + 1));
+            grid += `<rect x="${pad.l}" y="${y1}" width="${plotW}" height="${y0 - y1}" fill="var(--band)"/>`;
           }
-        }
-      });
+          const yy = s.y(10 ** d);
+          grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid-strong)" stroke-width="1"/>`;
+          grid += `<text class="tick-label" x="${pad.l - 10}" y="${yy + 4}" text-anchor="end">${fmt(10 ** d).replace(".0", "")}</text>`;
+          if (d < 13) {
+            for (const m of [2, 3, 4, 5, 6, 7, 8, 9]) {
+              const yym = s.y(m * 10 ** d);
+              grid += `<line x1="${pad.l}" y1="${yym}" x2="${W - pad.r}" y2="${yym}" stroke="var(--grid)" stroke-width="0.7"/>`;
+            }
+          }
+        });
+        [512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072].forEach((n) => {
+          const xx = s.x(n);
+          const major = LANDMARKS_LOG.includes(n);
+          grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + plotH}" stroke="${major ? "var(--grid-strong)" : "var(--grid)"}" stroke-width="${major ? 1 : 0.75}"/>`;
+          if (major) grid += `<text class="tick-label" x="${xx}" y="${H - 16}" text-anchor="middle">${formatN(n)}</text>`;
+        });
+      }
 
-      X_TICKS.forEach((n) => {
-        const xx = x(n);
-        grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + plotH}" stroke="var(--grid)" stroke-width="0.8"/>`;
-        grid += `<text class="tick-label" x="${xx}" y="${H - 16}" text-anchor="middle">${formatN(n)}</text>`;
-      });
+      // Sample curve densely
+      const ns = [];
+      if (mode === "linear") {
+        for (let n = 0; n <= 32768; n += 256) ns.push(n);
+      } else {
+        for (let e = 9; e <= 17.0001; e += 0.08) ns.push(2 ** e);
+      }
+      const onePath = ns.map((n, i) => `${i ? "L" : "M"} ${s.x(n).toFixed(2)} ${s.y(Math.max(1, memOne(n))).toFixed(2)}`).join(" ");
+      const allPath = ns.map((n, i) => `${i ? "L" : "M"} ${s.x(n).toFixed(2)} ${s.y(Math.max(1, memAll(n))).toFixed(2)}`).join(" ");
 
       let ref = "";
       if (showA100) {
-        const yy = y(A100);
+        const yy = s.y(A100);
         ref = `
-          <line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <text class="ref-label" x="${W - pad.r}" y="${yy - 8}" text-anchor="end">A100 80 GB</text>
+          <line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text class="ref-label" x="${W - pad.r}" y="${yy - 7}" text-anchor="end">A100 80 GB</text>
         `;
       }
 
-      const onePath = POINTS.map((p, i) => `${i ? "L" : "M"} ${x(p.n).toFixed(2)} ${y(p.one).toFixed(2)}`).join(" ");
-      const allPath = POINTS.map((p, i) => `${i ? "L" : "M"} ${x(p.n).toFixed(2)} ${y(p.all).toFixed(2)}`).join(" ");
-
-      let markers = "";
-      FOCUS_POINTS.forEach((p) => {
-        markers += `
-          <g class="hit" data-n="${p.n}">
-            <rect x="${x(p.n) - 18}" y="${pad.t}" width="36" height="${plotH}" fill="transparent"/>
-            <circle class="marker" data-n="${p.n}" data-stroke="var(--marker-one)" cx="${x(p.n)}" cy="${y(p.one)}" r="5" fill="var(--one)" stroke="transparent"/>
-            <circle class="marker" data-n="${p.n}" data-stroke="var(--marker-all)" cx="${x(p.n)}" cy="${y(p.all)}" r="5" fill="var(--all)" stroke="transparent"/>
-          </g>
-        `;
+      // Landmark dots
+      let landmarks = "";
+      s.landmarks.forEach((n) => {
+        landmarks += `<circle cx="${s.x(n)}" cy="${s.y(memOne(n))}" r="3.2" fill="var(--one)" opacity="0.55"/>`;
+        landmarks += `<circle cx="${s.x(n)}" cy="${s.y(memAll(n))}" r="3.2" fill="var(--all)" opacity="0.55"/>`;
       });
+
+      // Active crosshair & dots
+      const clampedN = mode === "linear" ? Math.min(32768, activeN) : activeN;
+      const cx = s.x(clampedN);
+      const yOne = s.y(memOne(clampedN));
+      const yAll = s.y(memAll(clampedN));
+
+      const xCaption = mode === "linear"
+        ? "sequence length N (linear — move across plot to inspect)"
+        : "sequence length N (log₂ — move across plot to inspect)";
+      const yCaption = mode === "linear" ? "memory (linear)" : "memory (log₁₀)";
 
       svg.innerHTML = `
         ${grid}
         ${ref}
-        <path d="${onePath}" fill="none" stroke="var(--one)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${allPath}" fill="none" stroke="var(--all)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        ${markers}
-        <text class="x-title" x="${pad.l + plotW / 2}" y="${H - 2}" text-anchor="middle">sequence length N</text>
-        <text class="y-title" x="14" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${pad.t + plotH / 2})">memory (log scale)</text>
+        <path d="${onePath}" fill="none" stroke="var(--one)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="${allPath}" fill="none" stroke="var(--all)" stroke-width="2.6" stroke-linecap="round"/>
+        ${landmarks}
+        <g id="cursor">
+          <line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${pad.t + plotH}" stroke="var(--cursor)" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <circle cx="${cx}" cy="${yOne}" r="5.5" fill="var(--one)" stroke="var(--marker-ring)" stroke-width="1.8"/>
+          <circle cx="${cx}" cy="${yAll}" r="6" fill="var(--all)" stroke="var(--marker-ring)" stroke-width="1.8"/>
+        </g>
+        <rect id="scrub" x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:ew-resize"/>
+        <text class="x-title" x="${pad.l + plotW / 2}" y="${H - 2}" text-anchor="middle">${xCaption}</text>
+        <text class="y-title" x="14" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${pad.t + plotH / 2})">${yCaption}</text>
       `;
 
-      svg.querySelectorAll(".hit").forEach((g) => {
-        const n = Number(g.dataset.n);
-        g.addEventListener("mouseenter", () => {
-          activeN = n;
-          highlight();
-        });
-        g.addEventListener("click", () => {
-          activeN = n;
-          highlight();
-        });
-      });
+      const scrub = document.getElementById("scrub");
+      function handlePtr(e) {
+        const rect = svg.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * W;
+        let n = s.invX(px);
+        // Gentle snap to landmarks when within 12 svg px
+        for (const lm of s.landmarks) {
+          if (Math.abs(s.x(lm) - px) < 12) { n = lm; break; }
+        }
+        activeN = Math.round(n);
+        draw();
+      }
+      scrub.addEventListener("pointermove", handlePtr);
+      scrub.addEventListener("pointerdown", handlePtr);
 
-      highlight();
+      updateReadout();
     }
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn))
+        );
+        if (mode === "linear" && activeN > 32768) activeN = 32768;
+        draw();
+      });
+    });
 
     document.getElementById("a100Toggle").addEventListener("click", (e) => {
       showA100 = !showA100;
@@ -348,17 +418,14 @@
         else document.documentElement.removeAttribute("data-theme");
       }
       function readParent() {
-        try {
-          return window.parent.document.documentElement.getAttribute("data-theme");
-        } catch (e) {
-          return null;
-        }
+        try { return window.parent.document.documentElement.getAttribute("data-theme"); }
+        catch (e) { return null; }
       }
       apply(readParent());
       try {
         const obs = new MutationObserver(() => apply(readParent()));
         obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-      } catch (e) { /* cross-origin; rely on prefers-color-scheme */ }
+      } catch (e) {}
     })();
 
     draw();
