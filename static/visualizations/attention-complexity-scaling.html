@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attention Cost vs Sequence Length</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1c1c1c;
+      --border: rgba(255,255,255,0.12);
+      --text: #ffffff;
+      --muted: #d0d0d0;
+      --orange: #ffa500;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(62,208,240,0.14), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(255,165,0,0.12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Pro', serif;
+    }
+    .app {
+      height: 100vh;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: clamp(18px, 2vw, 26px); font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; max-width: 820px; }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.045);
+    }
+    .ctl { display: flex; flex-direction: column; gap: 4px; }
+    .ctl label {
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .ctl span { color: var(--orange); }
+    input[type=range] { width: 220px; accent-color: var(--orange); cursor: pointer; }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.23); transform: translateY(-1px); }
+    .btn[aria-pressed="true"] { background: rgba(255,165,0,0.28); border-color: var(--orange); }
+    .seg { display: inline-flex; border-radius: 7px; overflow: hidden; border: 1px solid rgba(255,255,255,0.4); }
+    .seg .btn { border: none; border-radius: 0; }
+    .spacer { flex: 1; }
+    .stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+      gap: 10px;
+    }
+    .card {
+      min-height: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(35,35,35,0.92);
+      overflow: hidden;
+      position: relative;
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .axis text, .tick-label {
+      fill: #bdbdbd;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+    .side { padding: 12px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+    .side h2 { margin: 0; font-style: italic; font-size: 19px; }
+    table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+    th { text-align: left; color: var(--muted); font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 3px; }
+    td { padding: 5px 3px; border-top: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
+    td:first-child { white-space: normal; }
+    td.num { text-align: right; }
+    tr.off { opacity: 0.3; }
+    tr { cursor: pointer; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    .ok { color: #b0f580; }
+    .bad { color: #ff8fbf; }
+    .note { margin: 0; color: #ececec; font-size: 14px; line-height: 1.4; }
+    footer { color: var(--muted); font-size: 13px; line-height: 1.35; }
+    @media (max-width: 640px) {
+      body { overflow: auto; height: auto; }
+      .app { height: auto; min-height: 100vh; padding: 12px; }
+      .stage { grid-template-columns: 1fr; }
+      .chart { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>How attention memory and compute grow with N</h1>
+      <div class="subtitle">Both axes are logarithmic, so a steeper line means a higher power of N. Dense attention has slope 2; the approximations all bend that down toward slope 1. Values are for a 24-layer, 16-head model (head dimension 64), one sequence, fp16.</div>
+    </header>
+
+    <div class="controls">
+      <button class="btn" id="playBtn" aria-pressed="false">▶ Play</button>
+      <button class="btn" id="stepBtn">Next marker ›</button>
+      <div class="seg" role="group" aria-label="Metric">
+        <button class="btn" data-metric="mem" aria-pressed="true">Memory</button>
+        <button class="btn" data-metric="flops" aria-pressed="false">FLOPs</button>
+      </div>
+      <button class="btn" id="flashBtn" aria-pressed="false">Show FlashAttention (2022)</button>
+      <span class="spacer"></span>
+      <div class="ctl">
+        <label>sequence length N = <span id="nLabel">8,192</span></label>
+        <input id="nSlider" type="range" min="9" max="20" step="0.01" value="13" aria-label="Sequence length (log scale)">
+      </div>
+    </div>
+
+    <section class="stage">
+      <article class="card chart"><svg id="chart" role="img" aria-label="Log-log chart of attention cost versus sequence length"></svg></article>
+      <article class="card side">
+        <h2 id="sideTitle">At N = 8,192</h2>
+        <table>
+          <thead><tr><th>Method</th><th>Growth</th><th class="num" id="valHead">Memory</th><th class="num" id="statusHead">Fits 80 GB</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="note" id="note"></p>
+      </article>
+    </section>
+
+    <footer id="foot">Memory is the attention-score storage kept for the backward pass, summed over all heads and layers; everything else (weights, Q, K, V, optimizer state) is left out. FLOPs are for one forward pass of attention. Click a row to hide or show its line.</footer>
+  </main>
+
+  <script>
+    (function () {
+      const L = 24, H = 16, d = 64, B = 2, LH = L * H;
+      const GPU = 80e9;
+      const A100_SEC = 312e12;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const methods = [
+        { id: 'dense', name: 'Dense', growth: 'N²', color: '#ff60ad',
+          entries: N => N * N, flops: N => 4 * d * N * N },
+        { id: 'sparse', name: 'Sparse Transformer', growth: 'N√N', color: '#3ed0f0',
+          entries: N => 2 * N * Math.sqrt(N), flops: N => 4 * d * 2 * N * Math.sqrt(N) },
+        { id: 'window', name: 'Longformer / BigBird', growth: 'N·w', color: '#b0f580',
+          entries: N => N * Math.min(N, 512), flops: N => 4 * d * N * Math.min(N, 512) },
+        { id: 'reformer', name: 'Reformer', growth: 'N log N', color: '#b69cff',
+          entries: N => N * Math.min(N, 128), flops: N => 4 * d * N * Math.min(N, 128) + 2 * N * d * 8 + 8 * N * Math.log2(N) },
+        { id: 'linformer', name: 'Linformer', growth: 'N·k', color: '#ffe066',
+          entries: N => N * Math.min(N, 256), flops: N => 4 * d * N * Math.min(N, 256) * 2 },
+        { id: 'performer', name: 'Performer', growth: 'N·r·d', color: '#ffa500',
+          entries: N => 2 * N * 256 + 256 * d, flops: N => 4 * N * 256 * d + 2 * 2 * N * d * 256 },
+        { id: 'flash', name: 'FlashAttention', growth: 'N (mem)', color: '#ffffff', dashed: true, hidden: true,
+          bytes: N => N * 4, flops: N => 4 * d * N * N }
+      ];
+      methods.forEach(m => { m.on = !m.hidden; });
+
+      const markers = [
+        { N: 1024, label: 'GPT-2 · 1k', year: '2019' },
+        { N: 2048, label: 'GPT-3 · 2k', year: '2020' },
+        { N: 4096, label: 'Longformer · 4k', year: '2020' },
+        { N: 32768, label: 'GPT-4-32k · 32k', year: '2023' },
+        { N: 1048576, label: 'Gemini 1.5 · 1M', year: '2024' }
+      ];
+
+      let metric = 'mem';
+      const state = { logN: 13 };
+      let playTween = null;
+
+      function valueOf(m, N) {
+        if (metric === 'mem') return LH * (m.bytes ? m.bytes(N) : m.entries(N) * B);
+        return LH * m.flops(N);
+      }
+
+      function fmtBytes(x) {
+        const units = [['PB', 1e15], ['TB', 1e12], ['GB', 1e9], ['MB', 1e6], ['KB', 1e3]];
+        for (const [u, v] of units) if (x >= v) return (x / v).toFixed(x / v >= 100 ? 0 : 1) + ' ' + u;
+        return Math.round(x) + ' B';
+      }
+      function fmtFlops(x) {
+        const units = [['EFLOP', 1e18], ['PFLOP', 1e15], ['TFLOP', 1e12], ['GFLOP', 1e9], ['MFLOP', 1e6]];
+        for (const [u, v] of units) if (x >= v) return (x / v).toFixed(x / v >= 100 ? 0 : 1) + ' ' + u;
+        return Math.round(x) + ' FLOP';
+      }
+      function fmtTime(sec) {
+        if (sec < 1e-3) return (sec * 1e6).toFixed(0) + ' µs';
+        if (sec < 1) return (sec * 1e3).toFixed(sec * 1e3 >= 100 ? 0 : 1) + ' ms';
+        if (sec < 60) return sec.toFixed(sec >= 10 ? 1 : 2) + ' s';
+        if (sec < 3600) return (sec / 60).toFixed(1) + ' min';
+        return (sec / 3600).toFixed(1) + ' hr';
+      }
+      function fmtN(N) {
+        if (N >= 1048576 * 0.999) return (N / 1048576).toFixed(N >= 2 * 1048576 ? 0 : 1).replace('.0', '') + 'M';
+        if (N >= 1024) return Math.round(N / 1024) + 'k';
+        return String(Math.round(N));
+      }
+
+      const svg = document.getElementById('chart');
+      const NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, parent) {
+        const e = document.createElementNS(NS, tag);
+        for (const k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+
+      let dims = null;
+      let yRange = null;
+
+      function scales() {
+        const r = svg.getBoundingClientRect();
+        const pad = { l: 64, r: 18, t: 28, b: 40 };
+        const w = r.width, h = r.height;
+        const x0 = 9, x1 = 20;
+        const y0 = yRange[0], y1 = yRange[1];
+        return {
+          w, h, pad,
+          x: lg => pad.l + (lg - x0) / (x1 - x0) * (w - pad.l - pad.r),
+          y: lv => h - pad.b - (lv - y0) / (y1 - y0) * (h - pad.t - pad.b)
+        };
+      }
+
+      function computeYRange() {
+        yRange = metric === 'mem' ? [5, 15] : [9, 18];
+      }
+
+      function render() {
+        computeYRange();
+        svg.innerHTML = '';
+        const s = scales();
+        dims = s;
+        const g = el('g', {}, svg);
+
+        for (let e = yRange[0]; e <= yRange[1]; e++) {
+          const y = s.y(e);
+          el('line', { x1: s.pad.l, x2: s.w - s.pad.r, y1: y, y2: y, stroke: 'rgba(255,255,255,0.07)' }, g);
+          const t = el('text', { x: s.pad.l - 8, y: y + 3, 'text-anchor': 'end', class: 'tick-label' }, g);
+          t.textContent = metric === 'mem' ? fmtBytes(10 ** e) : fmtFlops(10 ** e);
+        }
+        const narrow = s.w < 540;
+        for (let e = 9; e <= 20; e++) {
+          const x = s.x(e);
+          el('line', { x1: x, x2: x, y1: s.pad.t, y2: s.h - s.pad.b, stroke: 'rgba(255,255,255,0.05)' }, g);
+          if (!narrow || e % 2 === 1 || e === 20) {
+            const t = el('text', { x, y: s.h - s.pad.b + 16, 'text-anchor': 'middle', class: 'tick-label' }, g);
+            t.textContent = fmtN(2 ** e);
+          }
+        }
+        const xl = el('text', { x: (s.pad.l + s.w - s.pad.r) / 2, y: s.h - 6, 'text-anchor': 'middle', class: 'tick-label' }, g);
+        xl.textContent = 'sequence length N (log scale · drag chart to scrub)';
+
+        const refV = metric === 'mem' ? GPU : A100_SEC;
+        const ry = s.y(Math.log10(refV));
+        el('line', { x1: s.pad.l, x2: s.w - s.pad.r, y1: ry, y2: ry, stroke: '#ff8fbf', 'stroke-width': 1.5, 'stroke-dasharray': '6 4', opacity: 0.8 }, g);
+
+        markers.forEach(mk => {
+          const x = s.x(Math.log2(mk.N));
+          el('line', { x1: x, x2: x, y1: s.pad.t, y2: s.h - s.pad.b, stroke: 'rgba(255,213,145,0.35)', 'stroke-dasharray': '2 4' }, g);
+          const t = el('text', { x: x - 4, y: s.pad.t + 4, 'text-anchor': 'end', class: 'tick-label', transform: `rotate(-90 ${x - 4} ${s.pad.t + 4})`, style: 'fill:#ffd591' }, g);
+          t.textContent = `${mk.label} (${mk.year})`;
+        });
+
+        // Draw reference line pill cleanly between 32k and 1M so it never collides with 1k-4k labels
+        const refText = metric === 'mem' ? 'one 80 GB GPU' : 'one A100-second (312 TFLOP)';
+        const rx = s.x(17.5);
+        const rw = refText.length * 6.4 + 12;
+        const rxClamped = Math.min(s.w - s.pad.r - rw / 2 - 4, Math.max(s.pad.l + rw / 2 + 4, rx));
+        el('rect', { x: rxClamped - rw / 2, y: ry - 18, width: rw, height: 15, rx: 4, fill: 'rgba(28,28,28,0.9)', stroke: 'rgba(255,143,191,0.5)', 'stroke-width': 0.8 }, g);
+        const rt = el('text', { x: rxClamped, y: ry - 7.5, 'text-anchor': 'middle', class: 'tick-label', style: 'fill:#ff8fbf;font-weight:700' }, g);
+        rt.textContent = refText;
+
+        methods.forEach(m => {
+          if (!m.on) return;
+          let d = '';
+          for (let lg = 9; lg <= 20.0001; lg += 0.1) {
+            const v = valueOf(m, 2 ** lg);
+            d += (d ? 'L' : 'M') + s.x(lg).toFixed(1) + ',' + s.y(Math.log10(v)).toFixed(1);
+          }
+          m.path = el('path', { d, fill: 'none', stroke: m.color, 'stroke-width': m.id === 'dense' ? 3 : 2.2, 'stroke-dasharray': m.dashed ? '7 5' : 'none', 'stroke-linecap': 'round' }, g);
+          if (!reduce && m.justShown) {
+            const len = m.path.getTotalLength();
+            m.path.style.strokeDasharray = m.dashed ? '' : `${len}`;
+            if (!m.dashed) {
+              m.path.style.strokeDashoffset = `${len}`;
+              gsap.to(m.path.style, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' });
+            } else {
+              gsap.fromTo(m.path, { opacity: 0 }, { opacity: 1, duration: 0.6 });
+            }
+            m.justShown = false;
+          }
+        });
+
+        const cursorG = el('g', { id: 'cursor' }, svg);
+        dims.cursorG = cursorG;
+
+        // Direct click/drag scrubbing on the plot area
+        const scrub = el('rect', {
+          x: s.pad.l, y: s.pad.t,
+          width: s.w - s.pad.l - s.pad.r,
+          height: s.h - s.pad.t - s.pad.b,
+          fill: 'transparent',
+          style: 'cursor:ew-resize;touch-action:none'
+        }, svg);
+        let dragging = false;
+        function scrubFrom(e) {
+          const rect = svg.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const lg = 9 + ((px - s.pad.l) / (s.w - s.pad.l - s.pad.r)) * (20 - 9);
+          stopPlay();
+          setLogN(lg);
+        }
+        scrub.addEventListener('pointerdown', e => { dragging = true; scrub.setPointerCapture(e.pointerId); scrubFrom(e); });
+        scrub.addEventListener('pointermove', e => { if (dragging) scrubFrom(e); });
+        scrub.addEventListener('pointerup', () => { dragging = false; });
+        scrub.addEventListener('pointercancel', () => { dragging = false; });
+
+        updateCursor();
+      }
+
+      function updateCursor() {
+        if (!dims) return;
+        const s = dims;
+        const g = dims.cursorG;
+        g.innerHTML = '';
+        const lg = state.logN;
+        const N = 2 ** lg;
+        const x = s.x(lg);
+        el('line', { x1: x, x2: x, y1: s.pad.t, y2: s.h - s.pad.b, stroke: 'rgba(255,165,0,0.8)', 'stroke-width': 1.5 }, g);
+        methods.forEach(m => {
+          if (!m.on) return;
+          const v = valueOf(m, N);
+          const y = s.y(Math.log10(v));
+          if (y < s.pad.t - 4 || y > s.h - s.pad.b + 4) return;
+          el('circle', { cx: x, cy: y, r: 5, fill: m.color, stroke: '#1c1c1c', 'stroke-width': 2 }, g);
+        });
+        const flip = lg > 16;
+        const t = el('text', {
+          x: flip ? x - 6 : x + 6,
+          y: s.h - s.pad.b - 6,
+          'text-anchor': flip ? 'end' : 'start',
+          class: 'tick-label',
+          style: 'fill:#ffa500;font-weight:700'
+        }, g);
+        t.textContent = 'N = ' + Math.round(N).toLocaleString();
+        updateTable();
+      }
+
+      const tbody = document.getElementById('tbody');
+      function updateTable() {
+        const N = Math.round(2 ** state.logN);
+        document.getElementById('nLabel').textContent = N.toLocaleString();
+        document.getElementById('sideTitle').textContent = `At N = ${N.toLocaleString()}`;
+        document.getElementById('valHead').textContent = metric === 'mem' ? 'Memory' : 'FLOPs';
+        document.getElementById('statusHead').textContent = metric === 'mem' ? 'Fits 80 GB' : 'A100 time';
+        tbody.innerHTML = '';
+        methods.forEach(m => {
+          const v = valueOf(m, N);
+          const tr = document.createElement('tr');
+          if (!m.on) tr.className = 'off';
+          let col4 = '';
+          if (metric === 'mem') {
+            const fits = LH * (m.bytes ? m.bytes(N) : m.entries(N) * B) <= GPU;
+            col4 = `<td class="num ${fits ? 'ok' : 'bad'}">${fits ? 'yes' : 'no'}</td>`;
+          } else {
+            const sec = v / A100_SEC;
+            col4 = `<td class="num ${sec <= 1 ? 'ok' : 'bad'}">${fmtTime(sec)}</td>`;
+          }
+          tr.innerHTML = `<td><span class="dot" style="background:${m.color}"></span>${m.name}</td>
+            <td>${m.growth}</td>
+            <td class="num">${metric === 'mem' ? fmtBytes(v) : fmtFlops(v)}</td>
+            ${col4}`;
+          tr.addEventListener('click', () => toggle(m));
+          tbody.appendChild(tr);
+        });
+        const dense = methods[0];
+        const denseBytes = LH * dense.entries(N) * B;
+        const note = document.getElementById('note');
+        if (metric === 'mem') {
+          const flash = methods.find(m => m.id === 'flash');
+          note.innerHTML = flash.on
+            ? `FlashAttention keeps only a few numbers per query (${fmtBytes(LH * flash.bytes(N))} here) and recomputes the scores in the backward pass, so it needs less extra memory than any approximation while staying exact.`
+            : denseBytes > GPU
+              ? `Dense attention needs ${fmtBytes(denseBytes)} here, which no single GPU can hold. Every approximation still fits.`
+              : `Dense attention still fits at this length. Slide right and watch the pink line cross the 80 GB limit near N ≈ 10k.`;
+        } else {
+          note.innerHTML = `FlashAttention (dashed, when shown) sits exactly on the dense line: it is exact attention, so it still does all ${fmtFlops(LH * dense.flops(N))} of the work. At very long N, arithmetic becomes the limit, and that is why sliding windows are still used.`;
+        }
+      }
+
+      function toggle(m) {
+        m.on = !m.on;
+        if (m.on) m.justShown = true;
+        if (m.id === 'flash') document.getElementById('flashBtn').setAttribute('aria-pressed', String(m.on));
+        render();
+      }
+
+      function setLogN(lg) {
+        state.logN = Math.max(9, Math.min(20, lg));
+        document.getElementById('nSlider').value = String(state.logN);
+        updateCursor();
+      }
+
+      function stopPlay() {
+        if (playTween) playTween.kill();
+        playTween = null;
+        const b = document.getElementById('playBtn');
+        b.textContent = '▶ Play';
+        b.setAttribute('aria-pressed', 'false');
+      }
+
+      document.getElementById('playBtn').addEventListener('click', () => {
+        if (playTween) { stopPlay(); return; }
+        const b = document.getElementById('playBtn');
+        b.textContent = '❚❚ Pause';
+        b.setAttribute('aria-pressed', 'true');
+        if (state.logN >= 19.99) setLogN(9);
+        playTween = gsap.to(state, {
+          logN: 20,
+          duration: reduce ? 0.01 : (20 - state.logN) * 0.7,
+          ease: 'none',
+          onUpdate: () => setLogN(state.logN),
+          onComplete: stopPlay
+        });
+      });
+
+      document.getElementById('stepBtn').addEventListener('click', () => {
+        stopPlay();
+        const cur = 2 ** state.logN;
+        const next = markers.find(mk => mk.N > cur * 1.01) || markers[0];
+        const target = Math.log2(next.N);
+        if (reduce) { setLogN(target); return; }
+        gsap.to(state, { logN: target, duration: 0.6, ease: 'power2.inOut', onUpdate: () => setLogN(state.logN) });
+      });
+
+      document.querySelectorAll('[data-metric]').forEach(b => {
+        b.addEventListener('click', () => {
+          metric = b.dataset.metric;
+          document.querySelectorAll('[data-metric]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+          methods.forEach(m => { if (m.on) m.justShown = true; });
+          render();
+        });
+      });
+
+      document.getElementById('flashBtn').addEventListener('click', () => toggle(methods.find(m => m.id === 'flash')));
+      document.getElementById('nSlider').addEventListener('input', e => { stopPlay(); setLogN(Number(e.target.value)); });
+      window.addEventListener('resize', render);
+
+      render();
+    })();
+  </script>
+</body>
+</html>

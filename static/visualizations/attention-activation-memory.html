@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attention activation memory vs sequence length</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Light mode (default) — matches blog light theme */
+    :root {
+      --text: #0f172a;
+      --muted: #475569;
+      --one: #0284c7;
+      --all: #c026d3;
+      --warn: #b45309;
+      --warn-ink: #ffffff;
+      --danger: #dc2626;
+      --grid: rgba(15, 23, 42, 0.08);
+      --grid-strong: rgba(15, 23, 42, 0.22);
+      --band: rgba(15, 23, 42, 0.035);
+      --toggle-border: rgba(15, 23, 42, 0.18);
+      --toggle-bg: rgba(15, 23, 42, 0.04);
+      --toggle-text: #334155;
+      --seg-active-bg: #0f172a;
+      --seg-active-text: #ffffff;
+      --cursor: rgba(15, 23, 42, 0.35);
+      --marker-ring: #ffffff;
+    }
+    html[data-theme="dark"] {
+      --text: #e8eef6;
+      --muted: #94a3b8;
+      --one: #38bdf8;
+      --all: #e879f9;
+      --warn: #fbbf24;
+      --warn-ink: #0f172a;
+      --danger: #f87171;
+      --grid: rgba(148, 163, 184, 0.13);
+      --grid-strong: rgba(148, 163, 184, 0.34);
+      --band: rgba(148, 163, 184, 0.04);
+      --toggle-border: rgba(148, 163, 184, 0.24);
+      --toggle-bg: rgba(148, 163, 184, 0.10);
+      --toggle-text: #cbd5e1;
+      --seg-active-bg: #e2e8f0;
+      --seg-active-text: #0f172a;
+      --cursor: rgba(226, 232, 240, 0.42);
+      --marker-ring: #0f172a;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --text: #e8eef6;
+        --muted: #94a3b8;
+        --one: #38bdf8;
+        --all: #e879f9;
+        --warn: #fbbf24;
+        --warn-ink: #0f172a;
+        --danger: #f87171;
+        --grid: rgba(148, 163, 184, 0.13);
+        --grid-strong: rgba(148, 163, 184, 0.34);
+        --band: rgba(148, 163, 184, 0.04);
+        --toggle-border: rgba(148, 163, 184, 0.24);
+        --toggle-bg: rgba(148, 163, 184, 0.10);
+        --toggle-text: #cbd5e1;
+        --seg-active-bg: #e2e8f0;
+        --seg-active-text: #0f172a;
+        --cursor: rgba(226, 232, 240, 0.42);
+        --marker-ring: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      color: var(--text);
+      font-family: Nunito, Inter, system-ui, sans-serif;
+    }
+    .app {
+      height: 100%;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--toggle-border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--toggle-bg);
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--toggle-text);
+      padding: 5px 11px;
+      font: 600 12px/1 Nunito, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--seg-active-bg);
+      color: var(--seg-active-text);
+    }
+    .toggle {
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font: 600 12px/1 Nunito, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .toggle.active {
+      color: var(--warn-ink);
+      background: var(--warn);
+      border-color: var(--warn);
+    }
+    .stage {
+      position: relative;
+      flex: 0 1 auto;
+      width: 100%;
+      aspect-ratio: 960 / 335;
+      max-height: calc(100% - 76px);
+      overflow: hidden;
+    }
+    svg { display: block; width: 100%; height: 100%; touch-action: none; }
+    .footer {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font: 500 12px/1.2 Nunito, system-ui, sans-serif;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+    .legend i.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .readout {
+      margin: 0;
+      min-height: 1.35em;
+      color: var(--muted);
+      font: 500 13px/1.4 Nunito, system-ui, sans-serif;
+    }
+    .readout strong { color: var(--text); font-weight: 700; }
+    .tick-label, .x-title, .y-title {
+      fill: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+    }
+    .ref-label {
+      fill: var(--warn);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    @media (max-width: 700px) {
+      .readout { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Scale">
+        <button type="button" data-mode="linear" aria-pressed="true">Linear (0–32k)</button>
+        <button type="button" data-mode="log" aria-pressed="false">Log–log (512–128k)</button>
+      </div>
+      <button type="button" class="toggle active" id="a100Toggle" aria-pressed="true">A100 80 GB</button>
+    </div>
+    <section class="stage">
+      <svg id="chart" viewBox="0 0 960 335" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Attention activation memory versus sequence length, showing quadratic growth"></svg>
+    </section>
+    <div class="footer">
+      <div class="legend" aria-hidden="true">
+        <span><i style="--c:var(--one)"></i> one head</span>
+        <span><i style="--c:var(--all)"></i> 16 heads × 24 layers (384 tables)</span>
+        <span><i class="dot" style="--c:var(--warn)"></i> A100 80 GB</span>
+      </div>
+      <p class="readout" id="readout"></p>
+    </div>
+  </main>
+
+  <script>
+    const BYTES = 2;
+    const HEADS = 16;
+    const LAYERS = 24;
+    const TABLES = HEADS * LAYERS; // 384
+    const A100 = 80e9; // 80 GB (decimal, matches prose & closing chart)
+
+    const LANDMARKS_LIN = [2048, 8192, 16384, 24576, 32768];
+    const LANDMARKS_LOG = [512, 2048, 8192, 32768, 131072];
+
+    let mode = "linear"; // "linear" (0..32k, true parabola) | "log" (512..128k, log-log)
+    let showA100 = true;
+    let activeN = 8192;
+
+    const W = 960, H = 335;
+    const pad = { t: 14, r: 22, b: 42, l: 70 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+
+    function memOne(n) { return n * n * BYTES; }
+    function memAll(n) { return memOne(n) * TABLES; }
+
+    function formatN(n) {
+      if (n >= 1024) {
+        const k = n / 1024;
+        return Math.abs(k - Math.round(k)) < 0.05 ? `${Math.round(k)}k` : `${k.toFixed(1)}k`;
+      }
+      return String(Math.round(n));
+    }
+
+    function fmt(bytes) {
+      const units = [["TB", 1e12], ["GB", 1e9], ["MB", 1e6], ["KB", 1e3]];
+      for (const [u, v] of units) {
+        if (bytes >= v) {
+          const val = bytes / v;
+          return `${val >= 100 ? val.toFixed(0) : val.toFixed(1)} ${u}`;
+        }
+      }
+      return `${Math.round(bytes)} B`;
+    }
+
+    function getScales() {
+      if (mode === "linear") {
+        const xMax = 32768;
+        const yMax = 900e9; // 900 GB (32k = 825 GB)
+        return {
+          x: (n) => pad.l + plotW * (n / xMax),
+          y: (b) => pad.t + plotH * (1 - b / yMax),
+          invX: (px) => Math.max(512, Math.min(xMax, ((px - pad.l) / plotW) * xMax)),
+          landmarks: LANDMARKS_LIN
+        };
+      }
+      const xMin = Math.log2(512), xMax = Math.log2(131072);
+      const yMin = 5, yMax = 13.3; // 100 KB .. ~20 TB
+      return {
+        x: (n) => pad.l + plotW * ((Math.log2(n) - xMin) / (xMax - xMin)),
+        y: (b) => pad.t + plotH * (1 - (Math.log10(b) - yMin) / (yMax - yMin)),
+        invX: (px) => {
+          const t = Math.max(0, Math.min(1, (px - pad.l) / plotW));
+          return 2 ** (xMin + t * (xMax - xMin));
+        },
+        landmarks: LANDMARKS_LOG
+      };
+    }
+
+    function updateReadout() {
+      const el = document.getElementById("readout");
+      const one = memOne(activeN);
+      const all = memAll(activeN);
+      const ratio = all / A100;
+      el.innerHTML = all > A100
+        ? `At <strong>N = ${formatN(activeN)}</strong>, one head needs <strong style="color:var(--one)">${fmt(one)}</strong>. All ${TABLES} tables need <strong style="color:var(--all)">${fmt(all)}</strong> — about <strong style="color:var(--danger)">${ratio.toFixed(1)}×</strong> one A100.`
+        : `At <strong>N = ${formatN(activeN)}</strong>, one head needs <strong style="color:var(--one)">${fmt(one)}</strong>. All ${TABLES} tables need <strong style="color:var(--all)">${fmt(all)}</strong> — still under one A100, before weights and gradients.`;
+    }
+
+    function draw() {
+      const svg = document.getElementById("chart");
+      const s = getScales();
+      let grid = "";
+
+      if (mode === "linear") {
+        const yTicks = [0, 200e9, 400e9, 600e9, 800e9];
+        yTicks.forEach((b) => {
+          const yy = s.y(b);
+          grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid-strong)" stroke-width="1"/>`;
+          grid += `<text class="tick-label" x="${pad.l - 10}" y="${yy + 4}" text-anchor="end">${b === 0 ? "0" : `${b / 1e9} GB`}</text>`;
+        });
+        [0, 8192, 16384, 24576, 32768].forEach((n) => {
+          const xx = s.x(n);
+          grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + plotH}" stroke="var(--grid)" stroke-width="0.9"/>`;
+          grid += `<text class="tick-label" x="${xx}" y="${H - 16}" text-anchor="middle">${formatN(n)}</text>`;
+        });
+      } else {
+        const yDecades = [5, 6, 7, 8, 9, 10, 11, 12, 13];
+        yDecades.forEach((d, i) => {
+          if (i < yDecades.length - 1 && i % 2 === 0) {
+            const y0 = s.y(10 ** d), y1 = s.y(10 ** (d + 1));
+            grid += `<rect x="${pad.l}" y="${y1}" width="${plotW}" height="${y0 - y1}" fill="var(--band)"/>`;
+          }
+          const yy = s.y(10 ** d);
+          grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid-strong)" stroke-width="1"/>`;
+          grid += `<text class="tick-label" x="${pad.l - 10}" y="${yy + 4}" text-anchor="end">${fmt(10 ** d).replace(".0", "")}</text>`;
+          if (d < 13) {
+            for (const m of [2, 3, 4, 5, 6, 7, 8, 9]) {
+              const yym = s.y(m * 10 ** d);
+              grid += `<line x1="${pad.l}" y1="${yym}" x2="${W - pad.r}" y2="${yym}" stroke="var(--grid)" stroke-width="0.7"/>`;
+            }
+          }
+        });
+        [512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072].forEach((n) => {
+          const xx = s.x(n);
+          const major = LANDMARKS_LOG.includes(n);
+          grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + plotH}" stroke="${major ? "var(--grid-strong)" : "var(--grid)"}" stroke-width="${major ? 1 : 0.75}"/>`;
+          if (major) grid += `<text class="tick-label" x="${xx}" y="${H - 16}" text-anchor="middle">${formatN(n)}</text>`;
+        });
+      }
+
+      // Sample curve densely
+      const ns = [];
+      if (mode === "linear") {
+        for (let n = 0; n <= 32768; n += 256) ns.push(n);
+      } else {
+        for (let e = 9; e <= 17.0001; e += 0.08) ns.push(2 ** e);
+      }
+      const onePath = ns.map((n, i) => `${i ? "L" : "M"} ${s.x(n).toFixed(2)} ${s.y(Math.max(1, memOne(n))).toFixed(2)}`).join(" ");
+      const allPath = ns.map((n, i) => `${i ? "L" : "M"} ${s.x(n).toFixed(2)} ${s.y(Math.max(1, memAll(n))).toFixed(2)}`).join(" ");
+
+      let ref = "";
+      if (showA100) {
+        const yy = s.y(A100);
+        ref = `
+          <line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text class="ref-label" x="${W - pad.r}" y="${yy - 7}" text-anchor="end">A100 80 GB</text>
+        `;
+      }
+
+      // Landmark dots
+      let landmarks = "";
+      s.landmarks.forEach((n) => {
+        landmarks += `<circle cx="${s.x(n)}" cy="${s.y(memOne(n))}" r="3.2" fill="var(--one)" opacity="0.55"/>`;
+        landmarks += `<circle cx="${s.x(n)}" cy="${s.y(memAll(n))}" r="3.2" fill="var(--all)" opacity="0.55"/>`;
+      });
+
+      // Active crosshair & dots
+      const clampedN = mode === "linear" ? Math.min(32768, activeN) : activeN;
+      const cx = s.x(clampedN);
+      const yOne = s.y(memOne(clampedN));
+      const yAll = s.y(memAll(clampedN));
+
+      const xCaption = mode === "linear"
+        ? "sequence length N (linear — move across plot to inspect)"
+        : "sequence length N (log₂ — move across plot to inspect)";
+      const yCaption = mode === "linear" ? "memory (linear)" : "memory (log₁₀)";
+
+      svg.innerHTML = `
+        ${grid}
+        ${ref}
+        <path d="${onePath}" fill="none" stroke="var(--one)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="${allPath}" fill="none" stroke="var(--all)" stroke-width="2.6" stroke-linecap="round"/>
+        ${landmarks}
+        <g id="cursor">
+          <line x1="${cx}" y1="${pad.t}" x2="${cx}" y2="${pad.t + plotH}" stroke="var(--cursor)" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <circle cx="${cx}" cy="${yOne}" r="5.5" fill="var(--one)" stroke="var(--marker-ring)" stroke-width="1.8"/>
+          <circle cx="${cx}" cy="${yAll}" r="6" fill="var(--all)" stroke="var(--marker-ring)" stroke-width="1.8"/>
+        </g>
+        <rect id="scrub" x="${pad.l}" y="${pad.t}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:ew-resize"/>
+        <text class="x-title" x="${pad.l + plotW / 2}" y="${H - 2}" text-anchor="middle">${xCaption}</text>
+        <text class="y-title" x="14" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${pad.t + plotH / 2})">${yCaption}</text>
+      `;
+
+      const scrub = document.getElementById("scrub");
+      function handlePtr(e) {
+        const rect = svg.getBoundingClientRect();
+        const px = ((e.clientX - rect.left) / rect.width) * W;
+        let n = s.invX(px);
+        // Gentle snap to landmarks when within 12 svg px
+        for (const lm of s.landmarks) {
+          if (Math.abs(s.x(lm) - px) < 12) { n = lm; break; }
+        }
+        activeN = Math.round(n);
+        draw();
+      }
+      scrub.addEventListener("pointermove", handlePtr);
+      scrub.addEventListener("pointerdown", handlePtr);
+
+      updateReadout();
+    }
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === btn))
+        );
+        if (mode === "linear" && activeN > 32768) activeN = 32768;
+        draw();
+      });
+    });
+
+    document.getElementById("a100Toggle").addEventListener("click", (e) => {
+      showA100 = !showA100;
+      e.currentTarget.classList.toggle("active", showA100);
+      e.currentTarget.setAttribute("aria-pressed", String(showA100));
+      draw();
+    });
+
+    (function syncTheme() {
+      function apply(theme) {
+        if (theme) document.documentElement.setAttribute("data-theme", theme);
+        else document.documentElement.removeAttribute("data-theme");
+      }
+      function readParent() {
+        try { return window.parent.document.documentElement.getAttribute("data-theme"); }
+        catch (e) { return null; }
+      }
+      apply(readParent());
+      try {
+        const obs = new MutationObserver(() => apply(readParent()));
+        obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      } catch (e) {}
+    })();
+
+    draw();
+  </script>
+</body>
+</html>

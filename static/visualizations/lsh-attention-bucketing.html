@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LSH Bucketing in Reformer</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1c1c1c;
+      --panel: #242424;
+      --panel-inner: #161616;
+      --border: rgba(255,255,255,0.12);
+      --text: #ffffff;
+      --muted: #c8cdd4;
+      --dim: #8b939e;
+      --orange: #ffa500;
+      --cyan: #3ed0f0;
+      --pink: #ff60ad;
+      --green: #b0f580;
+      --violet: #b69cff;
+      --gold: #ffe066;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(62,208,240,0.12), transparent 28%),
+        radial-gradient(circle at 86% 14%, rgba(255,165,0,0.10), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+    .app {
+      height: 100vh;
+      padding: 12px 16px 10px;
+      display: grid;
+      grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+      max-width: 780px;
+    }
+    .stepbar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .stepbtn {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stepbtn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .stepbtn.active {
+      background: rgba(255,165,0,0.20);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .stepbtn .num {
+      display: inline-block;
+      color: var(--orange);
+      margin-right: 4px;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+    }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.34);
+      background: rgba(255,255,255,0.11);
+      color: #fff;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 150ms ease, transform 150ms ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+    .btn[aria-pressed="true"] { background: rgba(255,165,0,0.28); border-color: var(--orange); }
+    select {
+      background: #2a2a2a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.34);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .lbl {
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .spacer { flex: 1; }
+    .hint {
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+    .stage {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      gap: 10px;
+    }
+    .card {
+      min-height: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(36,36,36,0.92);
+      overflow: hidden;
+      position: relative;
+    }
+    .circle-card {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px 0;
+      gap: 8px;
+    }
+    .kicker {
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--gold);
+    }
+    .circle-wrap {
+      position: relative;
+      min-height: 0;
+    }
+    .circle-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .right {
+      padding: 10px 12px;
+      display: grid;
+      grid-template-rows: auto auto minmax(92px, 0.95fr) minmax(135px, 1.35fr) auto;
+      gap: 8px;
+    }
+    .right h2 {
+      margin: 0;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .caption {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.38;
+      color: #e8ecf2;
+    }
+    .subpanel {
+      position: relative;
+      min-height: 0;
+      border-radius: 10px;
+      background: var(--panel-inner);
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .subpanel canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .metric {
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      min-width: 0;
+    }
+    .metric .k {
+      color: var(--dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metric .v {
+      margin-top: 2px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(12px, 1.35vw, 15px);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+    }
+    .sw { display: inline-flex; align-items: center; gap: 6px; }
+    .ln { width: 18px; height: 0; border-top: 2.5px solid; display: inline-block; }
+    .ring-icon {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid #ffd591;
+    }
+    @media (max-width: 760px) {
+      body { overflow: auto; height: auto; }
+      .app { height: auto; min-height: 100vh; padding: 12px; }
+      .stepbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage { grid-template-columns: 1fr; }
+      .circle-wrap { height: 320px; }
+      .right { grid-template-rows: auto auto 105px 185px auto; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>How LSH finds big attention scores without checking every pair</h1>
+        <div class="subtitle">Reformer shares query and key directions on a circle: <strong>closer arrows = bigger dot product</strong>. Step through how random slices assign buckets, sort neighbors together, and shrink the score table to tiny blocks.</div>
+      </div>
+    </header>
+
+    <div class="stepbar" id="stepbar" role="tablist" aria-label="LSH walkthrough steps"></div>
+
+    <div class="controls">
+      <button class="btn" id="playBtn" aria-pressed="false">▶ Play</button>
+      <button class="btn" id="prevBtn">‹ Prev</button>
+      <button class="btn" id="nextBtn">Next ›</button>
+      <button class="btn" id="rehashBtn">New random spin</button>
+      <span class="lbl">slices</span>
+      <select id="bucketSel" aria-label="Number of bucket slices">
+        <option value="4" selected>4 buckets</option>
+        <option value="6">6 buckets</option>
+      </select>
+      <span class="spacer"></span>
+      <span class="hint">Click any dot on the circle to change query</span>
+    </div>
+
+    <section class="stage">
+      <article class="card circle-card">
+        <div class="card-top">
+          <span class="kicker" id="circleTitle">1 · Direction space (unit circle)</span>
+          <span class="badge" id="queryBadge">query: t7</span>
+        </div>
+        <div class="circle-wrap">
+          <canvas id="circle" aria-label="Token vectors on the unit circle and hash slices"></canvas>
+        </div>
+      </article>
+
+      <article class="card right">
+        <h2 id="stepTitle"></h2>
+        <p class="caption" id="caption"></p>
+        <div class="subpanel"><canvas id="strip" aria-label="Token sequence before and after sorting by bucket"></canvas></div>
+        <div class="subpanel"><canvas id="matrix" aria-label="12 by 12 score matrix showing chunked block attention"></canvas></div>
+        <div class="metrics">
+          <div class="metric"><div class="k">pairs scored</div><div class="v" id="mPairs">–</div></div>
+          <div class="metric"><div class="k">query top-2</div><div class="v" id="mQuery">–</div></div>
+          <div class="metric"><div class="k">avg recall</div><div class="v" id="mAvg">–</div></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="legend">
+      <span class="sw"><span class="ring-icon"></span>query's true top-2 matches</span>
+      <span class="sw"><span class="ln" style="border-color:#ffffff"></span>scored (same bucket)</span>
+      <span class="sw"><span class="ln" style="border-color:#ff60ad;border-top-style:dashed"></span>missed across slice line</span>
+      <span class="sw"><span class="ln" style="border-color:#ffe066"></span>recovered in round 2</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const T = 12;
+      const CHUNK = 3; // 12 tokens -> 4 chunks of 3
+      const COLORS = ['#3ed0f0', '#ffa500', '#b0f580', '#b69cff', '#ff60ad', '#ffe066'];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const deg = d => (d * Math.PI) / 180;
+
+      // 12 tokens on the unit circle arranged in 4 directional clusters of 3.
+      // Every pair is >= 22 deg apart so dots and labels never collide.
+      // Sequence indices (seq: 0..11 -> t1..t12) scramble clusters across the sentence.
+      const tokens = [
+        // Cluster A (top-right): t2, t7 (default query), t11
+        { ang: deg(20),  seq: 1  },
+        { ang: deg(42),  seq: 6  },
+        { ang: deg(64),  seq: 10 },
+        // Cluster B (top-left): t1, t5, t9
+        { ang: deg(96),  seq: 0  },
+        { ang: deg(118), seq: 4  },
+        { ang: deg(140), seq: 8  },
+        // Cluster C (bottom-left): t3, t8, t12
+        { ang: deg(196), seq: 2  },
+        { ang: deg(218), seq: 7  },
+        { ang: deg(240), seq: 11 },
+        // Cluster D (bottom-right): t4, t6, t10
+        { ang: deg(276), seq: 3  },
+        { ang: deg(298), seq: 5  },
+        { ang: deg(320), seq: 9  }
+      ];
+
+      function cosSim(a, b) { return Math.cos(tokens[a].ang - tokens[b].ang); }
+      const top2 = tokens.map((_, i) =>
+        Array.from({ length: T }, (_, j) => j)
+          .filter(j => j !== i)
+          .sort((a, b) => cosSim(i, b) - cosSim(i, a))
+          .slice(0, 2)
+      );
+
+      // Default rotations (boundary angle of slice 0):
+      // Round 1 at 53 deg splits Cluster A right between t7 (42 deg) and t11 (64 deg),
+      // while keeping Clusters B & D intact and making B2/B4 span 2 chunks.
+      // Round 2 at 356 deg moves the boundary away and reunites t7 with t11.
+      let nb = 4;
+      let rot = { a: deg(53), b: deg(356) };
+      let seed = 11;
+      function nextRand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      function normAng(a) {
+        const tau = Math.PI * 2;
+        return ((a % tau) + tau) % tau;
+      }
+
+      // Slice k covers [boundary + k*step, boundary + (k+1)*step)
+      function bucketOf(ang, boundary) {
+        const step = (Math.PI * 2) / nb;
+        const rel = normAng(ang - boundary);
+        return Math.floor(rel / step);
+      }
+
+      function computeRound(boundary) {
+        const b = tokens.map(t => bucketOf(t.ang, boundary));
+        const order = Array.from({ length: T }, (_, i) => i)
+          .sort((x, y) => b[x] - b[y] || tokens[x].seq - tokens[y].seq);
+        const pos = new Array(T);
+        const chunk = new Array(T);
+        order.forEach((tok, p) => {
+          pos[tok] = p;
+          chunk[tok] = Math.floor(p / CHUNK);
+        });
+        return { b, order, pos, chunk };
+      }
+
+      // True Reformer rule: chunk c attends to chunk c and chunk c-1, masked to same bucket.
+      function attendsInRound(rd, q, k) {
+        if (rd.b[q] !== rd.b[k]) return false;
+        const dq = rd.chunk[q] - rd.chunk[k];
+        return dq === 0 || dq === 1;
+      }
+
+      let r1 = computeRound(rot.a);
+      let r2 = computeRound(rot.b);
+      const origPos = tokens.map(t => t.seq);
+
+      const state = {
+        step: 0,
+        query: 1, // t7 (42 deg)
+        boundary: rot.a - deg(55),
+        wedgeA: 0,
+        colorT: 0,
+        sortFrom: origPos.slice(),
+        sortTo: origPos.slice(),
+        sortT: 0,
+        chunkA: 0,
+        linkT: 0,
+        round2T: 0
+      };
+
+      const steps = [
+        {
+          short: '1 · Goal',
+          title: '1 · Close arrows = big attention scores',
+          text: 'In sentence order (t1…t12), t7’s best matches (t2 and t11, ringed) are scattered far apart. On the direction circle they sit right next to it. Checking every pair would cost 12×12 = 144 scores.'
+        },
+        {
+          short: '2 · Slice',
+          title: '2 · Drop random slices to assign buckets  O(N)',
+          text: 'Spin a pinwheel of equal slices onto the circle. Each token gets its slice’s label (B1…B4) in one cheap projection—no pairwise dot products yet. Nearby arrows usually get the same color.'
+        },
+        {
+          short: '3 · Sort & chunk',
+          title: '3 · Sort by bucket and cut into chunks  O(N log N)',
+          text: 'Slide tokens so matching colors sit side by side, then cut the strip into equal chunks of 3. Each chunk only scores itself and the previous chunk—turning the dense square into tiny blocks.'
+        },
+        {
+          short: '4 · Attend & catch',
+          title: '4 · Fast inside a bucket—blind across a slice line',
+          text: 'The query scores only same-bucket neighbors in its chunk window. It finds t2 right away, but t11 landed just across the slice line—so Round 1 misses it completely.'
+        },
+        {
+          short: '5 · Round 2',
+          title: '5 · Spin again: a second angle catches the miss',
+          text: 'Hash a second time with a fresh random angle and take the union of both rounds. The slice boundary moves away, putting t7 and t11 in the same bucket (gold link) while still skipping most pairs.'
+        }
+      ];
+
+      const stepbar = document.getElementById('stepbar');
+      steps.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'stepbtn';
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.innerHTML = `<span class="num">${i + 1}</span>${s.short.replace(/^\d+\s*·\s*/, '')}`;
+        btn.addEventListener('click', () => { stopPlay(); setStep(i); });
+        stepbar.appendChild(btn);
+      });
+
+      const circle = document.getElementById('circle');
+      const cctx = circle.getContext('2d');
+      const strip = document.getElementById('strip');
+      const sctx = strip.getContext('2d');
+      const matrix = document.getElementById('matrix');
+      const mctx = matrix.getContext('2d');
+
+      function fit(canvas, ctx) {
+        const r = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.round(r.width * dpr));
+        canvas.height = Math.max(1, Math.round(r.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: r.width, h: r.height };
+      }
+
+      function hexA(hex, a) {
+        const v = parseInt(hex.slice(1), 16);
+        return `rgba(${(v >> 16) & 255},${(v >> 8) & 255},${v & 255},${a})`;
+      }
+
+      function mix(c1, c2, t) {
+        const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
+        const ch = s => Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t);
+        return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+      }
+
+      function activeRound() { return state.round2T > 0.5 ? r2 : r1; }
+
+      function circleGeom(w, h) {
+        const R = Math.max(55, Math.min(w, h) * 0.36);
+        return { cx: w / 2, cy: h / 2 + 2, R };
+      }
+
+      function tokXY(i, g) {
+        return {
+          x: g.cx + Math.cos(tokens[i].ang) * g.R,
+          y: g.cy - Math.sin(tokens[i].ang) * g.R
+        };
+      }
+
+      function drawCircle() {
+        const { w, h } = fit(circle, cctx);
+        const ctx = cctx;
+        ctx.clearRect(0, 0, w, h);
+        const g = circleGeom(w, h);
+        const { cx, cy, R } = g;
+        const stepA = (Math.PI * 2) / nb;
+        const rd = activeRound();
+        const q = state.query;
+
+        // Slices (pinwheel)
+        if (state.wedgeA > 0.01) {
+          const sliceR = R * 1.13;
+          for (let k = 0; k < nb; k++) {
+            const a0 = state.boundary + k * stepA;
+            const a1 = a0 + stepA;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, sliceR, -a1, -a0);
+            ctx.closePath();
+            ctx.fillStyle = hexA(COLORS[k % COLORS.length], 0.13 * state.wedgeA);
+            ctx.fill();
+
+            // Slice boundary line
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(a0) * sliceR, cy - Math.sin(a0) * sliceR);
+            ctx.strokeStyle = `rgba(255,255,255,${0.34 * state.wedgeA})`;
+            ctx.lineWidth = 1.25;
+            ctx.stroke();
+
+            // Bucket label B1..Bn inside slice near inner ring
+            const mid = a0 + stepA / 2;
+            const lx = cx + Math.cos(mid) * (R * 0.40);
+            const ly = cy - Math.sin(mid) * (R * 0.40);
+            ctx.fillStyle = hexA(COLORS[k % COLORS.length], 0.85 * state.wedgeA);
+            ctx.font = '700 11px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`B${k + 1}`, lx, ly);
+          }
+
+          // Highlight reference rotation spoke (slice 0 boundary)
+          const spX = cx + Math.cos(state.boundary) * (sliceR + 6);
+          const spY = cy - Math.sin(state.boundary) * (sliceR + 6);
+          ctx.save();
+          ctx.strokeStyle = `rgba(255,213,145,${0.85 * state.wedgeA})`;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(spX, spY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Unit circle outline
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Center dot
+        ctx.beginPath();
+        ctx.arc(cx, cy, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        ctx.fill();
+
+        const qp = tokXY(q, g);
+
+        // Attention links (Steps 4 & 5); defer pill labels so they render above all dots
+        const callouts = [];
+        if (state.linkT > 0.01) {
+          for (let j = 0; j < T; j++) {
+            if (j === q) continue;
+            const p = tokXY(j, g);
+            const hit1 = attendsInRound(r1, q, j);
+            const hit2 = attendsInRound(r2, q, j);
+            const isTop = top2[q].includes(j);
+
+            let color = null, dash = [], alpha = state.linkT, label = null;
+            if (hit1) {
+              color = '#ffffff';
+            } else if (hit2 && state.round2T > 0.05) {
+              color = '#ffe066';
+              alpha = state.round2T;
+              if (isTop) label = 'caught in R2';
+            } else if (isTop) {
+              color = '#ff60ad';
+              dash = [5, 4];
+              label = 'missed';
+            }
+            if (!color) continue;
+
+            // Curved chord pulled slightly inward so links stay readable
+            const mx = (qp.x + p.x) * 0.5 * 0.84 + cx * 0.16;
+            const my = (qp.y + p.y) * 0.5 * 0.84 + cy * 0.16;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, alpha) * 0.92;
+            ctx.strokeStyle = color;
+            ctx.setLineDash(dash);
+            ctx.lineWidth = color === '#ff60ad' ? 2.4 : 2.6;
+            ctx.beginPath();
+            ctx.moveTo(qp.x, qp.y);
+            ctx.quadraticCurveTo(mx, my, qp.x + (p.x - qp.x) * Math.min(1, alpha), qp.y + (p.y - qp.y) * Math.min(1, alpha));
+            ctx.stroke();
+            ctx.restore();
+
+            if (label && alpha > 0.7) {
+              // Place callout cleanly inward along the bisector, away from rim dots
+              const midAng = Math.atan2(
+                Math.sin(tokens[q].ang) + Math.sin(tokens[j].ang),
+                Math.cos(tokens[q].ang) + Math.cos(tokens[j].ang)
+              );
+              callouts.push({
+                label,
+                color,
+                x: cx + Math.cos(midAng) * (R * 0.66),
+                y: cy - Math.sin(midAng) * (R * 0.66)
+              });
+            }
+          }
+        }
+
+        // Token vectors, dots, and clean outward labels
+        for (let i = 0; i < T; i++) {
+          const p = tokXY(i, g);
+          const col = mix('#8d95a0', COLORS[rd.b[i] % COLORS.length], state.colorT);
+
+          // Vector arrow from origin
+          ctx.save();
+          ctx.globalAlpha = i === q ? 0.65 : 0.28;
+          ctx.strokeStyle = i === q ? '#ffffff' : col;
+          ctx.lineWidth = i === q ? 2 : 1.25;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ctx.restore();
+
+          // True top-2 halo ring
+          if (top2[q].includes(i)) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 12.5, 0, Math.PI * 2);
+            ctx.strokeStyle = '#ffd591';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+
+          // Query outer glow
+          if (i === q) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 14, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.14)';
+            ctx.fill();
+          }
+
+          // Token dot
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, i === q ? 9 : 7, 0, Math.PI * 2);
+          ctx.fillStyle = col;
+          ctx.fill();
+          if (i === q) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+          }
+
+          // Outward label strictly along radial ray — guaranteed zero collisions
+          const labelR = R + (i === q ? 26 : 22);
+          const lx = cx + Math.cos(tokens[i].ang) * labelR;
+          const ly = cy - Math.sin(tokens[i].ang) * labelR;
+          const text = `t${tokens[i].seq + 1}`;
+          ctx.font = i === q ? '700 11.5px JetBrains Mono, monospace' : '400 10.5px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (i === q) {
+            const pill = `Q: ${text}`;
+            const pw = ctx.measureText(pill).width + 10;
+            const px = Math.max(pw / 2 + 4, Math.min(w - pw / 2 - 4, lx));
+            const py = Math.max(12, Math.min(h - 12, ly));
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.roundRect(px - pw / 2, py - 9, pw, 18, 5);
+            ctx.fill();
+            ctx.fillStyle = '#111111';
+            ctx.fillText(pill, px, py + 0.5);
+          } else {
+            ctx.fillStyle = top2[q].includes(i) ? '#ffd591' : '#d8dde4';
+            ctx.fillText(text, lx, ly);
+          }
+        }
+
+        // Draw callout badges on top of everything
+        callouts.forEach(c => {
+          ctx.save();
+          ctx.font = '700 9.5px JetBrains Mono, monospace';
+          const tw = ctx.measureText(c.label).width + 10;
+          const bx = Math.max(tw / 2 + 4, Math.min(w - tw / 2 - 4, c.x));
+          const by = Math.max(12, Math.min(h - 12, c.y));
+          ctx.fillStyle = 'rgba(18,18,18,0.94)';
+          ctx.beginPath();
+          ctx.roundRect(bx - tw / 2, by - 9, tw, 18, 4);
+          ctx.fill();
+          ctx.strokeStyle = c.color;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.fillStyle = c.color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.label, bx, by + 0.5);
+          ctx.restore();
+        });
+      }
+
+      function drawStrip() {
+        const { w, h } = fit(strip, sctx);
+        const ctx = sctx;
+        ctx.clearRect(0, 0, w, h);
+        const pad = 12;
+        const cellW = (w - pad * 2) / T;
+        const boxH = Math.min(32, Math.max(22, h * 0.34));
+        const y = h * 0.5 - boxH * 0.5 + 3;
+        const rd = activeRound();
+        const q = state.query;
+
+        // Top label
+        ctx.fillStyle = '#c8cdd4';
+        ctx.font = '700 10px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        const heading = state.sortT > 0.5
+          ? `sorted by bucket (${state.round2T > 0.5 ? 'round 2' : 'round 1'}) → 4 chunks of ${CHUNK}`
+          : 'tokens in original sentence order (t1 … t12)';
+        ctx.fillText(heading, pad, 7);
+
+        // Chunk frames (Steps 3–5)
+        if (state.chunkA > 0.01) {
+          const nChunks = T / CHUNK;
+          const qChunk = rd.chunk[q];
+          for (let c = 0; c < nChunks; c++) {
+            const x0 = pad + c * CHUNK * cellW;
+            const cw = CHUNK * cellW;
+            const isActiveChunk = state.linkT > 0.2 && (c === qChunk || c === qChunk - 1);
+            ctx.save();
+            ctx.globalAlpha = state.chunkA;
+            if (isActiveChunk) {
+              ctx.fillStyle = 'rgba(255,213,145,0.09)';
+              ctx.beginPath();
+              ctx.roundRect(x0 + 1, y - 7, cw - 2, boxH + 14, 7);
+              ctx.fill();
+            }
+            ctx.strokeStyle = isActiveChunk ? 'rgba(255,213,145,0.9)' : 'rgba(255,213,145,0.38)';
+            ctx.lineWidth = isActiveChunk ? 1.5 : 1;
+            ctx.setLineDash([4, 3]);
+            ctx.strokeRect(x0 + 1.5, y - 7, cw - 3, boxH + 14);
+            ctx.setLineDash([]);
+            ctx.fillStyle = isActiveChunk ? '#ffd591' : 'rgba(255,213,145,0.65)';
+            ctx.font = '700 9px JetBrains Mono, monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            const tag = isActiveChunk && c === qChunk - 1 ? `chunk ${c + 1} (prev)` : `chunk ${c + 1}`;
+            ctx.fillText(tag, x0 + cw / 2, y + boxH + 10);
+            ctx.restore();
+          }
+        }
+
+        // Token pills gliding from original -> sorted order
+        for (let i = 0; i < T; i++) {
+          const p = state.sortFrom[i] + (state.sortTo[i] - state.sortFrom[i]) * state.sortT;
+          const x = pad + p * cellW;
+          const col = mix('#7b838e', COLORS[rd.b[i] % COLORS.length], state.colorT);
+          const hit = state.linkT > 0.2 && (
+            i === q ||
+            attendsInRound(r1, q, i) ||
+            (state.round2T > 0.5 && attendsInRound(r2, q, i))
+          );
+
+          ctx.beginPath();
+          ctx.roundRect(x + 2.5, y, cellW - 5, boxH, 6);
+          ctx.fillStyle = col.replace('rgb', 'rgba').replace(')', `,${hit ? 0.82 : 0.30})`);
+          ctx.fill();
+
+          if (i === q) {
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else if (top2[q].includes(i)) {
+            ctx.strokeStyle = '#ffd591';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `700 ${Math.max(9, Math.min(11, cellW * 0.34))}px JetBrains Mono, monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`t${tokens[i].seq + 1}`, x + cellW / 2, y + boxH / 2 + 0.5);
+        }
+      }
+
+      function drawMatrix() {
+        const { w, h } = fit(matrix, mctx);
+        const ctx = mctx;
+        ctx.clearRect(0, 0, w, h);
+
+        const rd = activeRound();
+        const q = state.query;
+        const padT = 22, padB = 12, padL = 12;
+        const size = Math.max(60, Math.min(h - padT - padB, w * 0.44));
+        const left = padL + 18;
+        const top = padT + (h - padT - padB - size) / 2;
+        const cell = size / T;
+
+        // Title
+        ctx.fillStyle = '#c8cdd4';
+        ctx.font = '700 10px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        const showSparse = state.step >= 2;
+        ctx.fillText(
+          showSparse ? 'score table in sorted order (only lit cells computed)' : 'dense score table (every query checks every key)',
+          padL, 6
+        );
+
+        // Background
+        ctx.fillStyle = 'rgba(255,255,255,0.03)';
+        ctx.fillRect(left, top, size, size);
+
+        // Order of rows/cols: original order in steps 0-1, sorted order in steps 2-4
+        const ord = showSparse ? rd.order : Array.from({ length: T }, (_, p) => tokens.findIndex(t => t.seq === p));
+
+        for (let r = 0; r < T; r++) {
+          const qi = ord[r];
+          for (let c = 0; c < T; c++) {
+            const kj = ord[c];
+            const x = left + c * cell;
+            const y = top + r * cell;
+            let fill = null;
+
+            if (!showSparse) {
+              fill = qi === q ? 'rgba(255,255,255,0.72)' : 'rgba(255,96,173,0.34)';
+            } else {
+              const inR1 = attendsInRound(r1, qi, kj);
+              const inR2 = attendsInRound(r2, qi, kj);
+              const inCur = attendsInRound(rd, qi, kj);
+              if (inCur) {
+                const col = COLORS[rd.b[qi] % COLORS.length];
+                fill = qi === q ? '#ffffff' : hexA(col, 0.72);
+              } else if (state.step === 4 && inR1 && !inR2) {
+                fill = 'rgba(255,255,255,0.18)';
+              }
+            }
+
+            if (fill) {
+              ctx.fillStyle = fill;
+              ctx.fillRect(x + 0.8, y + 0.8, cell - 1.6, cell - 1.6);
+            }
+          }
+        }
+
+        // Chunk block outlines (diagonal + previous chunk) in sorted view
+        if (showSparse) {
+          const nChunks = T / CHUNK;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255,213,145,0.45)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 2]);
+          for (let ch = 0; ch < nChunks; ch++) {
+            const y0 = top + ch * CHUNK * cell;
+            const xSelf = left + ch * CHUNK * cell;
+            ctx.strokeRect(xSelf, y0, CHUNK * cell, CHUNK * cell);
+            if (ch > 0) {
+              const xPrev = left + (ch - 1) * CHUNK * cell;
+              ctx.strokeRect(xPrev, y0, CHUNK * cell, CHUNK * cell);
+            }
+          }
+          ctx.restore();
+        }
+
+        // Highlight active query row
+        const qRow = ord.indexOf(q);
+        ctx.strokeStyle = '#ffa500';
+        ctx.lineWidth = 1.6;
+        ctx.strokeRect(left - 1, top + qRow * cell - 1, size + 2, cell + 2);
+
+        // Outer border
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(left, top, size, size);
+
+        // Side explanation next to the matrix
+        const tx = left + size + 16;
+        const tw = w - tx - 10;
+        if (tw > 90) {
+          const lines = getMatrixNotes(q);
+          let cy = top + 6;
+          lines.forEach(item => {
+            ctx.fillStyle = item.color || '#d8dde4';
+            ctx.font = item.bold ? '700 11px JetBrains Mono, monospace' : '400 11px JetBrains Mono, monospace';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            cy = wrapText(ctx, item.text, tx, cy, tw, 15) + 6;
+          });
+        }
+      }
+
+      function wrapText(ctx, text, x, y, maxW, lh) {
+        const words = text.split(' ');
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, y);
+            line = words[i];
+            y += lh;
+          } else {
+            line = test;
+          }
+        }
+        if (line) { ctx.fillText(line, x, y); y += lh; }
+        return y;
+      }
+
+      function getMatrixNotes(q) {
+        const qName = `t${tokens[q].seq + 1}`;
+        const t2 = top2[q].map(i => `t${tokens[i].seq + 1}`).join(' & ');
+        if (state.step === 0) {
+          return [
+            { text: `Dense: all ${T * T} pairs`, color: '#ff60ad', bold: true },
+            { text: `${qName} checks all ${T} keys just to find ${t2}.` }
+          ];
+        }
+        if (state.step === 1) {
+          return [
+            { text: 'Not sorted yet', color: '#ffd591', bold: true },
+            { text: 'Tokens have bucket colors, but same-color pairs are still scattered across memory.' }
+          ];
+        }
+        if (state.step === 2) {
+          return [
+            { text: 'Tiny diagonal blocks', color: '#b0f580', bold: true },
+            { text: 'Dashed boxes = each chunk + previous chunk. Everything outside is skipped.' }
+          ];
+        }
+        const f1 = top2[q].filter(j => attendsInRound(r1, q, j));
+        const missed = top2[q].filter(j => !attendsInRound(r1, q, j));
+        if (state.step === 3) {
+          return [
+            { text: `${qName} finds ${f1.length}/2 top matches`, color: missed.length ? '#ff60ad' : '#b0f580', bold: true },
+            { text: missed.length ? `Missed: ${missed.map(i => 't' + (tokens[i].seq + 1)).join(', ')} fell across a slice boundary.` : `Lucky spin! Both ${t2} landed in ${qName}'s bucket.` }
+          ];
+        }
+        const fBoth = top2[q].filter(j => attendsInRound(r1, q, j) || attendsInRound(r2, q, j));
+        const rec = top2[q].filter(j => !attendsInRound(r1, q, j) && attendsInRound(r2, q, j));
+        return [
+          { text: `Union: ${fBoth.length}/2 top matches`, color: '#ffe066', bold: true },
+          { text: rec.length ? `Round 2 recovered ${rec.map(i => 't' + (tokens[i].seq + 1)).join(', ')} by moving the boundary.` : `Both rounds together cover ${fBoth.length}/2 of ${qName}'s top matches.` }
+        ];
+      }
+
+      function countPairs(useR2) {
+        let n = 0;
+        for (let i = 0; i < T; i++) {
+          for (let j = 0; j < T; j++) {
+            if (attendsInRound(r1, i, j) || (useR2 && attendsInRound(r2, i, j))) n++;
+          }
+        }
+        return n;
+      }
+
+      function avgRecall(useR2) {
+        let hit = 0;
+        for (let i = 0; i < T; i++) {
+          top2[i].forEach(j => {
+            if (attendsInRound(r1, i, j) || (useR2 && attendsInRound(r2, i, j))) hit++;
+          });
+        }
+        return hit / (2 * T);
+      }
+
+      function updateMetrics() {
+        const q = state.query;
+        const useR2 = state.step >= 4;
+        const mPairs = document.getElementById('mPairs');
+        const mQuery = document.getElementById('mQuery');
+        const mAvg = document.getElementById('mAvg');
+        document.getElementById('queryBadge').textContent = `query: t${tokens[q].seq + 1}`;
+
+        if (state.step < 2) {
+          mPairs.textContent = `${T * T} / ${T * T}`;
+          mPairs.style.color = '#ff60ad';
+          mQuery.textContent = '2 / 2 (dense)';
+          mQuery.style.color = '#c8cdd4';
+          mAvg.textContent = '100%';
+          mAvg.style.color = '#c8cdd4';
+          return;
+        }
+
+        const pairs = countPairs(useR2);
+        const pct = Math.round((100 * pairs) / (T * T));
+        mPairs.textContent = `${pairs}/${T * T} (${pct}%)`;
+        mPairs.style.color = '#3ed0f0';
+
+        const qFound = top2[q].filter(j => attendsInRound(r1, q, j) || (useR2 && attendsInRound(r2, q, j))).length;
+        mQuery.textContent = `${qFound} / 2`;
+        mQuery.style.color = qFound === 2 ? '#b0f580' : '#ff60ad';
+
+        const rCur = Math.round(100 * avgRecall(useR2));
+        const rOne = Math.round(100 * avgRecall(false));
+        mAvg.textContent = useR2 ? `${rOne}% → ${rCur}%` : `${rCur}%`;
+        mAvg.style.color = useR2 ? '#ffe066' : '#ffffff';
+      }
+
+      function redraw() {
+        drawCircle();
+        drawStrip();
+        drawMatrix();
+        updateMetrics();
+      }
+
+      function tween(props, dur) {
+        if (reduce) { Object.assign(state, props); redraw(); return null; }
+        return gsap.to(state, Object.assign({}, props, { duration: dur, ease: 'power2.inOut', onUpdate: redraw }));
+      }
+
+      function setStep(k) {
+        state.step = k;
+        document.getElementById('stepTitle').textContent = steps[k].title;
+        document.getElementById('caption').textContent = steps[k].text;
+        document.getElementById('circleTitle').textContent =
+          k === 4 ? 'direction space · round 2 spin'
+          : k >= 1 ? 'direction space · round 1 spin'
+          : 'direction space (unit circle)';
+
+        [...stepbar.children].forEach((b, i) => {
+          b.classList.toggle('active', i === k);
+          b.setAttribute('aria-selected', String(i === k));
+        });
+        document.getElementById('prevBtn').disabled = k === 0;
+        document.getElementById('nextBtn').disabled = k === steps.length - 1;
+
+        gsap.killTweensOf(state);
+        if (k === 0) {
+          Object.assign(state, {
+            wedgeA: 0, colorT: 0, sortT: 0, chunkA: 0, linkT: 0, round2T: 0,
+            sortFrom: origPos.slice(), sortTo: origPos.slice(),
+            boundary: rot.a - deg(55)
+          });
+          redraw();
+        } else if (k === 1) {
+          Object.assign(state, {
+            sortT: 0, chunkA: 0, linkT: 0, round2T: 0,
+            sortFrom: origPos.slice(), sortTo: origPos.slice()
+          });
+          state.boundary = rot.a - deg(55);
+          tween({ wedgeA: 1, colorT: 1, boundary: rot.a }, 0.95);
+        } else if (k === 2) {
+          Object.assign(state, {
+            wedgeA: 1, colorT: 1, boundary: rot.a, linkT: 0, round2T: 0,
+            sortFrom: origPos.slice(), sortTo: r1.pos.slice(), sortT: 0, chunkA: 0
+          });
+          if (reduce) { Object.assign(state, { sortT: 1, chunkA: 1 }); redraw(); return; }
+          const tl = gsap.timeline({ onUpdate: redraw });
+          tl.to(state, { sortT: 1, duration: 0.95, ease: 'power2.inOut', onUpdate: redraw })
+            .to(state, { chunkA: 1, duration: 0.45, ease: 'power1.out', onUpdate: redraw }, '-=0.25');
+        } else if (k === 3) {
+          Object.assign(state, {
+            wedgeA: 1, colorT: 1, boundary: rot.a, chunkA: 1, round2T: 0,
+            sortFrom: origPos.slice(), sortTo: r1.pos.slice(), sortT: 1, linkT: 0
+          });
+          tween({ linkT: 1 }, 0.75);
+        } else if (k === 4) {
+          Object.assign(state, {
+            wedgeA: 1, colorT: 1, chunkA: 1, linkT: 1, round2T: 0,
+            boundary: rot.a, sortFrom: r1.pos.slice(), sortTo: r2.pos.slice(), sortT: 0
+          });
+          if (reduce) { Object.assign(state, { boundary: rot.b, round2T: 1, sortT: 1 }); redraw(); return; }
+          const tl = gsap.timeline({ onUpdate: redraw });
+          tl.to(state, { boundary: rot.b, duration: 0.9, ease: 'power2.inOut', onUpdate: redraw })
+            .to(state, { round2T: 1, duration: 0.45, ease: 'power1.out', onUpdate: redraw }, '-=0.2')
+            .to(state, { sortT: 1, duration: 0.85, ease: 'power2.inOut', onUpdate: redraw }, '-=0.25');
+        }
+        redraw();
+      }
+
+      let playTimer = null;
+      function stopPlay() {
+        if (playTimer) clearTimeout(playTimer);
+        playTimer = null;
+        const b = document.getElementById('playBtn');
+        b.textContent = '▶ Play';
+        b.setAttribute('aria-pressed', 'false');
+      }
+      function playNext() {
+        if (state.step >= steps.length - 1) { stopPlay(); return; }
+        setStep(state.step + 1);
+        playTimer = setTimeout(playNext, state.step === 4 ? 3200 : 2800);
+      }
+
+      document.getElementById('playBtn').addEventListener('click', () => {
+        if (playTimer) { stopPlay(); return; }
+        const b = document.getElementById('playBtn');
+        b.textContent = '❚❚ Pause';
+        b.setAttribute('aria-pressed', 'true');
+        if (state.step >= steps.length - 1) setStep(0);
+        playTimer = setTimeout(playNext, 500);
+      });
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        stopPlay();
+        if (state.step > 0) setStep(state.step - 1);
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        stopPlay();
+        if (state.step < steps.length - 1) setStep(state.step + 1);
+      });
+      document.getElementById('rehashBtn').addEventListener('click', () => {
+        stopPlay();
+        rot = { a: nextRand() * Math.PI * 2, b: nextRand() * Math.PI * 2 };
+        r1 = computeRound(rot.a);
+        r2 = computeRound(rot.b);
+        setStep(Math.max(1, state.step));
+      });
+      document.getElementById('bucketSel').addEventListener('change', e => {
+        stopPlay();
+        nb = Number(e.target.value);
+        r1 = computeRound(rot.a);
+        r2 = computeRound(rot.b);
+        setStep(state.step);
+      });
+
+      circle.addEventListener('click', e => {
+        const rect = circle.getBoundingClientRect();
+        const g = circleGeom(rect.width, rect.height);
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        let best = -1, bd = 1e9;
+        for (let i = 0; i < T; i++) {
+          const p = tokXY(i, g);
+          const dd = (p.x - mx) ** 2 + (p.y - my) ** 2;
+          if (dd < bd) { bd = dd; best = i; }
+        }
+        if (best >= 0 && bd < 32 * 32) {
+          state.query = best;
+          redraw();
+        }
+      });
+
+      window.addEventListener('resize', redraw);
+      setStep(0);
+    })();
+  </script>
+</body>
+</html>
