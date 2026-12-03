@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attention activation memory vs sequence length</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Light mode (default) — matches blog light theme */
+    :root {
+      --text: #0f172a;
+      --muted: #475569;
+      --one: #0284c7;
+      --all: #c026d3;
+      --warn: #b45309;
+      --danger: #dc2626;
+      --grid: rgba(15, 23, 42, 0.08);
+      --grid-strong: rgba(15, 23, 42, 0.22);
+      --band: rgba(15, 23, 42, 0.035);
+      --toggle-border: rgba(15, 23, 42, 0.18);
+      --toggle-bg: rgba(15, 23, 42, 0.04);
+      --toggle-text: #334155;
+      --marker-one: #0c4a6e;
+      --marker-all: #86198f;
+    }
+    html[data-theme="dark"] {
+      --text: #e8eef6;
+      --muted: #94a3b8;
+      --one: #38bdf8;
+      --all: #e879f9;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --grid: rgba(148, 163, 184, 0.14);
+      --grid-strong: rgba(148, 163, 184, 0.38);
+      --band: rgba(148, 163, 184, 0.045);
+      --toggle-border: rgba(148, 163, 184, 0.22);
+      --toggle-bg: rgba(148, 163, 184, 0.1);
+      --toggle-text: #cbd5e1;
+      --marker-one: #dff7ff;
+      --marker-all: #ffd6f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) {
+        --text: #e8eef6;
+        --muted: #94a3b8;
+        --one: #38bdf8;
+        --all: #e879f9;
+        --warn: #fbbf24;
+        --danger: #f87171;
+        --grid: rgba(148, 163, 184, 0.14);
+        --grid-strong: rgba(148, 163, 184, 0.38);
+        --band: rgba(148, 163, 184, 0.045);
+        --toggle-border: rgba(148, 163, 184, 0.22);
+        --toggle-bg: rgba(148, 163, 184, 0.1);
+        --toggle-text: #cbd5e1;
+        --marker-one: #dff7ff;
+        --marker-all: #ffd6f5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+      color: var(--text);
+      font-family: Nunito, Inter, system-ui, sans-serif;
+    }
+    .app {
+      height: 100%;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .toggle {
+      border: 1px solid var(--toggle-border);
+      background: var(--toggle-bg);
+      color: var(--toggle-text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font: 600 12px/1 Nunito, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .toggle.active {
+      color: #fff;
+      background: var(--warn);
+      border-color: var(--warn);
+    }
+    .stage {
+      position: relative;
+      flex: 0 1 auto;
+      width: 100%;
+      aspect-ratio: 960 / 360;
+      max-height: calc(100% - 78px);
+      overflow: hidden;
+    }
+    svg { display: block; width: 100%; height: 100%; }
+    .footer {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font: 500 12px/1.2 Nunito, system-ui, sans-serif;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+    .legend i.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .readout {
+      margin: 0;
+      min-height: 1.35em;
+      color: var(--muted);
+      font: 500 13px/1.4 Nunito, system-ui, sans-serif;
+    }
+    .readout strong { color: var(--text); font-weight: 700; }
+    .hit { cursor: pointer; }
+    .tick-label, .x-title, .y-title {
+      fill: var(--muted);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+    }
+    .ref-label {
+      fill: var(--warn);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 11px;
+    }
+    @media (max-width: 700px) {
+      .readout { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="toolbar">
+      <button type="button" class="toggle active" id="a100Toggle" aria-pressed="true">A100 80 GB</button>
+    </div>
+    <section class="stage">
+      <svg id="chart" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Attention activation memory versus sequence length, showing quadratic growth"></svg>
+    </section>
+    <div class="footer">
+      <div class="legend" aria-hidden="true">
+        <span><i style="--c:var(--one)"></i> one head</span>
+        <span><i style="--c:var(--all)"></i> 16 heads × 24 layers</span>
+        <span><i class="dot" style="--c:var(--warn)"></i> A100 80 GB</span>
+      </div>
+      <p class="readout" id="readout"></p>
+    </div>
+  </main>
+
+  <script>
+    const BYTES = 2;
+    const HEADS = 16;
+    const LAYERS = 24;
+    const A100 = 80 * 1024 ** 3;
+
+    const X_MIN_N = 0;
+    const X_MAX_N = 131072;
+    const X_TICKS = [0, 16384, 32768, 65536, 98304, 131072];
+    const X_FOCUS = [512, 2048, 8192, 32768, 131072];
+
+    const NS = [];
+    for (let n = 256; n <= X_MAX_N; n += 256) NS.push(n);
+
+    const POINTS = NS.map((n) => {
+      const one = n * n * BYTES;
+      const all = one * HEADS * LAYERS;
+      return { n, one, all, over: all > A100 };
+    });
+
+    const FOCUS_POINTS = X_FOCUS.map((n) => {
+      const one = n * n * BYTES;
+      const all = one * HEADS * LAYERS;
+      return {
+        n,
+        label: formatN(n),
+        one,
+        all,
+        over: all > A100
+      };
+    });
+
+    let showA100 = true;
+    let activeN = 8192;
+
+    const yMin = 3;
+    const yMax = 13.2;
+    const yDecades = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+
+    function formatN(n) {
+      if (n >= 1024) {
+        const k = n / 1024;
+        return Number.isInteger(k) ? `${k}k` : `${k.toFixed(1)}k`;
+      }
+      return String(n);
+    }
+
+    function fmt(bytes) {
+      if (bytes >= 1e12) return `${(bytes / 1e12).toFixed(0)} TB`;
+      if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(0)} GB`;
+      if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(0)} MB`;
+      if (bytes >= 1e3) return `${(bytes / 1e3).toFixed(0)} KB`;
+      return `${bytes} B`;
+    }
+
+    function setReadout(p) {
+      const el = document.getElementById("readout");
+      if (!p) {
+        el.textContent = "Hover a marked point. Sequence length is linear, so the N² curve steepens visibly.";
+        return;
+      }
+      el.innerHTML = p.over
+        ? `At <strong>N = ${p.label}</strong>, one head needs <strong style="color:var(--one)">${fmt(p.one)}</strong>. All 384 tables need <strong style="color:var(--all)">${fmt(p.all)}</strong> — about <strong style="color:var(--danger)">${(p.all / A100).toFixed(1)}×</strong> one A100.`
+        : `At <strong>N = ${p.label}</strong>, one head needs <strong style="color:var(--one)">${fmt(p.one)}</strong>. All 384 tables need <strong style="color:var(--all)">${fmt(p.all)}</strong> — still under one A100, before weights and gradients.`;
+    }
+
+    function highlight() {
+      document.querySelectorAll(".marker").forEach((node) => {
+        const selected = Number(node.dataset.n) === activeN;
+        node.setAttribute("r", selected ? "6.5" : "5");
+        node.setAttribute("stroke", selected ? node.dataset.stroke : "transparent");
+        node.setAttribute("stroke-width", selected ? "1.6" : "0");
+      });
+      setReadout(FOCUS_POINTS.find((p) => p.n === activeN));
+    }
+
+    function draw() {
+      const svg = document.getElementById("chart");
+      const W = 960, H = 360;
+      const pad = { t: 10, r: 18, b: 42, l: 68 };
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+
+      const x = (n) => pad.l + plotW * ((n - X_MIN_N) / (X_MAX_N - X_MIN_N));
+      const y = (bytes) => pad.t + plotH * (1 - (Math.log10(bytes) - yMin) / (yMax - yMin));
+
+      let grid = "";
+
+      yDecades.forEach((tick, i) => {
+        if (i === yDecades.length - 1) return;
+        const y0 = y(10 ** tick);
+        const y1 = y(10 ** (tick + 1));
+        if (i % 2 === 0) {
+          grid += `<rect x="${pad.l}" y="${y1}" width="${plotW}" height="${y0 - y1}" fill="var(--band)"/>`;
+        }
+      });
+
+      yDecades.forEach((tick) => {
+        const yy = y(10 ** tick);
+        grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid-strong)" stroke-width="1.2"/>`;
+        grid += `<text class="tick-label" x="${pad.l - 10}" y="${yy + 4}" text-anchor="end">${fmt(10 ** tick)}</text>`;
+        if (tick < 13) {
+          for (const m of [2, 3, 4, 5, 6, 7, 8, 9]) {
+            const yyMinor = y(m * 10 ** tick);
+            grid += `<line x1="${pad.l}" y1="${yyMinor}" x2="${W - pad.r}" y2="${yyMinor}" stroke="var(--grid)" stroke-width="0.75"/>`;
+          }
+        }
+      });
+
+      X_TICKS.forEach((n) => {
+        const xx = x(n);
+        grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${pad.t + plotH}" stroke="var(--grid)" stroke-width="0.8"/>`;
+        grid += `<text class="tick-label" x="${xx}" y="${H - 16}" text-anchor="middle">${formatN(n)}</text>`;
+      });
+
+      let ref = "";
+      if (showA100) {
+        const yy = y(A100);
+        ref = `
+          <line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text class="ref-label" x="${W - pad.r}" y="${yy - 8}" text-anchor="end">A100 80 GB</text>
+        `;
+      }
+
+      const onePath = POINTS.map((p, i) => `${i ? "L" : "M"} ${x(p.n).toFixed(2)} ${y(p.one).toFixed(2)}`).join(" ");
+      const allPath = POINTS.map((p, i) => `${i ? "L" : "M"} ${x(p.n).toFixed(2)} ${y(p.all).toFixed(2)}`).join(" ");
+
+      let markers = "";
+      FOCUS_POINTS.forEach((p) => {
+        markers += `
+          <g class="hit" data-n="${p.n}">
+            <rect x="${x(p.n) - 18}" y="${pad.t}" width="36" height="${plotH}" fill="transparent"/>
+            <circle class="marker" data-n="${p.n}" data-stroke="var(--marker-one)" cx="${x(p.n)}" cy="${y(p.one)}" r="5" fill="var(--one)" stroke="transparent"/>
+            <circle class="marker" data-n="${p.n}" data-stroke="var(--marker-all)" cx="${x(p.n)}" cy="${y(p.all)}" r="5" fill="var(--all)" stroke="transparent"/>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = `
+        ${grid}
+        ${ref}
+        <path d="${onePath}" fill="none" stroke="var(--one)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${allPath}" fill="none" stroke="var(--all)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        ${markers}
+        <text class="x-title" x="${pad.l + plotW / 2}" y="${H - 2}" text-anchor="middle">sequence length N</text>
+        <text class="y-title" x="14" y="${pad.t + plotH / 2}" text-anchor="middle" transform="rotate(-90 14 ${pad.t + plotH / 2})">memory (log scale)</text>
+      `;
+
+      svg.querySelectorAll(".hit").forEach((g) => {
+        const n = Number(g.dataset.n);
+        g.addEventListener("mouseenter", () => {
+          activeN = n;
+          highlight();
+        });
+        g.addEventListener("click", () => {
+          activeN = n;
+          highlight();
+        });
+      });
+
+      highlight();
+    }
+
+    document.getElementById("a100Toggle").addEventListener("click", (e) => {
+      showA100 = !showA100;
+      e.currentTarget.classList.toggle("active", showA100);
+      e.currentTarget.setAttribute("aria-pressed", String(showA100));
+      draw();
+    });
+
+    (function syncTheme() {
+      function apply(theme) {
+        if (theme) document.documentElement.setAttribute("data-theme", theme);
+        else document.documentElement.removeAttribute("data-theme");
+      }
+      function readParent() {
+        try {
+          return window.parent.document.documentElement.getAttribute("data-theme");
+        } catch (e) {
+          return null;
+        }
+      }
+      apply(readParent());
+      try {
+        const obs = new MutationObserver(() => apply(readParent()));
+        obs.observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      } catch (e) { /* cross-origin; rely on prefers-color-scheme */ }
+    })();
+
+    draw();
+  </script>
+</body>
+</html>

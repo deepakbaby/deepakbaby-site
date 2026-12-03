@@ -124,6 +124,23 @@ The survey by [Tay et al. (2020)](https://arxiv.org/abs/2009.06732) uses a simil
   height: calc(100vh - 3.5rem);
 }
 
+.inline-plot {
+  margin: 1rem 0 1.25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.inline-plot iframe {
+  aspect-ratio: auto;
+  height: 420px;
+  min-height: 0;
+  max-height: none;
+  background: transparent !important;
+}
+
 @media (max-width: 768px) {
   .embedded-html-toolbar {
     flex-wrap: wrap;
@@ -157,19 +174,15 @@ The survey by [Tay et al. (2020)](https://arxiv.org/abs/2009.06732) uses a simil
 
 During inference you can compute attention one row at a time and throw each row away. During training you cannot. The backward pass needs the softmax probabilities, so every head in every layer keeps its full $N \times N$ table in memory until the gradients are computed.
 
-The size is easy to work out: $N^2$ entries, 2 bytes each in fp16. For a BERT-large-sized model (24 layers, 16 heads), one training sequence needs:
+The size is easy to work out: $N^2$ entries, 2 bytes each in fp16. For a BERT-large-sized model (24 layers, 16 heads), one training sequence needs the memory shown below. Sequence length is plotted linearly so the quadratic blow-up is visible; memory uses a log scale so the range from kilobytes to terabytes still fits.
 
-| $N$ | One head | All 16 heads × 24 layers |
-|---:|---:|---:|
-| 512 | 524 KB | 201 MB |
-| 2k | 8.4 MB | 3.2 GB |
-| 8k | 134 MB | 51.5 GB |
-| 32k | 2.1 GB | 825 GB |
-| 128k | 34.4 GB | 13.2 TB |
+<div class="embedded-html-wrapper inline-plot" data-src="/visualizations/attention-activation-memory.html">
+  <iframe src="/visualizations/attention-activation-memory.html" loading="lazy" frameborder="0" scrolling="no" title="Interactive chart of attention activation memory versus sequence length" allowtransparency="true"></iframe>
+</div>
 
-Each doubling of $N$ multiplies the cost by four. These numbers cover only the attention probabilities: no weights, gradients, optimizer state, or other activations, and a batch size of one. At 8k, one sequence takes most of an 80 GB A100. At 16k it no longer fits at all. At 32k you would need about ten GPUs just to hold the attention tables.
+Each doubling of $N$ multiplies the cost by four. These numbers cover only the attention probabilities with a batch size of one: no weights, gradients, optimizer state, nor other activations. At 8k, one sequence takes most of an 80 GB A100. At 16k it no longer fits at all. At 32k you would need about ten GPUs just to hold the attention tables.
 
-Context lengths at the time were short. GPT-2 (2019) used 1,024 tokens and GPT-3 (2020) used 2,048. Full documents, source files, genomic sequences, and high-resolution images all needed far more than that, and the table above shows why nobody could simply turn the length up.
+Context lengths at the time were short. GPT-2 (2019) used 1,024 tokens and GPT-3 (2020) used 2,048. Full documents, source files, genomic sequences, and high-resolution images all needed far more than that, and the chart above shows why nobody could simply turn the length up.
 
 ## Fixed Patterns: the Sparse Transformer
 
