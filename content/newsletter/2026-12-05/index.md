@@ -6,8 +6,8 @@ week_end: "2026-12-06"
 draft: false
 highlights:
   - "Anthropic published four theoretical papers reporting a quantum attack on the lattice schemes behind NIST's ML-KEM and ML-DSA standards, which cryptographers describe as 'galactic' in cost, and after the NSA, CISA and ONCD said AI discoveries affect some cryptography, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle backed faster migration to post-quantum standards."
-  - "Bitcoin fell below $50,000 on Friday for the first time in two years as analysts tied the slide to post-quantum fears while saying there is no public evidence its cryptography has been broken, and it reportedly slid toward $42,000 late Friday on a rumour about OpenAI that an OpenAI researcher denied."
-  - "Amodei said Anthropic delayed its next pretraining run by at least six weeks and proposed five principles for AI legislation, OpenAI's Altman and Brockman proposed shared capability limits, and Nvidia said it will file its 10-Q late citing control weaknesses after Huang told senators that chips are being smuggled into China."
+  - "Bitcoin fell below $50,000 on Friday for the first time in two years as analysts tied the slide to post-quantum fears while saying there is no public evidence its cryptography has been broken."
+  - "Amodei said Anthropic delayed its next pretraining run by at least six weeks and proposed five principles for AI legislation, OpenAI's Altman and Brockman proposed shared capability limits, and Nvidia said it will file its 10-Q late, citing control weaknesses, in the same week Huang told senators that chips are being smuggled into China."
 news:
   - category: "Models & Releases"
     color: "#3b82f6"
@@ -43,7 +43,7 @@ news:
         summary:
           - "After the NSA's Dec 2 warning and the big-tech statement backing it, CNBC reports bitcoin fell about 12% on Thursday to roughly $52,100 (low $50,910) and then below $50,000 on Friday for the first time in two years (low $47,468), with Glassnode calling Thursday bitcoin's 'largest capitulation day ever' and Coinglass counting more than $2.7B of crypto liquidations that day."
           - "Analysts framed it as sentiment rather than evidence: CoinShares' James Butterfill said selling was driven 'in significant part' by cryptographic-security fears on already fragile sentiment, TD Cowen's Lance Vitanza said there is 'no public evidence that Bitcoin's cryptography has been compromised', and Coinbase CEO Brian Armstrong declared a company-wide 'Code Red' on post-quantum work while saying there is no immediate threat; bitcoin is also down more than 60% from its above-$126,000 October 2025 high amid higher rates and investor focus on AI."
-          - "Anthropic's lattice work targets different schemes from the elliptic-curve cryptography that QCP Group says Bitcoin and Ethereum rely on (see the encryption item below), and CoinPedia reports a further slide to about $42,000 late Friday after an unverified claim, from Martin Shkreli, that OpenAI had shared a 'P=BQP' result with US agencies, which an OpenAI researcher denied and for which no proof is public."
+          - "Anthropic's lattice work targets different schemes from the elliptic-curve cryptography that QCP Group says Bitcoin and Ethereum rely on (see the encryption item below)."
         url: "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html"
       - title: "OpenAI Signs Statewide ChatGPT Enterprise Deal With California"
         summary:
