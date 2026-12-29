@@ -44,7 +44,7 @@ news:
           - "Anthropic's annualised revenue hit $30B this week, surpassing OpenAI's $24–25B ARR — a first in the companies' four-year rivalry."
           - "The surge is driven by Claude Code adoption and Claude Cowork enterprise contracts, which accelerated after the Apr 4 npm leak controversy."
           - "OpenAI responded by launching a new $100/month Pro tier with 5x Codex usage limits to claw back developer market share."
-        url: "https://venturebeat.com/orchestration/openai-introduces-chatgpt-pro-usd100-tier-with-5x-usage-limits-for-codex"
+        url: "https://www.sherwood.news/tech/anthropics-revenue-run-rate-just-topped-usd30-billion-thats-ahead-of-openai/"
       - title: "OpenAI Launches $100 ChatGPT Pro Tier with 5x Codex Limits"
         summary:
           - "A new mid-range $100/month plan sits between the $20 Plus and $200 Pro tiers, aimed squarely at professional developers."

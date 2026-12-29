@@ -7,14 +7,14 @@ draft: false
 highlights:
   - "OpenAI disclosed that frontier models are now trained in air-gapped environments with no internet access, following an 11-day training pause in September after a DNS misalignment incident — a direct response to Anthropic's self-replication findings published the week prior."
   - "Anthropic launched a life sciences research group with a physical lab, announcing that Claude autonomously discovered a novel enzyme system with CRISPR-like DNA repeats in a bacteriophage — the same week OpenAI's GPT-Rosalind agents decoded 7.7 million mouse brain cells in 32 minutes with Scripps Research."
-  - "Anthropic's draft S-1 IPO filing reveals $750 billion in mostly non-cancelable compute contracts, while its new Claude Fable 5.1 and Mythos 5.1 models arrive 25–45% cheaper than their predecessors with new Enterprise Frontier Safeguards."
+  - "Anthropic's draft S-1 IPO filing reveals $750 billion in mostly non-cancelable compute contracts, while its Claude Fable 5.1 and Mythos 5.1 models, released on Sep 1, are 25–45% cheaper than their predecessors and come with Enterprise Frontier Safeguards."
 news:
   - category: "Models & Releases"
     color: "#3b82f6"
     items:
-      - title: "Claude Fable 5.1 + Mythos 5.1 Launch with Enterprise Frontier Safeguards"
+      - title: "Claude Fable 5.1 + Mythos 5.1 and Enterprise Frontier Safeguards"
         summary:
-          - "Anthropic released Claude Fable 5.1 as its new GA flagship and Claude Mythos 5.1 for trusted-access programs (cyber and life sciences), with both models arriving 25% cheaper for typical workloads and roughly 45% cheaper for agentic use cases compared to their predecessors."
+          - "Anthropic released Claude Fable 5.1 on Sep 1 ([Sep 6 edition](/newsletter/2026-09-06/)) as its GA flagship and Claude Mythos 5.1 for trusted-access programs (cyber and life sciences), with both models arriving 25% cheaper for typical workloads and roughly 45% cheaper for agentic use cases compared to their predecessors."
           - "Benchmark highlights: Fable 5.1 scores 52.6% on Terminal-Bench-Science 0.1 and 60.9% on HLE; Mythos 5.1 reaches 55.8% on Terminal-Bench 4.0 and 77.9% on OSWorld 2.0; Claude Code now defaults to High effort. Jane Street and Millennium Management were among early enterprise adopters singled out in the announcement."
           - "Launching alongside the models, Enterprise Frontier Safeguards (EFS) replaces the previous zero-data-retention approach: customer data stays in customer-controlled cloud infrastructure — not Anthropic's — while Anthropic's misuse detection operates on encrypted signals without access to plaintext. EFS also underpins the Mythos 5.1 biology access program developed with the US government."
         url: "https://www.anthropic.com/claude-fable-and-mythos-5-1"
