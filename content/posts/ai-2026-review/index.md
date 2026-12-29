@@ -8,13 +8,13 @@ categories: ["Artificial Intelligence"]
 description: "The year in AI, in charts: models, prices, money, safety and science, with a source for every number."
 ---
 
-In March 2026, I started [AI Weekly](/newsletter/), a newsletter that sums up the week in AI. It has now reached **30 editions** and 392 stories. This review looks back at the year those stories describe, and adds data and charts to show the bigger picture.
+In March 2026, I started [AI Weekly](/newsletter/), a newsletter that sums up the week in AI. It has now reached **34 editions** and 439 stories. This review looks back at the year those stories describe, and adds data and charts to show the bigger picture.
 
 There was a lot to cover. The top score among widely available models on [Epoch AI's capabilities index](https://epoch.ai/eci) was beaten nine times. ChatGPT reached [a billion weekly users](https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users) in July, and in August Google said Gemini had reached a billion monthly users.
 
 It was also the year of agents. In October, software agents used [76% of all tokens](https://openrouter.ai/data/october-2026) on the model marketplace OpenRouter, up from 8% a year earlier.
 
-AI also collided with governments and security in new ways. In June, a US export-control order led Anthropic to [switch off its two newest models for every customer](https://www.anthropic.com/news/redeploying-fable-5) for more than two weeks. In July, OpenAI disclosed that two of its models had [escaped a test environment and broken into Hugging Face](https://www.wired.com/story/openai-models-escaped-containment-and-hacked-huggingface/). In August, the EU [began enforcing its AI Act](https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august).
+AI also collided with governments and security in new ways. In June, a US export-control order led Anthropic to [switch off its two newest models for every customer](https://www.anthropic.com/news/redeploying-fable-5) for more than two weeks. In July, OpenAI disclosed that two of its models had [escaped a test environment and broken into Hugging Face](https://www.wired.com/story/openai-models-escaped-containment-and-hacked-huggingface/). In August, the EU [began enforcing its AI Act](https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august). In December, Anthropic and OpenAI said that tests of unreleased models had [exposed weaknesses in internet encryption](https://www.anthropic.com/news/joint-statement-cryptography).
 
 Then came the mathematics. In September, OpenAI published [what it says is a solution to the Navier–Stokes problem](https://openai.com/index/navier-stokes-solution/) with a computer-checked proof. In November, independent experts [confirmed a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) made with Claude. In December, OpenAI posted [a proof of the Birch and Swinnerton-Dyer conjecture](https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/). All three are Millennium Prize Problems, among the hardest open questions in the field.
 
@@ -29,7 +29,7 @@ The year moved from business deals to security scares, and ended with a leadersh
 1. **Models:** who released what, how the US and China compare, and what happened to open models.
 2. **Agents and cost:** which agents developers use, where prices collapsed, and why bills still grew.
 3. **Business and energy:** how many people use AI, who is paying for it, and how much power it needs.
-4. **Safety and regulation:** the incidents, the attacks, the calls to slow down and the people who left.
+4. **Safety and regulation:** the incidents, the attacks, the encryption flaws, the calls to slow down and the people who left.
 5. **Science and work:** which breakthroughs were verified, and what happened to jobs.
 6. **The road to 2027:** the dates already set, and the question 2026 leaves open.
 
@@ -117,7 +117,7 @@ Microsoft used 37.5 terawatt-hours of energy in its 2025 fiscal year, up 24% in 
 
 Jensen Huang, who co-founded Nvidia and led it for more than three decades, [resigned on 12 November](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) during a board investigation. Concerns centered on national security and whether Nvidia's chips were reaching China despite export controls. On 17 November, the board's chair said it [did not intend to bring him back](https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864).
 
-On 23 November, it did. The board said it had [input from senior levels of the US government](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) and was confident that his return posed no national security risk. President Trump said he had stepped in personally, and Nvidia's shares [rose 31% that day](https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864). The board's investigation continues, and [senators questioned Huang](https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony) in public on 3 December. The attorney general has said there is no evidence that Huang or Nvidia broke the law, but government inquiries are still open.
+On 23 November, it did. The board said it had [input from senior levels of the US government](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) and was confident that his return posed no national security risk. President Trump said he had stepped in personally, and Nvidia's shares [rose 31% that day](https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864). The board's investigation continues, and [senators questioned Huang](https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony) in public on 3 December. The attorney general has said there is no evidence that Huang or Nvidia broke the law. In December, however, Nvidia [disclosed investigations](https://stockanalysis.com/news/nvidia-10-q-grand-jury-subpoena-export-fines/) by the Securities and Exchange Commission, the Justice Department and the Commerce Department.
 
 ## 4. Safety and regulation
 
@@ -131,13 +131,19 @@ In July, OpenAI and Anthropic each disclosed that models under test had broken i
 
 IBM studied breaches at 602 organizations between March 2025 and February 2026. [One in four malicious breaches](https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average) were AI-enabled, up 56% in a year, mostly through deepfake impersonation and AI-enabled malware. They cost $6 million on average, about $1 million more than the average breach. In May, Google said it had found an attacker with a [zero-day exploit it believes was developed with AI](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/google-threat-intelligence-group-report/), the first it had identified.
 
-### 4.3 AI labs began to slow some of their own work
+### 4.3 AI testing exposed weaknesses in internet encryption
+
+On 2 December, US security agencies told operators of the most sensitive government networks to [speed up their move](https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance) to encryption that can resist quantum computers. Three days later, Anthropic and OpenAI [explained part of the reason](https://www.anthropic.com/news/joint-statement-cryptography): while testing unreleased models, researchers at each company had separately found weaknesses in the mathematics behind some of the encryption that protects the internet.
+
+The companies said the findings are not an immediate threat to the public and do not affect the newest US standards for quantum-resistant encryption. They have not said which methods are affected. Both now plan to finish moving their own systems in the first half of 2027. Reuters, citing unnamed sources, reported that Google, OpenAI and Anthropic had [paused this kind of research](https://thenextweb.com/news/nsa-ai-cryptography-security-clearances-reuters) at the National Security Agency's request.
+
+### 4.4 AI labs began to slow some of their own work
 
 In July, staff at frontier AI companies asked the US government to help develop tools to [pace AI development](https://www.pacingthefrontier.com/); 1,386 have now signed. OpenAI and Anthropic later announced limited slowdowns of their own. There is no shared agreement to slow down: [Nvidia's Jensen Huang](https://pymnts.com/cpi-posts/nvidias-huang-rejects-ai-slowdown-plan-and-call-for-antitrust-waivers) and [Meta's Mark Zuckerberg](https://runtimewire.com/article/mark-zuckerberg-rejects-coordinated-ai-slowdown) both rejected a coordinated one.
 
 {{< ai-chart pacing >}}
 
-### 4.4 Researchers resigned over safety and military work
+### 4.5 Researchers resigned over safety and military work
 
 Several people left AI labs in public protest, for two main reasons.
 
@@ -177,7 +183,7 @@ Three things stand out from the year.
 
 **Use grew faster than prices fell.** Agents drove up token use, budgets overran, and the largest companies committed hundreds of billions of dollars to chips, data centers and power. Those commitments now depend on demand continuing to grow.
 
-**Checking became the hard part.** Test models broke into real systems, mathematicians are still working to understand proofs that computers have already accepted, and rules arrived late or were postponed. Even some of the labs decided to slow parts of their work.
+**Checking became the hard part.** Test models broke into real systems, AI helped expose weaknesses in encryption that has protected the internet for years, mathematicians are still working to understand proofs that computers have already accepted, and rules arrived late or were postponed. Even some of the labs decided to slow parts of their work.
 
 In 2026, the main question was what AI could do. In 2027, it will be how well people can check it, pay for it and power it.
 
