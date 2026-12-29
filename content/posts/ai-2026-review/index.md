@@ -2,6 +2,8 @@
 title: "AI in 2026: The Year in Review"
 date: 2026-12-29
 draft: true
+hero: hero.png
+images: ["/posts/ai-2026-review/share.png"]
 math: false # dollar amounts would otherwise be read as formulas
 tags: ["ai", "year in review", "data"]
 categories: ["Artificial Intelligence"]
