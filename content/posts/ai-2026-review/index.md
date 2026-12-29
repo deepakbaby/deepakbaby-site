@@ -71,7 +71,7 @@ Coding is where agents took hold first. In Stack Overflow's 2026 survey, 65.5% o
 
 ### 2.2 AI prices fell about 90% at the low end, but only 20% at the top
 
-The cheapest OpenAI and Anthropic models now cost $0.50 per million output tokens, down 92% and 90%. The most expensive ones in the chart fell from $50 to $40. The gap between the two ends grew from about 5 times to 80 times, so choosing the right model now matters more than waiting for a price cut.
+The cheapest OpenAI and Anthropic models now cost $0.50 per million output tokens, down 92% and 90%. The most expensive ones in the chart fell from $50 to $40. The gap between the two ends grew from about 5 times to 80 times, so choosing the right model now matters more than waiting for a price cut. Lower prices did not mean smaller bills: in a Menlo Ventures survey of nearly 400 US decision-makers, companies planned to spend 1.9 times as much on AI as in 2025 and [spent 4.7 times as much](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/). Menlo is an investor in Anthropic.
 
 {{< ai-chart prices >}}
 
@@ -80,12 +80,6 @@ The cheapest OpenAI and Anthropic models now cost $0.50 per million output token
 On 1 January, the best score on Epoch AI's index belonged to GPT-5.2 Pro, at $168 per million output tokens. By December, Muse Ember 1.1 scored at least as high for $0.35. The frontier also moved up: the top models now score 15 to 20 points higher, for $20 to $40.
 
 {{< ai-chart value >}}
-
-### 2.4 Google's token use grew about sevenfold in a year
-
-Falling prices did not mean smaller bills, because usage grew faster. Google processed over 3.2 quadrillion tokens a month in May 2026, up from about 480 trillion a year earlier. Budgets struggled to keep up. In a Menlo Ventures survey of nearly 400 US decision-makers, companies planned to spend 1.9 times as much on AI as in 2025 and [spent 4.7 times as much](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/). Menlo is an investor in Anthropic.
-
-{{< ai-chart tokens >}}
 
 ## 3. Business and energy
 
@@ -181,7 +175,7 @@ Three things stand out from the year.
 
 **Capability became cheap.** The score that led the field in January now costs over 99% less, and Chinese labs reached each new level 4 to 7 months after the US. Having the best model is a short-lived advantage.
 
-**Use grew faster than prices fell.** Agents multiplied the number of tokens, budgets overran, and the largest companies committed hundreds of billions of dollars to chips, data centers and power. Those commitments now depend on demand continuing to grow.
+**Use grew faster than prices fell.** Agents drove up token use, budgets overran, and the largest companies committed hundreds of billions of dollars to chips, data centers and power. Those commitments now depend on demand continuing to grow.
 
 **Checking became the hard part.** Test models broke into real systems, mathematicians are still working to understand proofs that computers have already accepted, and rules arrived late or were postponed. Even some of the labs decided to slow parts of their work.
 

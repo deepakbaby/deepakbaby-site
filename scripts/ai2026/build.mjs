@@ -415,21 +415,6 @@ function agents(data, c, layout) {
   return { w: W, h: data.rows.length * row - (row - bh), body: s };
 }
 
-// ---------- monthly tokens ----------
-function tokens(data, c, layout) {
-  const small = layout === 'narrow', W = small ? 420 : 1480, base = small ? 300 : 580, top = small ? 40 : 60, fs = small ? 12 : 17;
-  const x = scaleTime([day('2024-05-01'), day('2026-05-31')], small ? [46, 392] : [80, 1390]), y = (v) => base - (v / 3200) * (base - top), pts = data.rows.map((r) => [x(day(r.date)), y(r.tokens_trillion_per_month), r]);
-  let s = '';
-  for (const v of [0, 1000, 2000, 3000]) s += `<line x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? c.grid : c.ctx}"/>` + text(x.range()[0] - 8, y(v) + 5, v.toLocaleString('en-US'), { size: fs - 1, fill: c.muted, anchor: 'end' });
-  for (const [d, l] of [['2024-07-01', 'Jul 2024'], ['2025-01-01', 'Jan 2025'], ['2025-07-01', 'Jul 2025'], ['2026-01-01', 'Jan 2026']]) s += text(x(day(d)), base + (small ? 20 : 30), l, { size: fs - (small ? 1 : 0), fill: c.muted, anchor: 'middle' });
-  s += `<path d="${line()(pts.map((p) => [p[0], p[1]]))}" fill="none" stroke="${c.blue}" stroke-width="${small ? 3 : 4}" stroke-linejoin="round"/>`;
-  pts.forEach(([px, py, r], i) => {
-    const v = r.tokens_trillion_per_month.toLocaleString('en-US'), when = day(r.date).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), a = i ? 'end' : 'start', dx = i ? (small ? -9 : -16) : 0;
-    s += tip(`${when}: ${v} trillion tokens a month`, `<circle cx="${px}" cy="${py}" r="16" fill="transparent"/><circle cx="${px}" cy="${py}" r="${small ? 5 : 8}" fill="${c.blue}" stroke="${c.bg}" stroke-width="2"/>` + text(px + dx, py - (small ? 8 : 12), `${v}T`, { size: small ? 14 : 24, w: 700, fill: c.ink, anchor: a }) + (small ? '' : text(px + dx, py - 40, when, { size: 16, fill: c.muted, anchor: a })));
-  });
-  return { w: W, h: base + (small ? 28 : 40), body: s };
-}
-
 // ---------- energy use ----------
 function energy(data, c, layout) {
   const small = layout === 'narrow', W = small ? 420 : 1480, base = small ? 280 : 580, h = small ? 245 : 530, step = W / data.rows.length, bw = step * 0.62;
@@ -467,7 +452,7 @@ const png = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: 3200 }, fon
 const csv = (d) => [[...d.columns, 'source_url'], ...d.rows.map((r) => [...d.columns.map((k) => r[k] ?? ''), d.sources[r.source][1]])]
   .map((r) => r.map((v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v)).join(',')).join('\n') + '\n';
 
-for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['value', value], ['users', users], ['capex', capex], ['funding', funding], ['deals', deals], ['safety', safety], ['maths', maths], ['jobs', jobs], ['year', year], ['agents', agents], ['tokens', tokens], ['energy', energy], ['pacing', safety]]) {
+for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['value', value], ['users', users], ['capex', capex], ['funding', funding], ['deals', deals], ['safety', safety], ['maths', maths], ['jobs', jobs], ['year', year], ['agents', agents], ['energy', energy], ['pacing', safety]]) {
   const d = JSON.parse(readFileSync(join(root, 'data/ai2026', `${file}.json`), 'utf8'));
   check(d);
   for (const l of ['wide', 'narrow']) writeFileSync(join(inlineDir, `${d.id}-${l}.svg`), inline(d, render, l));
