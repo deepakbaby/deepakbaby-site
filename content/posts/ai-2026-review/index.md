@@ -20,7 +20,7 @@ Then came the mathematics. In September, OpenAI published [a solution to the Nav
 
 1. **Models:** who released what, how the US and China compare, and what happened to open models.
 2. **Cost:** where prices collapsed and where they barely moved.
-3. **Business and compute:** who is paying for all of this, and how the deals connect.
+3. **Business and compute:** how many people use AI, who is paying for it, and how the deals connect.
 4. **Safety and regulation:** the incidents, and how governments responded.
 5. **Science and work:** which breakthroughs were verified, and what happened to jobs.
 
@@ -60,12 +60,41 @@ The cheapest OpenAI and Anthropic models now cost $0.50 per million output token
 
 {{< ai-chart prices >}}
 
+### 2.2 January's top score now costs over 99% less
+
+On 1 January, the best score on Epoch AI's index belonged to GPT-5.2 Pro, at $168 per million output tokens. By December, Muse Ember 1.1 scored at least as high for $0.35. The frontier also moved up: the top models now score 15 to 20 points higher, for $20 to $40.
+
+{{< ai-chart value >}}
+
 ## 3. Business and compute
 
-### 3.1 Many of AI's biggest suppliers are also its investors
+### 3.1 Three AI providers have over a billion monthly users
+
+Counterpoint Research estimates that Meta, OpenAI and Google's Gemini each had more than a billion monthly users in the third quarter. ByteDance came fourth and Anthropic fifth, with Anthropic growing fastest. Company figures show the same surge: ChatGPT passed [a billion weekly users](https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users) in July and reported [more than 1.2 billion](https://openai.com/index/gpt-6-for-everyone/) in October, while Gemini reached [a billion monthly users](https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/) in August.
+
+{{< ai-chart users >}}
+
+### 3.2 Big Tech's 2026 spending plans are up about 78%
+
+Amazon, Alphabet, Microsoft and Meta plan to put $720 billion to $740 billion into data centers, chips and other assets this year, up from about $410 billion in 2025. Alphabet's budget more than doubled. Alphabet and Amazon have both said 2027 will be higher still.
+
+{{< ai-chart capex >}}
+
+### 3.3 OpenAI and Anthropic made the four largest AI raises
+
+OpenAI raised $122 billion in March, the largest private round on record. Anthropic raised more in total, about $213 billion, across two private rounds and its November IPO. No other AI company in the chart raised more than $20 billion.
+
+{{< ai-chart funding >}}
+
+### 3.4 Many of AI's biggest suppliers are also its investors
 
 Amazon, Google, Microsoft, Broadcom and AMD each supply Anthropic and invested in it in 2026. Amazon has the same double role at OpenAI. Money invested in a lab can come back as sales, which helps labs grow quickly but ties the companies together if demand slows.
 
-Anthropic alone reported about $901 billion in total commitments, nearly all for computing power. About $186 billion of that can still be terminated or depends on conditions. The figures come from its [S-1/A filing of 10 November 2026](https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf), pages 190 to 194 of the PDF.
-
 {{< ai-chart deals >}}
+
+### 3.5 Anthropic's scheduled bills reach $44 billion a year by 2028
+
+Anthropic's [IPO filing](https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf) reports about $901 billion in commitments, nearly all for computing power. Only $320 billion of that has a yearly schedule, and it climbs from $5 billion in the last quarter of 2026 to $44 billion in 2028. Half of the total is for leases that have not started yet.
+
+{{< ai-chart commitments >}}
+

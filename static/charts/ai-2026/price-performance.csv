@@ -1,0 +1,21 @@
+model,lab,input,output,score,low,high,source_url
+GPT-5.2 Pro,OpenAI,21,168,157.24,154.93,159.75,https://developers.openai.com/api/docs/models/gpt-5.2-pro
+GPT-6.3 Astra,OpenAI,8,40,174.5,170.65,178.84,https://openai.com/index/introducing-gpt-6-3-astra/
+GPT-6.2 Sol,OpenAI,2,10,169.64,166.48,173.18,https://openai.com/index/introducing-gpt-6-2-astra-sol/
+GPT-6.1 Terra,OpenAI,1,5,167.61,164.76,170.85,https://openai.com/index/introducing-gpt-6-1-terra/
+GPT-6 Luna,OpenAI,0.1,0.5,156.89,155.02,158.98,https://openai.com/index/introducing-gpt-6-sol-and-luna/
+Claude Fable 5.2,Anthropic,8,40,172.61,169.23,176.51,https://www.anthropic.com/claude-fable-and-mythos-5-2
+Claude Opus 5.6,Anthropic,4,20,176.46,171.72,181.76,https://www.anthropic.com/claude-opus-5-6
+Claude Sonnet 5.6,Anthropic,2,10,169.65,166.25,173.52,https://www.anthropic.com/claude-opus-5-6
+Claude Haiku 5.5,Anthropic,0.1,0.5,160.03,157.92,162.4,https://www.anthropic.com/claude-haiku-5-5
+Gemini 4 Carbon,Google,4,20,169.82,166.76,173.27,https://ai.google.dev/gemini-api/docs/pricing
+Gemini 4 Neon,Google,3,15,171.15,167.94,174.73,https://ai.google.dev/gemini-api/docs/pricing
+Gemini Helium,Google,1.5,7.5,167,163.98,170.43,https://ai.google.dev/gemini-api/docs/pricing
+Muse Wonder,Meta,4,20,161.68,159.4,164.28,https://dev.meta.ai/docs/pricing
+Muse Spark 1.3,Meta,1.25,4.25,158.18,156.18,160.43,https://dev.meta.ai/docs/pricing
+Muse Ember 1.1,Meta,0.07,0.35,159.89,157.52,162.58,https://dev.meta.ai/docs/pricing
+Grok 4.7,xAI,2,6,156.37,154.45,158.48,https://docs.x.ai/docs/pricing
+Kimi K3.1 Pro,Moonshot,2,10,161.21,159.02,163.71,https://platform.moonshot.ai/docs/pricing/chat-k3
+DeepSeek V4.1 Flash 1214,DeepSeek,0.3,1.2,160.33,157.49,163.56,https://api-docs.deepseek.com/quick_start/pricing
+GLM-5.4,Z.ai,1.4,4.4,157.48,155.31,159.84,https://docs.z.ai/guides/overview/pricing
+Qwen4-Max,Alibaba,1.5,4.5,159.61,157.44,162.01,https://www.alibabacloud.com/help/en/model-studio/model-pricing

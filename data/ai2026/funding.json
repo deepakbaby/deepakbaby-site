@@ -1,0 +1,101 @@
+{
+ "id": "funding-rounds",
+ "title": "OpenAI and Anthropic made the four largest AI raises",
+ "subtitle": "Confirmed equity raises of $10 billion or more by AI companies in 2026",
+ "note": "Anthropic’s IPO bar is what the company received: $91.6B in the offering and $26.0B in a private sale. Series H includes $15B committed earlier. Left out: SpaceX’s $75B IPO after its merger with xAI, and debt.",
+ "credit": "Sources: company announcements; GeekWire for Prometheus",
+ "columns": [
+  "company",
+  "deal",
+  "date",
+  "amount_bn",
+  "valuation_bn"
+ ],
+ "sources": {
+  "o": [
+   "OpenAI, 31 Mar 2026",
+   "https://openai.com/index/accelerating-the-next-phase-ai/"
+  ],
+  "i": [
+   "Anthropic, IPO closing",
+   "https://www.anthropic.com/news/ipo-close"
+  ],
+  "h": [
+   "Anthropic, Series H",
+   "https://www.anthropic.com/news/series-h"
+  ],
+  "g": [
+   "Anthropic, Series G",
+   "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+  ],
+  "x": [
+   "xAI, Series E",
+   "https://x.ai/news/series-e"
+  ],
+  "w": [
+   "Waymo, 2 Feb 2026",
+   "https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round"
+  ],
+  "p": [
+   "GeekWire, 11 Jun 2026",
+   "https://www.geekwire.com/2026/bezos-ai-startup-prometheus-raises-12b-at-41b-valuation/"
+  ]
+ },
+ "rows": [
+  {
+   "company": "OpenAI",
+   "deal": "Private round",
+   "date": "2026-03-31",
+   "amount_bn": 122,
+   "valuation_bn": 852,
+   "source": "o"
+  },
+  {
+   "company": "Anthropic",
+   "deal": "IPO and private sale",
+   "date": "2026-11-19",
+   "amount_bn": 117.6,
+   "source": "i"
+  },
+  {
+   "company": "Anthropic",
+   "deal": "Series H",
+   "date": "2026-05-28",
+   "amount_bn": 65,
+   "valuation_bn": 965,
+   "source": "h"
+  },
+  {
+   "company": "Anthropic",
+   "deal": "Series G",
+   "date": "2026-02-12",
+   "amount_bn": 30,
+   "valuation_bn": 380,
+   "source": "g"
+  },
+  {
+   "company": "xAI",
+   "deal": "Series E",
+   "date": "2026-01-06",
+   "amount_bn": 20,
+   "source": "x"
+  },
+  {
+   "company": "Waymo",
+   "deal": "Private round",
+   "date": "2026-02-02",
+   "amount_bn": 16,
+   "valuation_bn": 126,
+   "source": "w"
+  },
+  {
+   "company": "Prometheus",
+   "deal": "Series B",
+   "date": "2026-06-11",
+   "amount_bn": 12,
+   "valuation_bn": 41,
+   "source": "p"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

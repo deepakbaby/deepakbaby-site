@@ -1,0 +1,106 @@
+{
+ "id": "chatbot-users",
+ "title": "Three AI providers have over a billion monthly users",
+ "subtitle": "Estimated monthly users of each company’s AI services, third quarter of 2026, in millions",
+ "note": "Estimates from one research firm, not company figures; other firms’ estimates differ. One person can use several services. Providers grouped by Counterpoint as “Others” (135 million) are not shown.",
+ "credit": "Source: Counterpoint Research, Global LLM Adoption and Revenue Snapshot, Q3 2026",
+ "columns": [
+  "company",
+  "product",
+  "country",
+  "users_m"
+ ],
+ "sources": {
+  "c": [
+   "Counterpoint Research, 18 Dec 2026",
+   "https://counterpointresearch.com/en/insights/Global-LLM-Adoption-and-Revenue-Snapshot"
+  ]
+ },
+ "rows": [
+  {
+   "company": "Meta",
+   "product": "",
+   "country": "US",
+   "users_m": 1446,
+   "source": "c"
+  },
+  {
+   "company": "OpenAI",
+   "product": "",
+   "country": "US",
+   "users_m": 1300,
+   "source": "c"
+  },
+  {
+   "company": "Google",
+   "product": "Gemini",
+   "country": "US",
+   "users_m": 1035,
+   "source": "c"
+  },
+  {
+   "company": "ByteDance",
+   "product": "",
+   "country": "China",
+   "users_m": 419,
+   "source": "c"
+  },
+  {
+   "company": "Anthropic",
+   "product": "",
+   "country": "US",
+   "users_m": 312,
+   "source": "c"
+  },
+  {
+   "company": "Microsoft",
+   "product": "",
+   "country": "US",
+   "users_m": 297,
+   "source": "c"
+  },
+  {
+   "company": "Baidu",
+   "product": "",
+   "country": "China",
+   "users_m": 258,
+   "source": "c"
+  },
+  {
+   "company": "Alibaba",
+   "product": "",
+   "country": "China",
+   "users_m": 158,
+   "source": "c"
+  },
+  {
+   "company": "DeepSeek",
+   "product": "",
+   "country": "China",
+   "users_m": 123,
+   "source": "c"
+  },
+  {
+   "company": "xAI",
+   "product": "Grok",
+   "country": "US",
+   "users_m": 118,
+   "source": "c"
+  },
+  {
+   "company": "Perplexity",
+   "product": "",
+   "country": "US",
+   "users_m": 114,
+   "source": "c"
+  },
+  {
+   "company": "Tencent",
+   "product": "",
+   "country": "China",
+   "users_m": 37,
+   "source": "c"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

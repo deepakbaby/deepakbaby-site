@@ -32,8 +32,8 @@ function wrap(s, max) {
 }
 const para = (x, y, s, max, lh, o) => wrap(s, max).map((l, i) => text(x, y + i * lh, l, o)).join('');
 
-const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers' };
-const GENERIC = ['server', 'cpu', 'layers'];
+const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers', Waymo: 'car', Prometheus: 'cog', ByteDance: 'bytedance-color', Baidu: 'baidu-color', Perplexity: 'perplexity-color' };
+const GENERIC = ['server', 'cpu', 'layers', 'car', 'cog'];
 function logo(name, x, y, size, c) {
   const raw = readFileSync(join(here, 'logos', `${LOGO[name]}.svg`), 'utf8');
   const body = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '').replaceAll('currentColor', c.ink);
@@ -260,6 +260,99 @@ function licenses(data, c, layout) {
   return { w: W, h: y - (small ? 14 : 26), body: s };
 }
 
+// ---------- chart 7: price and performance ----------
+// Label side per model; models missing from SMALL keep only a dot and tooltip on narrow screens.
+const LEFT = ['Claude Opus 5.6', 'GPT-6.2 Sol', 'GPT-6.1 Terra', 'Qwen4-Max', 'Muse Spark 1.3', 'GPT-5.2 Pro', 'Kimi K3.1 Pro'];
+const SMALL = ['GPT-5.2 Pro', 'Claude Opus 5.6', 'GPT-6.3 Astra', 'Claude Fable 5.2', 'GPT-6.2 Sol', 'GPT-6.1 Terra', 'Muse Ember 1.1', 'DeepSeek V4.1 Flash 1214', 'Grok 4.7', 'Muse Wonder', 'Gemini 4 Carbon'];
+function value(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, H = small ? 440 : 660, fs = small ? 11 : 16;
+  const x = scaleLog([0.25, 230], [small ? 30 : 50, W - 8]), y = (v) => 14 + ((179 - v) / 25) * (H - 60);
+  let s = '';
+  for (let v = 155; v <= 175; v += 5) s += `<line x1="${x.range()[0]}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${c.grid}"/>` + text(x.range()[0] - 7, y(v) + 5, v, { size: small ? 11 : 15, fill: c.muted, anchor: 'end' });
+  for (const p of [0.5, 1, 2, 5, 10, 20, 50, 100]) if (!small || ![2, 20].includes(p)) s += text(x(p), H - 8, money(p), { size: small ? 12 : 16, fill: c.muted, anchor: 'middle' });
+  const jan = data.rows.find((r) => r.model === 'GPT-5.2 Pro'), now = data.rows.find((r) => r.model === 'Muse Ember 1.1');
+  s += `<line x1="${x(now.output)}" x2="${x(jan.output)}" y1="${y(jan.score)}" y2="${y(jan.score)}" stroke="${c.amber}" stroke-width="2" stroke-dasharray="5 5"/>`;
+  for (const r of data.rows) {
+    const px = x(r.output), py = y(r.score), old = r === jan, left = LEFT.includes(r.model), ls = small ? 13 : 20, gap = small ? 7 : 11, dir = left ? -1 : 1;
+    const name = r.model.replace(/^(Claude|DeepSeek) /, '').replace(' 1214', '');
+    let g = `<circle cx="${px}" cy="${py}" r="14" fill="transparent"/><circle cx="${px}" cy="${py}" r="${small ? 4.5 : 7}" fill="${old ? c.amber : c.blue}" stroke="${c.bg}" stroke-width="2"/>`;
+    const dy = old ? (small ? 17 : 26) : r === now ? (small ? -21 : -22) : 0;
+    if (!small || SMALL.includes(r.model)) g += logo(r.lab, px + dir * gap - (left ? ls : 0), py - ls / 2 + dy, ls, c) + text(px + dir * (gap + ls + 5), py + fs * 0.36 + dy, name, { size: fs, w: 600, fill: c.ink, anchor: left ? 'end' : 'start' });
+    s += tip(`${r.model} (${r.lab}): ${money(r.output)} output, ${money(r.input)} input per million tokens; score ${r.score.toFixed(1)}, range ${r.low.toFixed(1)} to ${r.high.toFixed(1)}`, g);
+  }
+  s += text(x(jan.output), y(jan.score) + (small ? 34 : 50), small ? 'best on 1 Jan' : 'best score on 1 January', { size: fs - (small ? 0 : 1), fill: c.muted, anchor: 'end' });
+  return { w: W, h: H, body: s };
+}
+
+// ---------- chart 8: ChatGPT and Gemini users ----------
+function users(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, row = small ? 34 : 50, left = small ? 128 : 270, max = small ? 236 : 1090, bh = small ? 20 : 30, top = small ? 36 : 44;
+  let s = key([[c.blue, 'US companies'], [c.amber, 'Chinese companies']], 6, 14, c, small ? 13 : 17, small ? 130 : 180);
+  data.rows.forEach((r, i) => {
+    const y = top + i * row, w = (r.users_m / data.rows[0].users_m) * max, num = r.users_m.toLocaleString('en-US'), mid = y + bh / 2, ls = small ? 18 : 28;
+    const name = text(ls + (small ? 7 : 14), mid + (small ? 5 : 7), r.company, { size: small ? 14 : 20, w: 700, fill: c.ink }) + (small || !r.product ? '' : text(left - 16, mid + 6, r.product, { size: 16, fill: c.muted, anchor: 'end' }));
+    s += tip(`${r.company}${r.product ? ` (${r.product})` : ''}: ${num} million monthly users`, logo(r.company, 0, mid - ls / 2, ls, c) + name + `<rect x="${left}" y="${y}" width="${w}" height="${bh}" rx="4" fill="${r.country === 'US' ? c.blue : c.amber}"/>` + text(left + w + (small ? 6 : 12), mid + (small ? 5 : 7), num, { size: small ? 14 : 21, w: 700, fill: c.ink }));
+  });
+  return { w: W, h: top + data.rows.length * row - (row - bh), body: s };
+}
+
+// ---------- chart 9: capital spending ----------
+function capex(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, row = small ? 96 : 142, bh = small ? 24 : 44, left = small ? 0 : 230, max = small ? 330 : 1080;
+  const x = (v) => (v / 220) * max, fs = small ? 14 : 20;
+  let s = key([[c.ctx, '2025'], [c.blue, '2026 plan']], left, 16, c, small ? 14 : 16, small ? 70 : 90), y = small ? 40 : 48;
+  for (const r of data.rows) {
+    const name = r.company === 'Google' ? 'Alphabet' : r.company, mid = (r.plan_low + r.plan_high) / 2, range = r.plan_low !== r.plan_high, up = Math.round((mid / r.year_2025 - 1) * 100);
+    const by = small ? y + 28 : y;
+    s += logo(r.company, 0, small ? y : y + 27, small ? 20 : 38, c) + text(small ? 28 : 54, small ? y + 16 : y + 54, name, { size: small ? 16 : 22, w: 700, fill: c.ink });
+    const fmt = (v) => `$${Math.round(v)}B`, plan = range ? `$${r.plan_low}–${r.plan_high}B` : `~$${r.plan_low}B`;
+    s += tip(`${name}: ${fmt(r.year_2025)} in 2025; plans ${plan} in 2026, up ${up}%`, `<rect x="${left}" y="${by}" width="${x(r.year_2025)}" height="${bh}" rx="4" fill="${c.ctx}"/>` + text(left + x(r.year_2025) + 9, by + bh / 2 + fs * 0.35, fmt(r.year_2025), { size: fs, fill: c.muted }) + (range ? `<rect x="${left}" y="${by + bh + 2}" width="${x(r.plan_high)}" height="${bh}" rx="4" fill="${c.blue}" fill-opacity="0.4"/>` : '') + `<rect x="${left}" y="${by + bh + 2}" width="${x(r.plan_low)}" height="${bh}" rx="4" fill="${c.blue}"/>` + text(left + x(r.plan_high) + 9, by + bh * 1.5 + 2 + fs * 0.35, plan, { size: fs, w: 700, fill: c.ink }));
+    s += text(W - 2, small ? y + 16 : y + 54, `+${up}%`, { size: small ? 15 : 24, w: 700, fill: c.ink, anchor: 'end' });
+    y += row;
+  }
+  return { w: W, h: y - (small ? 14 : 44), body: s };
+}
+
+// ---------- chart 10: largest raises ----------
+function funding(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, row = small ? 62 : 86, left = small ? 0 : 420, max = small ? 340 : 780, bh = small ? 22 : 46;
+  let s = '';
+  data.rows.forEach((r, i) => {
+    const y = i * row, w = (r.amount_bn / 122) * max, meta = `${r.deal}, ${nice(r.date).replace(/^\d+ /, '')}`, val = r.valuation_bn ? `valued at $${r.valuation_bn}B` : '';
+    let g = logo(r.company, 0, small ? y : y + 6, small ? 18 : 34, c) + text(small ? 25 : 50, small ? y + 14 : y + 20, r.company, { size: small ? 14 : 20, w: 700, fill: c.ink });
+    g += small ? text(414, y + 14, meta, { size: 12, fill: c.muted, anchor: 'end' }) : text(50, y + 43, meta, { size: 16, fill: c.muted });
+    const by = small ? y + 23 : y;
+    g += `<rect x="${left}" y="${by}" width="${w}" height="${bh}" rx="4" fill="${c.blue}"/>` + text(left + w + (small ? 7 : 12), by + bh / 2 + (small ? 5 : 8), `$${r.amount_bn}B`, { size: small ? 15 : 24, w: 700, fill: c.ink });
+    if (!small && val) g += text(left + w + (r.amount_bn >= 100 ? 95 : 82), by + bh / 2 + 7, val, { size: 16, fill: c.muted });
+    s += tip(`${r.company}, ${r.deal}, ${nice(r.date)}: $${r.amount_bn}B${val ? `, ${val}` : ''}`, g);
+  });
+  return { w: W, h: data.rows.length * row - (small ? 14 : 36), body: s };
+}
+
+// ---------- chart 11: Anthropic's commitments ----------
+function commitments(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, due = data.rows.filter((r) => r.part === 'due'), tot = data.rows.filter((r) => r.part === 'total'), sum = tot.reduce((a, r) => a + r.amount_bn, 0);
+  const h = small ? 230 : 370, base = small ? 262 : 410, step = W / due.length, bw = step * (small ? 0.7 : 0.62);
+  let s = '';
+  due.forEach((r, i) => {
+    const bh = (r.amount_bn / 148.418) * h, cx = step * (i + 0.5), later = i === due.length - 1, lab = small && i === 0 ? ['Late', '2026'] : [r.item];
+    s += tip(`${r.item}: $${r.amount_bn.toFixed(1)}B due`, `<rect x="${cx - bw / 2}" y="${base - bh}" width="${bw}" height="${bh}" rx="4" fill="${later ? c.ctx : c.blue}"/>` + text(cx, base - bh - (small ? 7 : 12), `$${r.amount_bn.toFixed(0)}B`, { size: small ? 15 : 26, w: 700, fill: c.ink, anchor: 'middle' }) + lab.map((l, k) => text(cx, base + (small ? 18 + k * 14 : 28), l, { size: small ? 12 : 18, fill: c.muted, anchor: 'middle' })).join(''));
+  });
+  s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="${c.ctx}"/>`;
+  let y = base + (small ? 72 : 88), px = 0;
+  s += text(0, y, `Total commitments: about $${Math.round(sum)}B`, { size: small ? 16 : 22, w: 700, fill: c.ink });
+  y += small ? 12 : 18;
+  const cols = [c.blue, c.amber, c.ctx, c.ctx], op = [1, 1, 1, 0.5], bar = small ? 26 : 44;
+  tot.forEach((r, i) => {
+    const w = (r.amount_bn / sum) * W, label = `$${r.amount_bn.toFixed(0)}B`;
+    s += tip(`${r.item}: ${label}`, `<rect x="${px}" y="${y}" width="${Math.max(2, w - 2)}" height="${bar}" rx="3" fill="${cols[i]}" fill-opacity="${op[i]}"/>`);
+    const lx = small ? 0 : [0, 420, 830, 1200][i], ly = y + bar + (small ? 24 + i * 22 : 30);
+    s += `<rect x="${lx}" y="${ly - (small ? 11 : 14)}" width="${small ? 12 : 16}" height="${small ? 12 : 16}" rx="3" fill="${cols[i]}" fill-opacity="${op[i]}"/>` + text(lx + (small ? 19 : 24), ly, `${r.item}: ${label}`, { size: small ? 13 : 17, fill: c.ink });
+    px += w;
+  });
+  return { w: W, h: y + bar + (small ? 96 : 40), body: s };
+}
+
 // ---------- output ----------
 const FONT = "Inter, -apple-system, 'Segoe UI', sans-serif";
 function check(d) {
@@ -285,7 +378,7 @@ const png = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: 3200 }, fon
 const csv = (d) => [[...d.columns, 'source_url'], ...d.rows.map((r) => [...d.columns.map((k) => r[k] ?? ''), d.sources[r.source][1]])]
   .map((r) => r.map((v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v)).join(',')).join('\n') + '\n';
 
-for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['deals', deals]]) {
+for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['value', value], ['users', users], ['capex', capex], ['funding', funding], ['deals', deals], ['commitments', commitments]]) {
   const d = JSON.parse(readFileSync(join(root, 'data/ai2026', `${file}.json`), 'utf8'));
   check(d);
   for (const l of ['wide', 'narrow']) writeFileSync(join(inlineDir, `${d.id}-${l}.svg`), inline(d, render, l));

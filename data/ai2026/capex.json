@@ -1,0 +1,62 @@
+{
+ "id": "big-tech-capex",
+ "title": "Big Tech’s 2026 spending plans are up about 78%",
+ "subtitle": "Capital spending in billions of dollars: 2025 actual and 2026 company guidance as of October",
+ "note": "Includes non-AI spending. Definitions differ: Microsoft and Meta count finance leases; Amazon subtracts sales and incentives. The 78% compares range midpoints, $730B against $410B.",
+ "credit": "Sources: company results and earnings calls, October 2026; 2025 figures from company reports",
+ "columns": [
+  "company",
+  "year_2025",
+  "plan_low",
+  "plan_high"
+ ],
+ "sources": {
+  "a": [
+   "Amazon Q3 2026 results; 2025 derived from Q4 2025 cash flow",
+   "https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+  ],
+  "g": [
+   "Alphabet Q3 2026 earnings call; 2025 from company reports",
+   "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf"
+  ],
+  "m": [
+   "Datacentres.com on Microsoft’s October guidance; 2025 is the sum of four reported quarters",
+   "https://www.datacentres.com/news/hyperscaler-capex-guidance-q3-2026-earnings"
+  ],
+  "f": [
+   "Meta Q3 2026 earnings call; 2025 from company reports",
+   "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf"
+  ]
+ },
+ "rows": [
+  {
+   "company": "Amazon",
+   "year_2025": 128.3,
+   "plan_low": 220,
+   "plan_high": 220,
+   "source": "a"
+  },
+  {
+   "company": "Google",
+   "year_2025": 91.4,
+   "plan_low": 195,
+   "plan_high": 205,
+   "source": "g"
+  },
+  {
+   "company": "Microsoft",
+   "year_2025": 118.0,
+   "plan_low": 170,
+   "plan_high": 170,
+   "source": "m"
+  },
+  {
+   "company": "Meta",
+   "year_2025": 72.2,
+   "plan_low": 135,
+   "plan_high": 145,
+   "source": "f"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "anthropic-commitments",
+ "title": "Anthropic’s scheduled bills reach $44 billion a year by 2028",
+ "subtitle": "Payments due on commitments at 30 September 2026, in billions of dollars",
+ "note": "The schedule covers $320B of about $901B in total commitments. The filing gives no yearly breakdown for the rest, so yearly payments are likely to be higher. About $186B of the total can be ended or depends on conditions.",
+ "credit": "Source: Anthropic S-1/A, 10 November 2026",
+ "columns": [
+  "part",
+  "item",
+  "amount_bn"
+ ],
+ "sources": {
+  "s": [
+   "Anthropic S-1/A, 10 Nov 2026, PDF pages 190 to 194",
+   "https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf"
+  ]
+ },
+ "rows": [
+  {
+   "part": "due",
+   "item": "Oct–Dec 2026",
+   "amount_bn": 5.231,
+   "source": "s"
+  },
+  {
+   "part": "due",
+   "item": "2027",
+   "amount_bn": 29.165,
+   "source": "s"
+  },
+  {
+   "part": "due",
+   "item": "2028",
+   "amount_bn": 44.357,
+   "source": "s"
+  },
+  {
+   "part": "due",
+   "item": "2029",
+   "amount_bn": 47.752,
+   "source": "s"
+  },
+  {
+   "part": "due",
+   "item": "2030",
+   "amount_bn": 45.07,
+   "source": "s"
+  },
+  {
+   "part": "due",
+   "item": "2031 on",
+   "amount_bn": 148.418,
+   "source": "s"
+  },
+  {
+   "part": "total",
+   "item": "Scheduled payments",
+   "amount_bn": 319.993,
+   "source": "s"
+  },
+  {
+   "part": "total",
+   "item": "Leases not yet started",
+   "amount_bn": 451.2,
+   "source": "s"
+  },
+  {
+   "part": "total",
+   "item": "Signed after September",
+   "amount_bn": 105.7,
+   "source": "s"
+  },
+  {
+   "part": "total",
+   "item": "Short-term contracts",
+   "amount_bn": 24.0,
+   "source": "s"
+  }
+ ],
+ "as_of": "2026-12-29"
+}
