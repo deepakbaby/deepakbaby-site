@@ -20,7 +20,7 @@ Then came the mathematics. In September, OpenAI published [what it says is a sol
 
 ## The year in 12 events
 
-The year moved from business deals to security scares, and ended with a leadership crisis at Nvidia and new export rules.
+The year moved from business deals to security scares, and ended with a leadership crisis at Nvidia and a warning about internet encryption.
 
 {{< ai-chart year >}}
 

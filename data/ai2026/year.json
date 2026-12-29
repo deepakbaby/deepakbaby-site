@@ -3,7 +3,7 @@
  "title": "The year in 12 events",
  "subtitle": "One defining AI story from each month of 2026",
  "note": "An editorial selection. Dates are when each event was announced or took effect.",
- "credit": "Sources: company announcements, European Commission, AP, The Register, Nvidia",
+ "credit": "Sources: company announcements, European Commission, The Register, Nvidia",
  "columns": [
   "date",
   "who",
@@ -56,8 +56,8 @@
    "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
   ],
   "s12": [
-   "AP via Scripps News",
-   "https://www.scrippsnews.com/business/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him"
+   "Anthropic and OpenAI, 5 Dec 2026",
+   "https://www.anthropic.com/news/joint-statement-cryptography"
   ]
  },
  "rows": [
@@ -139,10 +139,10 @@
    "source": "s11"
   },
   {
-   "date": "2026-12-21",
-   "who": "Government",
-   "event": "Congress tightens chip rules",
-   "detail": "The bill bars top AI chips from China",
+   "date": "2026-12-05",
+   "who": "Encryption",
+   "event": "Encryption flaws found",
+   "detail": "AI labs found them while testing models",
    "source": "s12"
   }
  ],

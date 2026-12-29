@@ -32,8 +32,8 @@ function wrap(s, max) {
 }
 const para = (x, y, s, max, lh, o) => wrap(s, max).map((l, i) => text(x, y + i * lh, l, o)).join('');
 
-const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers', Waymo: 'car', Prometheus: 'cog', ByteDance: 'bytedance-color', Baidu: 'baidu-color', Perplexity: 'perplexity-color', Government: 'landmark', Block: 'briefcase', Tool: 'terminal' };
-const GENERIC = ['server', 'cpu', 'layers', 'car', 'cog', 'landmark', 'briefcase', 'terminal'];
+const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers', Waymo: 'car', Prometheus: 'cog', ByteDance: 'bytedance-color', Baidu: 'baidu-color', Perplexity: 'perplexity-color', Government: 'landmark', Block: 'briefcase', Tool: 'terminal', Encryption: 'lock' };
+const GENERIC = ['server', 'cpu', 'layers', 'car', 'cog', 'landmark', 'briefcase', 'terminal', 'lock'];
 function logo(name, x, y, size, c) {
   const raw = readFileSync(join(here, 'logos', `${LOGO[name]}.svg`), 'utf8');
   const body = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '').replaceAll('currentColor', c.ink);
