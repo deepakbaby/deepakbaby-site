@@ -14,8 +14,8 @@ const inlineDir = join(root, 'assets/ai2026');
 const outDir = join(root, 'static/charts/ai-2026');
 [inlineDir, outDir].forEach((d) => mkdirSync(d, { recursive: true }));
 
-const LIGHT = { bg: '#ffffff', panel: '#f5f7fa', ink: '#16202c', muted: '#5a6878', grid: '#e3e8ee', ctx: '#93a1b0', blue: '#256a9f', amber: '#c2701c' };
-const DARK = { bg: '#111827', panel: '#1b2536', ink: '#f1f5f9', muted: '#a3b1c2', grid: '#2a3648', ctx: '#73839a', blue: '#4f95d1', amber: '#cf7f2e' };
+const LIGHT = { bg: '#ffffff', panel: '#f5f7fa', ink: '#16202c', muted: '#5a6878', grid: '#e3e8ee', ctx: '#93a1b0', blue: '#256a9f', amber: '#c2701c', red: '#d70015' };
+const DARK = { bg: '#111827', panel: '#1b2536', ink: '#f1f5f9', muted: '#a3b1c2', grid: '#2a3648', ctx: '#73839a', blue: '#4f95d1', amber: '#cf7f2e', red: '#ff6159' };
 const VARS = Object.fromEntries(Object.keys(LIGHT).map((k) => [k, `var(--aic-${k})`]));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -386,22 +386,28 @@ function jobs(data, c, layout) {
   return { w: W, h: base + (small ? 26 : 42), body: s };
 }
 
-// ---------- the year in 12 events ----------
+// ---------- the year as calendar pages ----------
 function year(data, c, layout) {
-  const small = layout === 'narrow', W = small ? 420 : 1480, gap = 20, cw = (W - 3 * gap) / 4, ch = 200;
-  let s = '';
-  data.rows.forEach((r, i) => {
-    let g;
-    if (small) {
-      const y = i * 58;
-      g = (i ? `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${c.grid}"/>` : '') + text(0, y + 34, nice(r.date), { size: 12, fill: c.muted }) + logo(r.who, 52, y + 18, 22, c) + text(86, y + 25, r.event, { size: 14, w: 700, fill: c.ink }) + text(86, y + 44, r.detail, { size: 12, fill: c.muted });
-    } else {
-      const x = (i % 4) * (cw + gap), y = Math.floor(i / 4) * (ch + gap);
-      g = `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="10" fill="${c.panel}"/>` + text(x + 22, y + 44, nice(r.date), { size: 18, w: 600, fill: c.blue }) + logo(r.who, x + cw - 56, y + 20, 34, c) + para(x + 22, y + 98, r.event, 30, 28, { size: 21, w: 700, fill: c.ink }) + para(x + 22, y + 134, r.detail, 36, 25, { size: 17, fill: c.muted });
-    }
-    s += tip(`${nice(r.date)}: ${r.event}. ${r.detail}`, g);
-  });
-  return { w: W, h: small ? data.rows.length * 58 : 3 * ch + 2 * gap, body: s };
+  const small = layout === 'narrow', W = small ? 420 : 1480, cols = small ? 1 : 4, gap = small ? 16 : 20, cw = (W - (cols - 1) * gap) / cols, head = small ? 40 : 46, row = small ? 52 : 56, foot = 10;
+  const fmt = (d, o) => day(d).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  const pages = Array.from({ length: 12 }, (_, m) => data.rows.filter((r) => day(r.date).getUTCMonth() === m));
+  let s = '', y = 1;
+  for (let i = 0; i < 12; i += cols) {
+    const ch = head + Math.max(...pages.slice(i, i + cols).map((p) => p.length)) * row + foot;
+    pages.slice(i, i + cols).forEach((list, k) => {
+      const x = k * (cw + gap);
+      s += `<rect x="${x + 1}" y="${y}" width="${cw - 2}" height="${ch}" rx="14" fill="${c.bg}" stroke="${c.grid}" stroke-width="2"/>`;
+      s += text(x + 18, y + (small ? 28 : 33), fmt(list[0].date, { month: 'long' }), { size: small ? 21 : 24, fill: c.red });
+      list.forEach((r, n) => {
+        const ry = y + head + n * row, mid = ry + row / 2 + 2, dx = x + 38, tx = x + (small ? 106 : 104);
+        s += tip(`${nice(r.date)}: ${r.event}. ${r.detail}`, `<rect x="${x}" y="${ry}" width="${cw}" height="${row}" fill="transparent"/>` + (n ? `<line x1="${x + 14}" x2="${x + cw - 14}" y1="${ry + 2}" y2="${ry + 2}" stroke="${c.grid}"/>` : '') +
+          `<rect x="${dx - 20}" y="${mid - 21}" width="40" height="42" rx="9" fill="${c.panel}" stroke="${c.grid}"/>` + text(dx, mid - 8, fmt(r.date, { weekday: 'short' }).toUpperCase(), { size: 10, w: 700, fill: c.red, anchor: 'middle' }) + text(dx, mid + 14, fmt(r.date, { day: 'numeric' }), { size: 21, w: 600, fill: c.ink, anchor: 'middle' }) +
+          logo(r.who, x + (small ? 70 : 68), mid - 11, small ? 22 : 24, c) + text(tx, mid - 1, r.event, { size: small ? 15 : 17, w: 700, fill: c.ink }) + text(tx, mid + 18, r.detail, { size: small ? 13 : 15, fill: c.muted }));
+      });
+    });
+    y += ch + gap;
+  }
+  return { w: W, h: y - gap + 1, body: s };
 }
 
 // ---------- coding agents ----------

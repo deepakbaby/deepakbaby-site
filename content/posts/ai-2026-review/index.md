@@ -18,7 +18,7 @@ AI also collided with governments and security in new ways. In June, a US export
 
 Then came the mathematics. In September, OpenAI published [what it says is a solution to the Navier–Stokes problem](https://openai.com/index/navier-stokes-solution/) with a computer-checked proof. In November, independent experts [confirmed a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) made with Claude. In December, OpenAI posted [a proof of the Birch and Swinnerton-Dyer conjecture](https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/). All three are Millennium Prize Problems, among the hardest open questions in the field.
 
-## The year in 12 events
+## 2026 in AI at a glance
 
 The year moved from business deals to security scares, and ended with a leadership crisis at Nvidia and a warning about internet encryption.
 

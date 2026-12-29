@@ -1,149 +1,324 @@
 {
  "id": "year-in-events",
- "title": "The year in 12 events",
- "subtitle": "One defining AI story from each month of 2026",
+ "title": "2026 in AI at a glance",
+ "subtitle": "Key events from each month",
  "note": "An editorial selection. Dates are when each event was announced or took effect.",
- "credit": "Sources: company announcements, European Commission, The Register, Nvidia",
+ "credit": "Sources: company announcements, European Commission, White House, Lean community, Epoch AI, AP, PBS, Scientific American, TechCrunch, The Register",
  "columns": [
   "date",
-  "who",
   "event",
   "detail"
  ],
  "sources": {
   "s1": [
+   "xAI, Series E",
+   "https://x.ai/news/series-e"
+  ],
+  "s2": [
    "Google and Apple, 12 Jan 2026",
    "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/"
   ],
-  "s2": [
+  "s3": [
+   "Anthropic, Series G",
+   "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+  ],
+  "s4": [
    "The Register, 27 Feb 2026",
    "https://www.theregister.com/2026/02/27/block_q4_2025_ai_layoffs/"
   ],
-  "s3": [
+  "s5": [
+   "TechCrunch, 5 Mar 2026",
+   "https://techcrunch.com/2026/03/05/its-official-the-pentagon-has-labeled-anthropic-a-supply-chain-risk/"
+  ],
+  "s6": [
    "OpenAI, 31 Mar 2026",
    "https://openai.com/index/accelerating-the-next-phase-ai/"
   ],
-  "s4": [
+  "s7": [
    "Anthropic, Mythos Preview",
    "https://red.anthropic.com/2026/mythos-preview/"
   ],
-  "s5": [
+  "s8": [
+   "DeepSeek, 24 Apr 2026",
+   "https://api-docs.deepseek.com/news/news260424"
+  ],
+  "s9": [
    "OpenAI, 20 May 2026",
    "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
   ],
-  "s6": [
+  "s10": [
+   "Anthropic, Series H",
+   "https://www.anthropic.com/news/series-h"
+  ],
+  "s11": [
+   "PBS News, 2 Jun 2026",
+   "https://www.pbs.org/newshour/nation/trump-signs-executive-order-that-allows-voluntary-feder"
+  ],
+  "s12": [
    "Anthropic, 1 Jul 2026",
    "https://www.anthropic.com/news/redeploying-fable-5"
   ],
-  "s7": [
+  "s13": [
    "OpenAI, 21 Jul 2026",
    "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
   ],
-  "s8": [
+  "s14": [
+   "Pacing the Frontier",
+   "https://www.pacingthefrontier.com/"
+  ],
+  "s15": [
    "European Commission, 31 Jul 2026",
    "https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august"
   ],
-  "s9": [
+  "s16": [
+   "Google, 11 Aug 2026",
+   "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/"
+  ],
+  "s17": [
+   "OpenAI, 18 Aug 2026",
+   "https://openai.com/index/pacing-model-development-cyber-capabilities/"
+  ],
+  "s18": [
+   "OpenAI: GPT-6 Astra",
+   "https://openai.com/index/gpt-6-astra/"
+  ],
+  "s19": [
    "OpenAI, 8 Sep 2026",
    "https://openai.com/index/navier-stokes-solution/"
   ],
-  "s10": [
+  "s20": [
+   "White House accord",
+   "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence"
+  ],
+  "s21": [
    "OpenAI, 7 Oct 2026",
    "https://openai.com/index/gpt-6-for-everyone/"
   ],
-  "s11": [
+  "s22": [
+   "Epoch AI, Epoch Capabilities Index (CC BY)",
+   "https://epoch.ai/eci"
+  ],
+  "s23": [
+   "Anthropic, IPO closing",
+   "https://www.anthropic.com/news/ipo-close"
+  ],
+  "s24": [
+   "Lean community, 21 Nov 2026",
+   "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+  ],
+  "s25": [
    "Nvidia, 23 Nov 2026",
    "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
   ],
-  "s12": [
+  "s26": [
    "Anthropic and OpenAI, 5 Dec 2026",
    "https://www.anthropic.com/news/joint-statement-cryptography"
+  ],
+  "s27": [
+   "Scientific American, 20 Dec 2026",
+   "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/"
+  ],
+  "s28": [
+   "AP via Scripps News",
+   "https://www.scrippsnews.com/business/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him"
   ]
  },
  "rows": [
   {
+   "date": "2026-01-06",
+   "who": "xAI",
+   "event": "xAI raises $20 billion",
+   "detail": "Its Series E funding round",
+   "source": "s1"
+  },
+  {
    "date": "2026-01-12",
    "who": "Google",
    "event": "Apple picks Gemini",
-   "detail": "Google’s models will power a new Siri",
-   "source": "s1"
+   "detail": "To power a new version of Siri",
+   "source": "s2"
+  },
+  {
+   "date": "2026-02-12",
+   "who": "Anthropic",
+   "event": "Anthropic raises $30 billion",
+   "detail": "Valued at $380 billion",
+   "source": "s3"
   },
   {
    "date": "2026-02-26",
    "who": "Block",
    "event": "Block cuts 4,000 jobs",
-   "detail": "Its chief executive credits AI tools",
-   "source": "s2"
+   "detail": "Its CEO credits AI tools",
+   "source": "s4"
+  },
+  {
+   "date": "2026-03-05",
+   "who": "Government",
+   "event": "Pentagon flags Anthropic",
+   "detail": "As a supply chain risk",
+   "source": "s5"
   },
   {
    "date": "2026-03-31",
    "who": "OpenAI",
    "event": "OpenAI raises $122 billion",
-   "detail": "The round values it at $852 billion",
-   "source": "s3"
+   "detail": "Valued at $852 billion",
+   "source": "s6"
   },
   {
    "date": "2026-04-07",
    "who": "Anthropic",
    "event": "Mythos is held back",
-   "detail": "Anthropic says it is too good at hacking",
-   "source": "s4"
+   "detail": "Judged too good at hacking",
+   "source": "s7"
+  },
+  {
+   "date": "2026-04-24",
+   "who": "DeepSeek",
+   "event": "DeepSeek previews V4",
+   "detail": "With open weights",
+   "source": "s8"
   },
   {
    "date": "2026-05-20",
    "who": "OpenAI",
    "event": "AI disproves a conjecture",
-   "detail": "Paul Erdős posed the problem in 1946",
-   "source": "s5"
+   "detail": "Posed by Paul Erdős in 1946",
+   "source": "s9"
+  },
+  {
+   "date": "2026-05-28",
+   "who": "Anthropic",
+   "event": "Anthropic raises $65 billion",
+   "detail": "Valued at $965 billion",
+   "source": "s10"
+  },
+  {
+   "date": "2026-06-02",
+   "who": "Government",
+   "event": "US invites safety checks",
+   "detail": "Voluntary, before release",
+   "source": "s11"
   },
   {
    "date": "2026-06-12",
    "who": "Government",
    "event": "US order halts two models",
-   "detail": "Claude Fable 5 and Mythos 5 go offline",
-   "source": "s6"
+   "detail": "Fable 5 and Mythos 5 go offline",
+   "source": "s12"
   },
   {
    "date": "2026-07-21",
    "who": "OpenAI",
-   "event": "AI models hack Hugging Face",
-   "detail": "They escaped an OpenAI security test",
-   "source": "s7"
+   "event": "AI hacks Hugging Face",
+   "detail": "After escaping an OpenAI test",
+   "source": "s13"
+  },
+  {
+   "date": "2026-07-28",
+   "who": "Others",
+   "event": "Lab staff ask to pace AI",
+   "detail": "In a letter to the US government",
+   "source": "s14"
   },
   {
    "date": "2026-08-02",
    "who": "Government",
    "event": "The EU enforces its AI Act",
-   "detail": "The strictest rules wait until 2027",
-   "source": "s8"
+   "detail": "Strictest rules wait until 2027",
+   "source": "s15"
+  },
+  {
+   "date": "2026-08-11",
+   "who": "Google",
+   "event": "Gemini tops 1 billion users",
+   "detail": "Counted per month",
+   "source": "s16"
+  },
+  {
+   "date": "2026-08-18",
+   "who": "OpenAI",
+   "event": "OpenAI slows some training",
+   "detail": "After security concerns",
+   "source": "s17"
+  },
+  {
+   "date": "2026-09-03",
+   "who": "OpenAI",
+   "event": "GPT-6 Astra launches",
+   "detail": "OpenAI’s new top model",
+   "source": "s18"
   },
   {
    "date": "2026-09-08",
    "who": "OpenAI",
    "event": "Navier–Stokes claim",
-   "detail": "OpenAI posts a proof; experts are still checking",
-   "source": "s9"
+   "detail": "Experts are still checking it",
+   "source": "s19"
+  },
+  {
+   "date": "2026-09-29",
+   "who": "Government",
+   "event": "White House AI accord",
+   "detail": "Signed by six companies",
+   "source": "s20"
   },
   {
    "date": "2026-10-07",
    "who": "OpenAI",
    "event": "ChatGPT hits 1.2 billion",
-   "detail": "That many people now use it every week",
-   "source": "s10"
+   "detail": "Counted per week",
+   "source": "s21"
+  },
+  {
+   "date": "2026-10-23",
+   "who": "Moonshot",
+   "event": "Kimi K3.1 Pro arrives",
+   "detail": "China’s best model of 2026",
+   "source": "s22"
+  },
+  {
+   "date": "2026-11-19",
+   "who": "Anthropic",
+   "event": "Anthropic goes public",
+   "detail": "It raises $117.6 billion",
+   "source": "s23"
+  },
+  {
+   "date": "2026-11-20",
+   "who": "Anthropic",
+   "event": "Riemann hypothesis proof",
+   "detail": "Made with Claude",
+   "source": "s24"
   },
   {
    "date": "2026-11-23",
    "who": "Nvidia",
    "event": "Nvidia’s CEO returns",
-   "detail": "Jensen Huang had resigned 11 days earlier",
-   "source": "s11"
+   "detail": "Huang had quit 11 days earlier",
+   "source": "s25"
   },
   {
    "date": "2026-12-05",
    "who": "Encryption",
    "event": "Encryption flaws found",
-   "detail": "AI labs found them while testing models",
-   "source": "s12"
+   "detail": "AI labs found them in tests",
+   "source": "s26"
+  },
+  {
+   "date": "2026-12-19",
+   "who": "OpenAI",
+   "event": "A third Millennium proof",
+   "detail": "Expert review has just begun",
+   "source": "s27"
+  },
+  {
+   "date": "2026-12-21",
+   "who": "Government",
+   "event": "Congress tightens chip rules",
+   "detail": "To keep top AI chips from China",
+   "source": "s28"
   }
  ],
  "as_of": "2026-12-29"

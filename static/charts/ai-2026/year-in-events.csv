@@ -1,13 +1,29 @@
-date,who,event,detail,source_url
-2026-01-12,Google,Apple picks Gemini,Google’s models will power a new Siri,https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/
-2026-02-26,Block,"Block cuts 4,000 jobs",Its chief executive credits AI tools,https://www.theregister.com/2026/02/27/block_q4_2025_ai_layoffs/
-2026-03-31,OpenAI,OpenAI raises $122 billion,The round values it at $852 billion,https://openai.com/index/accelerating-the-next-phase-ai/
-2026-04-07,Anthropic,Mythos is held back,Anthropic says it is too good at hacking,https://red.anthropic.com/2026/mythos-preview/
-2026-05-20,OpenAI,AI disproves a conjecture,Paul Erdős posed the problem in 1946,https://openai.com/index/model-disproves-discrete-geometry-conjecture/
-2026-06-12,Government,US order halts two models,Claude Fable 5 and Mythos 5 go offline,https://www.anthropic.com/news/redeploying-fable-5
-2026-07-21,OpenAI,AI models hack Hugging Face,They escaped an OpenAI security test,https://openai.com/index/hugging-face-model-evaluation-security-incident/
-2026-08-02,Government,The EU enforces its AI Act,The strictest rules wait until 2027,https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august
-2026-09-08,OpenAI,Navier–Stokes claim,OpenAI posts a proof; experts are still checking,https://openai.com/index/navier-stokes-solution/
-2026-10-07,OpenAI,ChatGPT hits 1.2 billion,That many people now use it every week,https://openai.com/index/gpt-6-for-everyone/
-2026-11-23,Nvidia,Nvidia’s CEO returns,Jensen Huang had resigned 11 days earlier,https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director
-2026-12-05,Encryption,Encryption flaws found,AI labs found them while testing models,https://www.anthropic.com/news/joint-statement-cryptography
+date,event,detail,source_url
+2026-01-06,xAI raises $20 billion,Its Series E funding round,https://x.ai/news/series-e
+2026-01-12,Apple picks Gemini,To power a new version of Siri,https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/
+2026-02-12,Anthropic raises $30 billion,Valued at $380 billion,https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation
+2026-02-26,"Block cuts 4,000 jobs",Its CEO credits AI tools,https://www.theregister.com/2026/02/27/block_q4_2025_ai_layoffs/
+2026-03-05,Pentagon flags Anthropic,As a supply chain risk,https://techcrunch.com/2026/03/05/its-official-the-pentagon-has-labeled-anthropic-a-supply-chain-risk/
+2026-03-31,OpenAI raises $122 billion,Valued at $852 billion,https://openai.com/index/accelerating-the-next-phase-ai/
+2026-04-07,Mythos is held back,Judged too good at hacking,https://red.anthropic.com/2026/mythos-preview/
+2026-04-24,DeepSeek previews V4,With open weights,https://api-docs.deepseek.com/news/news260424
+2026-05-20,AI disproves a conjecture,Posed by Paul Erdős in 1946,https://openai.com/index/model-disproves-discrete-geometry-conjecture/
+2026-05-28,Anthropic raises $65 billion,Valued at $965 billion,https://www.anthropic.com/news/series-h
+2026-06-02,US invites safety checks,"Voluntary, before release",https://www.pbs.org/newshour/nation/trump-signs-executive-order-that-allows-voluntary-feder
+2026-06-12,US order halts two models,Fable 5 and Mythos 5 go offline,https://www.anthropic.com/news/redeploying-fable-5
+2026-07-21,AI hacks Hugging Face,After escaping an OpenAI test,https://openai.com/index/hugging-face-model-evaluation-security-incident/
+2026-07-28,Lab staff ask to pace AI,In a letter to the US government,https://www.pacingthefrontier.com/
+2026-08-02,The EU enforces its AI Act,Strictest rules wait until 2027,https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august
+2026-08-11,Gemini tops 1 billion users,Counted per month,https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/
+2026-08-18,OpenAI slows some training,After security concerns,https://openai.com/index/pacing-model-development-cyber-capabilities/
+2026-09-03,GPT-6 Astra launches,OpenAI’s new top model,https://openai.com/index/gpt-6-astra/
+2026-09-08,Navier–Stokes claim,Experts are still checking it,https://openai.com/index/navier-stokes-solution/
+2026-09-29,White House AI accord,Signed by six companies,https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence
+2026-10-07,ChatGPT hits 1.2 billion,Counted per week,https://openai.com/index/gpt-6-for-everyone/
+2026-10-23,Kimi K3.1 Pro arrives,China’s best model of 2026,https://epoch.ai/eci
+2026-11-19,Anthropic goes public,It raises $117.6 billion,https://www.anthropic.com/news/ipo-close
+2026-11-20,Riemann hypothesis proof,Made with Claude,https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+2026-11-23,Nvidia’s CEO returns,Huang had quit 11 days earlier,https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director
+2026-12-05,Encryption flaws found,AI labs found them in tests,https://www.anthropic.com/news/joint-statement-cryptography
+2026-12-19,A third Millennium proof,Expert review has just begun,https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/
+2026-12-21,Congress tightens chip rules,To keep top AI chips from China,https://www.scrippsnews.com/business/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him
