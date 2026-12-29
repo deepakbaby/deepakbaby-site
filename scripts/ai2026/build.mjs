@@ -32,8 +32,8 @@ function wrap(s, max) {
 }
 const para = (x, y, s, max, lh, o) => wrap(s, max).map((l, i) => text(x, y + i * lh, l, o)).join('');
 
-const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers', Waymo: 'car', Prometheus: 'cog', ByteDance: 'bytedance-color', Baidu: 'baidu-color', Perplexity: 'perplexity-color', Government: 'landmark', Block: 'briefcase' };
-const GENERIC = ['server', 'cpu', 'layers', 'car', 'cog', 'landmark', 'briefcase'];
+const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers', Waymo: 'car', Prometheus: 'cog', ByteDance: 'bytedance-color', Baidu: 'baidu-color', Perplexity: 'perplexity-color', Government: 'landmark', Block: 'briefcase', Tool: 'terminal' };
+const GENERIC = ['server', 'cpu', 'layers', 'car', 'cog', 'landmark', 'briefcase', 'terminal'];
 function logo(name, x, y, size, c) {
   const raw = readFileSync(join(here, 'logos', `${LOGO[name]}.svg`), 'utf8');
   const body = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '').replaceAll('currentColor', c.ink);
@@ -329,39 +329,16 @@ function funding(data, c, layout) {
   return { w: W, h: data.rows.length * row - (small ? 14 : 36), body: s };
 }
 
-// ---------- chart 11: Anthropic's commitments ----------
-function commitments(data, c, layout) {
-  const small = layout === 'narrow', W = small ? 420 : 1480, due = data.rows.filter((r) => r.part === 'due'), tot = data.rows.filter((r) => r.part === 'total'), sum = tot.reduce((a, r) => a + r.amount_bn, 0);
-  const h = small ? 230 : 370, base = small ? 262 : 410, step = W / due.length, bw = step * (small ? 0.7 : 0.62);
-  let s = '';
-  due.forEach((r, i) => {
-    const bh = (r.amount_bn / 148.418) * h, cx = step * (i + 0.5), later = i === due.length - 1, lab = small && i === 0 ? ['Late', '2026'] : [r.item];
-    s += tip(`${r.item}: $${r.amount_bn.toFixed(1)}B due`, `<rect x="${cx - bw / 2}" y="${base - bh}" width="${bw}" height="${bh}" rx="4" fill="${later ? c.ctx : c.blue}"/>` + text(cx, base - bh - (small ? 7 : 12), `$${r.amount_bn.toFixed(0)}B`, { size: small ? 15 : 26, w: 700, fill: c.ink, anchor: 'middle' }) + lab.map((l, k) => text(cx, base + (small ? 18 + k * 14 : 28), l, { size: small ? 12 : 18, fill: c.muted, anchor: 'middle' })).join(''));
-  });
-  s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="${c.ctx}"/>`;
-  let y = base + (small ? 72 : 88), px = 0;
-  s += text(0, y, `Total commitments: about $${Math.round(sum)}B`, { size: small ? 16 : 22, w: 700, fill: c.ink });
-  y += small ? 12 : 18;
-  const cols = [c.blue, c.amber, c.ctx, c.ctx], op = [1, 1, 1, 0.5], bar = small ? 26 : 44;
-  tot.forEach((r, i) => {
-    const w = (r.amount_bn / sum) * W, label = `$${r.amount_bn.toFixed(0)}B`;
-    s += tip(`${r.item}: ${label}`, `<rect x="${px}" y="${y}" width="${Math.max(2, w - 2)}" height="${bar}" rx="3" fill="${cols[i]}" fill-opacity="${op[i]}"/>`);
-    const lx = small ? 0 : [0, 420, 830, 1200][i], ly = y + bar + (small ? 24 + i * 22 : 30);
-    s += `<rect x="${lx}" y="${ly - (small ? 11 : 14)}" width="${small ? 12 : 16}" height="${small ? 12 : 16}" rx="3" fill="${cols[i]}" fill-opacity="${op[i]}"/>` + text(lx + (small ? 19 : 24), ly, `${r.item}: ${label}`, { size: small ? 13 : 17, fill: c.ink });
-    px += w;
-  });
-  return { w: W, h: y + bar + (small ? 96 : 40), body: s };
-}
-
 // ---------- chart 12: safety incidents and government actions ----------
 function safety(data, c, layout) {
+  const heads = data.heads ?? ['What happened at the labs', 'What governments did'], keys = data.keys ?? ['Labs', 'Governments'];
   const small = layout === 'narrow', W = small ? 420 : 1480, row = small ? 48 : 49, top = small ? 38 : 52, mid = W / 2;
-  let s = small ? key([[c.amber, 'Labs'], [c.blue, 'Governments']], 6, 14, c, 13, 80)
-    : text(mid - 80, 18, 'What happened at the labs', { size: 20, w: 700, fill: c.amber, anchor: 'end' }) + text(mid + 80, 18, 'What governments did', { size: 20, w: 700, fill: c.blue });
+  let s = small ? key([[c.amber, keys[0]], [c.blue, keys[1]]], 6, 14, c, 13, 80)
+    : text(mid - 80, 18, heads[0], { size: 20, w: 700, fill: c.amber, anchor: 'end' }) + text(mid + 80, 18, heads[1], { size: 20, w: 700, fill: c.blue });
   const x = small ? 6 : mid, end = top + data.rows.length * row;
   s += small ? `<line x1="${x}" x2="${x}" y1="${top}" y2="${end - 26}" stroke="${c.grid}" stroke-width="2"/>` : '';
   data.rows.forEach((r, i) => {
-    const y = top + i * row, lab = r.side === 'lab', col = lab ? c.amber : c.blue;
+    const y = top + i * row, lab = r.side === 'lab' || r.side === 'call', col = lab ? c.amber : c.blue;
     let g;
     if (small) g = `<circle cx="${x}" cy="${y + 6}" r="5" fill="${col}"/>` + text(20, y + 10, nice(r.date), { size: 12, fill: c.muted }) + para(76, y + 10, r.event, 46, 17, { size: 13, w: 600, fill: c.ink });
     else g = `<rect x="${mid - 44}" y="${y - 2}" width="88" height="30" rx="15" fill="${c.panel}"/>` + text(mid, y + 19, nice(r.date), { size: 16, w: 600, fill: c.ink, anchor: 'middle' }) +
@@ -427,6 +404,44 @@ function year(data, c, layout) {
   return { w: W, h: small ? data.rows.length * 58 : 3 * ch + 2 * gap, body: s };
 }
 
+// ---------- coding agents ----------
+function agents(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, row = small ? 38 : 62, left = small ? 168 : 300, max = small ? 190 : 1060, bh = small ? 22 : 38;
+  let s = '';
+  data.rows.forEach((r, i) => {
+    const y = i * row, w = (r.percent / data.rows[0].percent) * max, mid = y + bh / 2, ls = small ? 18 : 30;
+    s += tip(`${r.tool}: used by ${r.percent}% (${r.respondents.toLocaleString('en-US')} developers)`, logo(r.maker, 0, mid - ls / 2, ls, c) + text(ls + (small ? 8 : 14), mid + (small ? 5 : 7), r.tool, { size: small ? 14 : 21, w: 700, fill: c.ink }) + `<rect x="${left}" y="${y}" width="${w}" height="${bh}" rx="4" fill="${c.blue}"/>` + text(left + w + (small ? 7 : 12), mid + (small ? 5 : 8), `${r.percent.toFixed(1)}%`, { size: small ? 14 : 22, w: 700, fill: c.ink }));
+  });
+  return { w: W, h: data.rows.length * row - (row - bh), body: s };
+}
+
+// ---------- monthly tokens ----------
+function tokens(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, base = small ? 300 : 580, top = small ? 40 : 60, fs = small ? 12 : 17;
+  const x = scaleTime([day('2024-05-01'), day('2026-05-31')], small ? [46, 392] : [80, 1390]), y = (v) => base - (v / 3200) * (base - top), pts = data.rows.map((r) => [x(day(r.date)), y(r.tokens_trillion_per_month), r]);
+  let s = '';
+  for (const v of [0, 1000, 2000, 3000]) s += `<line x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? c.grid : c.ctx}"/>` + text(x.range()[0] - 8, y(v) + 5, v.toLocaleString('en-US'), { size: fs - 1, fill: c.muted, anchor: 'end' });
+  for (const [d, l] of [['2024-07-01', 'Jul 2024'], ['2025-01-01', 'Jan 2025'], ['2025-07-01', 'Jul 2025'], ['2026-01-01', 'Jan 2026']]) s += text(x(day(d)), base + (small ? 20 : 30), l, { size: fs - (small ? 1 : 0), fill: c.muted, anchor: 'middle' });
+  s += `<path d="${line()(pts.map((p) => [p[0], p[1]]))}" fill="none" stroke="${c.blue}" stroke-width="${small ? 3 : 4}" stroke-linejoin="round"/>`;
+  pts.forEach(([px, py, r], i) => {
+    const v = r.tokens_trillion_per_month.toLocaleString('en-US'), when = day(r.date).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }), a = i ? 'end' : 'start', dx = i ? (small ? -9 : -16) : 0;
+    s += tip(`${when}: ${v} trillion tokens a month`, `<circle cx="${px}" cy="${py}" r="16" fill="transparent"/><circle cx="${px}" cy="${py}" r="${small ? 5 : 8}" fill="${c.blue}" stroke="${c.bg}" stroke-width="2"/>` + text(px + dx, py - (small ? 8 : 12), `${v}T`, { size: small ? 14 : 24, w: 700, fill: c.ink, anchor: a }) + (small ? '' : text(px + dx, py - 40, when, { size: 16, fill: c.muted, anchor: a })));
+  });
+  return { w: W, h: base + (small ? 28 : 40), body: s };
+}
+
+// ---------- energy use ----------
+function energy(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, base = small ? 280 : 580, h = small ? 245 : 530, step = W / data.rows.length, bw = step * 0.62;
+  let s = '';
+  data.rows.forEach((r, i) => {
+    const cx = step * (i + 0.5), v = r.energy_mwh / 1e6, t = (v / 37.461476) * h, last = i === data.rows.length - 1;
+    s += tip(`Fiscal ${r.fiscal_year.replace('FY', '20')}: ${v.toFixed(1)} TWh`, `<rect x="${cx - bw / 2}" y="${base - t}" width="${bw}" height="${t}" rx="4" fill="${last ? c.blue : c.ctx}"/>` + text(cx, base - t - (small ? 8 : 14), v.toFixed(1), { size: small ? 15 : 26, w: 700, fill: c.ink, anchor: 'middle' }) + text(cx, base + (small ? 20 : 32), r.fiscal_year, { size: small ? 13 : 19, fill: c.muted, anchor: 'middle' }));
+  });
+  s += `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="${c.ctx}"/>`;
+  return { w: W, h: base + (small ? 28 : 42), body: s };
+}
+
 // ---------- output ----------
 const FONT = "Inter, -apple-system, 'Segoe UI', sans-serif";
 function check(d) {
@@ -452,7 +467,7 @@ const png = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: 3200 }, fon
 const csv = (d) => [[...d.columns, 'source_url'], ...d.rows.map((r) => [...d.columns.map((k) => r[k] ?? ''), d.sources[r.source][1]])]
   .map((r) => r.map((v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v)).join(',')).join('\n') + '\n';
 
-for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['value', value], ['users', users], ['capex', capex], ['funding', funding], ['deals', deals], ['commitments', commitments], ['safety', safety], ['maths', maths], ['jobs', jobs], ['year', year]]) {
+for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['value', value], ['users', users], ['capex', capex], ['funding', funding], ['deals', deals], ['safety', safety], ['maths', maths], ['jobs', jobs], ['year', year], ['agents', agents], ['tokens', tokens], ['energy', energy], ['pacing', safety]]) {
   const d = JSON.parse(readFileSync(join(root, 'data/ai2026', `${file}.json`), 'utf8'));
   check(d);
   for (const l of ['wide', 'narrow']) writeFileSync(join(inlineDir, `${d.id}-${l}.svg`), inline(d, render, l));

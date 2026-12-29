@@ -2,7 +2,7 @@
  "id": "funding-rounds",
  "title": "OpenAI and Anthropic made the four largest AI raises",
  "subtitle": "Confirmed equity raises of $10 billion or more by AI companies in 2026",
- "note": "Anthropic’s IPO bar is what the company received: $91.6B in the offering and $26.0B in a private sale. Series H includes $15B committed earlier. Left out: SpaceX’s $75B IPO after its merger with xAI, and debt.",
+ "note": "Anthropic’s IPO bar is what the company received: $91.6B in the offering and $26.0B in a private sale. Series H includes $15B committed earlier. Left out: SpaceX’s $75B IPO after its merger with xAI, and debt. DeepSeek’s reported $15B round and OpenAI’s reported November tranche are left out as unconfirmed.",
  "credit": "Sources: company announcements; GeekWire for Prometheus",
  "columns": [
   "company",

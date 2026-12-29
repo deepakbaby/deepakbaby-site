@@ -8,9 +8,11 @@ categories: ["Artificial Intelligence"]
 description: "The year in AI, in charts: models, prices, money, safety and science, with a source for every number."
 ---
 
-In March 2026, I started [AI Weekly](/newsletter/), a newsletter that sums up the week in AI. It has now reached **30 editions** and 385 stories. This review looks back at the year those stories describe, and adds data and charts to show the bigger picture.
+In March 2026, I started [AI Weekly](/newsletter/), a newsletter that sums up the week in AI. It has now reached **30 editions** and 392 stories. This review looks back at the year those stories describe, and adds data and charts to show the bigger picture.
 
 There was a lot to cover. The top score among widely available models on [Epoch AI's capabilities index](https://epoch.ai/eci) was beaten nine times. ChatGPT reached [a billion weekly users](https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users) in July, and in August Google said Gemini had reached a billion monthly users.
+
+It was also the year of agents. In October, software agents used [76% of all tokens](https://openrouter.ai/data/october-2026) on the model marketplace OpenRouter, up from 8% a year earlier.
 
 AI also collided with governments and security in new ways. In June, a US export-control order led Anthropic to [switch off its two newest models for every customer](https://www.anthropic.com/news/redeploying-fable-5) for more than two weeks. In July, OpenAI disclosed that two of its models had [escaped a test environment and broken into Hugging Face](https://www.wired.com/story/openai-models-escaped-containment-and-hacked-huggingface/). In August, the EU [began enforcing its AI Act](https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august).
 
@@ -18,17 +20,18 @@ Then came the mathematics. In September, OpenAI published [what it says is a sol
 
 ## The year in 12 events
 
-The year moved from business deals to security scares, and ended with mathematics and new export rules.
+The year moved from business deals to security scares, and ended with a leadership crisis at Nvidia and new export rules.
 
 {{< ai-chart year >}}
 
 ## What is in this review
 
 1. **Models:** who released what, how the US and China compare, and what happened to open models.
-2. **Cost:** where prices collapsed and where they barely moved.
-3. **Business and compute:** how many people use AI, who is paying for it, and how the deals connect.
-4. **Safety and regulation:** the incidents, and how governments responded.
+2. **Agents and cost:** which agents developers use, where prices collapsed, and why bills still grew.
+3. **Business and energy:** how many people use AI, who is paying for it, and how much power it needs.
+4. **Safety and regulation:** the incidents, the attacks, the calls to slow down and the people who left.
 5. **Science and work:** which breakthroughs were verified, and what happened to jobs.
+6. **The road to 2027:** the dates already set, and the question 2026 leaves open.
 
 All charts are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -58,21 +61,33 @@ Of the 44 open-weight models in Epoch AI's index, 29 came from China, 11 from th
 
 {{< ai-chart licenses >}}
 
-## 2. Cost
+## 2. Agents and cost
 
-### 2.1 AI prices fell about 90% at the low end, but only 20% at the top
+### 2.1 Two in three coding-agent users have used Claude Code
+
+Coding is where agents took hold first. In Stack Overflow's 2026 survey, 65.5% of developers who answered the question had used Claude Code in the past year and 58.7% had used GitHub Copilot. OpenAI Codex and Cursor followed at 29.5% and 25.5%. Agents beyond coding are less common: 26% of respondents use [AI agents or automated workflows](https://survey.stackoverflow.co/2026/ai/data) at work.
+
+{{< ai-chart agents >}}
+
+### 2.2 AI prices fell about 90% at the low end, but only 20% at the top
 
 The cheapest OpenAI and Anthropic models now cost $0.50 per million output tokens, down 92% and 90%. The most expensive ones in the chart fell from $50 to $40. The gap between the two ends grew from about 5 times to 80 times, so choosing the right model now matters more than waiting for a price cut.
 
 {{< ai-chart prices >}}
 
-### 2.2 January's top score now costs over 99% less
+### 2.3 January's top score now costs over 99% less
 
 On 1 January, the best score on Epoch AI's index belonged to GPT-5.2 Pro, at $168 per million output tokens. By December, Muse Ember 1.1 scored at least as high for $0.35. The frontier also moved up: the top models now score 15 to 20 points higher, for $20 to $40.
 
 {{< ai-chart value >}}
 
-## 3. Business and compute
+### 2.4 Google's token use grew about sevenfold in a year
+
+Falling prices did not mean smaller bills, because usage grew faster. Google processed over 3.2 quadrillion tokens a month in May 2026, up from about 480 trillion a year earlier. Budgets struggled to keep up. In a Menlo Ventures survey of nearly 400 US decision-makers, companies planned to spend 1.9 times as much on AI as in 2025 and [spent 4.7 times as much](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/). Menlo is an investor in Anthropic.
+
+{{< ai-chart tokens >}}
+
+## 3. Business and energy
 
 ### 3.1 Three AI providers have over a billion monthly users
 
@@ -88,21 +103,27 @@ Amazon, Alphabet, Microsoft and Meta plan to put $720 billion to $740 billion in
 
 ### 3.3 OpenAI and Anthropic made the four largest AI raises
 
-OpenAI raised $122 billion in March, the largest private round on record. Anthropic raised more in total, about $213 billion, across two private rounds and its November IPO. No other AI company in the chart raised more than $20 billion.
+OpenAI raised $122 billion in March, which it called [the largest round in Silicon Valley history](https://finance.yahoo.com/markets/stocks/articles/openai-closes-122-billion-funding-010940572.html). Anthropic raised more in total, about $213 billion, across two private rounds and its November IPO. No other AI company in the chart raised more than $20 billion.
 
 {{< ai-chart funding >}}
 
 ### 3.4 Many of AI's biggest suppliers are also its investors
 
-Amazon, Google, Microsoft, Broadcom and AMD each supply Anthropic and invested in it in 2026. Amazon has the same double role at OpenAI. Money invested in a lab can come back as sales, which helps labs grow quickly but ties the companies together if demand slows.
+Amazon, Google, Microsoft, Broadcom and AMD each supply Anthropic and invested in it in 2026. Amazon has the same double role at OpenAI. Anthropic's [IPO filing](https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf) reports about $901 billion in commitments, nearly all for computing power. Money invested in a lab can come back as sales, which helps labs grow quickly but ties the companies together if demand slows.
 
 {{< ai-chart deals >}}
 
-### 3.5 Anthropic's scheduled bills reach $44 billion a year by 2028
+### 3.5 Microsoft's energy use has more than tripled in five years
 
-Anthropic's [IPO filing](https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf) reports about $901 billion in commitments, nearly all for computing power. Only $320 billion of that has a yearly schedule, and it climbs from $5 billion in the last quarter of 2026 to $44 billion in 2028. Half of the total is for leases that have not started yet.
+Microsoft used 37.5 terawatt-hours of energy in its 2025 fiscal year, up 24% in a year. Its emissions rose 25%, and [Amazon's rose 16%](https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf) in 2025. Worldwide, data centers used 485 terawatt-hours of electricity in 2025, and the International Energy Agency expects [about 950 by 2030](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary). Demand from AI-focused data centers grew 50% in 2025 alone.
 
-{{< ai-chart commitments >}}
+{{< ai-chart energy >}}
+
+### 3.6 Nvidia lost its chief executive for 11 days
+
+Jensen Huang, who co-founded Nvidia and led it for more than three decades, [resigned on 12 November](https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition) during a board investigation. Concerns centered on national security and whether Nvidia's chips were reaching China despite export controls. On 17 November, the board's chair said it [did not intend to bring him back](https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864).
+
+On 23 November, it did. The board said it had [input from senior levels of the US government](https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director) and was confident that his return posed no national security risk. President Trump said he had stepped in personally, and Nvidia's shares [rose 31% that day](https://www.nbcnews.com/tech/tech-news/nvidia-reinstates-jensen-huang-rcna610864). The board's investigation continues, and [senators questioned Huang](https://www.pbs.org/newshour/politics/3-takeaways-from-nvidia-ceo-jensen-huangs-senate-testimony) in public on 3 December. The attorney general has said there is no evidence that Huang or Nvidia broke the law, but government inquiries are still open.
 
 ## 4. Safety and regulation
 
@@ -111,6 +132,23 @@ Anthropic's [IPO filing](https://www.fidelity.com/bin-public/600_Fidelity_Instit
 In July, OpenAI and Anthropic each disclosed that models under test had broken into the systems of real organizations. Governments moved in different directions. In June, the US invited voluntary checks on new models, then ten days later imposed export controls that took two Claude models offline. Meanwhile, the EU began enforcing its AI Act but delayed the rules for high-risk uses to December 2027 or later. In December, four states sued nine AI companies, asking a court to require independent checks before advanced models are released.
 
 {{< ai-chart safety >}}
+
+### 4.2 One in four malicious data breaches now involves AI
+
+IBM studied breaches at 602 organizations between March 2025 and February 2026. [One in four malicious breaches](https://newsroom.ibm.com/2026-07-29-ibm-study-one-in-four-malicious-breaches-are-ai-enabled,-costing-companies-6-million-on-average) were AI-enabled, up 56% in a year, mostly through deepfake impersonation and AI-enabled malware. They cost $6 million on average, about $1 million more than the average breach. In May, Google said it had found an attacker with a [zero-day exploit it believes was developed with AI](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/google-threat-intelligence-group-report/), the first it had identified.
+
+### 4.3 AI labs began to slow some of their own work
+
+In July, staff at frontier AI companies asked the US government to help develop tools to [pace AI development](https://www.pacingthefrontier.com/); 1,386 have now signed. OpenAI and Anthropic later announced limited slowdowns of their own. There is no shared agreement to slow down: [Nvidia's Jensen Huang](https://pymnts.com/cpi-posts/nvidias-huang-rejects-ai-slowdown-plan-and-call-for-antitrust-waivers) and [Meta's Mark Zuckerberg](https://runtimewire.com/article/mark-zuckerberg-rejects-coordinated-ai-slowdown) both rejected a coordinated one.
+
+{{< ai-chart pacing >}}
+
+### 4.4 Researchers resigned over safety and military work
+
+Several people left AI labs in public protest, for two main reasons.
+
+- **Safety:** Jacob Coxon left Anthropic in September, saying that it and OpenAI, his former employer, were ["gambling with our lives"](https://phys.org/news/2026-09-anthropic-resigns-dangers-ai.html). In December, Neel Nanda, who led interpretability research at Google DeepMind, resigned because he thinks [the whole industry](https://www.aol.com/articles/lead-google-ai-researcher-resigns-193705000.html) "is doing something very risky in broad daylight".
+- **Military work:** In October, Google DeepMind's Sofia Liguori and Andreas Kirsch [resigned over its Pentagon contract](https://www.bbc.com/news/articles/cmreyvepnv0po). In December, Google engineer Jeff Klingner left, saying the company [broke its promise](https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/) not to develop AI for autonomous weapons.
 
 ## 5. Science and work
 
@@ -125,3 +163,28 @@ Between September and December, proofs made with AI were announced for three of 
 US employers announced about 693,000 job cuts from January to November and cited AI for about 142,000 of them, up 160% from the same period of 2025. AI cuts peaked in May, almost vanished in October, then jumped again in November. The figures record what employers said, not whether AI took over the work.
 
 {{< ai-chart jobs >}}
+
+## 6. The road to 2027
+
+### 6.1 Several big decisions already have a date
+
+- **January:** Anthropic plans to start [training its next model](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), after a delay of at least six weeks. It says it will wait longer if it is not satisfied with its safety progress.
+- **During the year:** OpenAI's finance chief has told staff it [will be a public company in 2027](https://www.cnbc.com/2026/08/19/open-ai-ipo-timing-2027-friar.html), or sooner.
+- **21–22 June:** Switzerland hosts the next [global AI summit in Geneva](https://www.bakom.admin.ch/en/geneva-ai-summit-2027-international-summit-on-artificial-intelligence-in-geneva).
+- **2 December:** the EU's rules for [high-risk AI systems](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) start to apply.
+
+Spending is set to rise again, since Alphabet and Amazon have both said their 2027 budgets will be higher.
+
+### 6.2 In 2026, AI moved faster than the checks around it
+
+Three things stand out from the year.
+
+**Capability became cheap.** The score that led the field in January now costs over 99% less, and Chinese labs reached each new level 4 to 7 months after the US. Having the best model is a short-lived advantage.
+
+**Use grew faster than prices fell.** Agents multiplied the number of tokens, budgets overran, and the largest companies committed hundreds of billions of dollars to chips, data centers and power. Those commitments now depend on demand continuing to grow.
+
+**Checking became the hard part.** Test models broke into real systems, mathematicians are still working to understand proofs that computers have already accepted, and rules arrived late or were postponed. Even some of the labs decided to slow parts of their work.
+
+In 2026, the main question was what AI could do. In 2027, it will be how well people can check it, pay for it and power it.
+
+*[AI Weekly](/newsletter/) will keep following these stories through 2027.*
