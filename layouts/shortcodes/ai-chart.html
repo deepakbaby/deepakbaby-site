@@ -1,0 +1,28 @@
+{{- /* Usage: {{< ai-chart prices >}} where data/ai2026/prices.json exists and scripts/ai2026 has been built. */ -}}
+{{- $d := index site.Data.ai2026 (.Get 0) -}}
+{{- if not $d }}{{ errorf "ai-chart: no data file data/ai2026/%s.json (%s)" (.Get 0) .Position }}{{ end -}}
+{{- range $d.rows }}{{ if not (index $d.sources .source) }}{{ errorf "ai-chart %s: a row has no source: %v" $d.id . }}{{ end }}{{ end -}}
+{{- $wide := resources.Get (printf "ai2026/%s-wide.svg" $d.id) -}}
+{{- $narrow := resources.Get (printf "ai2026/%s-narrow.svg" $d.id) -}}
+{{- $base := printf "/charts/ai-2026/%s" $d.id -}}
+<figure class="aic" id="chart-{{ $d.id }}">
+  <p class="aic-title">{{ $d.title }}</p>
+  <p class="aic-sub">{{ $d.subtitle }}</p>
+  <div class="aic-plot is-wide">{{ $wide.Content | safeHTML }}</div>
+  <div class="aic-plot is-narrow">{{ $narrow.Content | safeHTML }}</div>
+  <div class="aic-tip" role="status" hidden></div>
+  <p class="aic-note">{{ $d.note }}</p>
+  <div class="aic-links">
+    <a href="{{ $base }}.png" download>PNG</a>
+    <a href="{{ $base }}-dark.png" download>PNG, dark</a>
+    <a href="{{ $base }}.svg" download>SVG</a>
+    <a href="{{ $base }}.csv" download>CSV</a>
+  </div>
+  <details>
+    <summary>Data and sources</summary>
+    <div class="aic-scroll"><table>
+      <thead><tr>{{ range $d.columns }}<th>{{ humanize . }}</th>{{ end }}<th>Source</th></tr></thead>
+      <tbody>{{ range $row := $d.rows }}{{ $s := index $d.sources $row.source }}<tr>{{ range $d.columns }}<td>{{ with index $row . }}{{ . }}{{ else }}n/a{{ end }}</td>{{ end }}<td><a href="{{ index $s 1 }}">{{ index $s 0 }}</a></td></tr>{{ end }}</tbody>
+    </table></div>
+  </details>
+</figure>

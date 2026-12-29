@@ -1,0 +1,13 @@
+{
+  "name": "ai2026-charts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1"
+  }
+}

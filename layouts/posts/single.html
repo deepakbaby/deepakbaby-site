@@ -1,6 +1,7 @@
 {{ define "header" }}
+{{ if .HasShortcode "ai-chart" }}{{ partial "ai-chart-assets.html" . }}{{ end }}
 <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Title }}{{ end }}" />
-{{ if site.Params.features.math.enable }}
+{{ if and site.Params.features.math.enable (ne .Params.math false) }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
 {{ end }}
 {{ with .Params.relcanonical }}
@@ -907,7 +908,7 @@
 
 {{ define "scripts" }}
 <!-- KaTeX Math Rendering -->
-{{ if site.Params.features.math.enable }}
+{{ if and site.Params.features.math.enable (ne .Params.math false) }}
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
     integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8"
     crossorigin="anonymous"></script>
