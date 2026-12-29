@@ -1,0 +1,150 @@
+{
+ "id": "year-in-events",
+ "title": "The year in 12 events",
+ "subtitle": "One defining AI story from each month of 2026",
+ "note": "An editorial selection. Dates are when each event was announced or took effect.",
+ "credit": "Sources: company announcements, European Commission, Lean community, AP, The Register",
+ "columns": [
+  "date",
+  "who",
+  "event",
+  "detail"
+ ],
+ "sources": {
+  "s1": [
+   "Google and Apple, 12 Jan 2026",
+   "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/"
+  ],
+  "s2": [
+   "The Register, 27 Feb 2026",
+   "https://www.theregister.com/2026/02/27/block_q4_2025_ai_layoffs/"
+  ],
+  "s3": [
+   "OpenAI, 31 Mar 2026",
+   "https://openai.com/index/accelerating-the-next-phase-ai/"
+  ],
+  "s4": [
+   "Anthropic, Mythos Preview",
+   "https://red.anthropic.com/2026/mythos-preview/"
+  ],
+  "s5": [
+   "OpenAI, 20 May 2026",
+   "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+  ],
+  "s6": [
+   "Anthropic, 1 Jul 2026",
+   "https://www.anthropic.com/news/redeploying-fable-5"
+  ],
+  "s7": [
+   "OpenAI, 21 Jul 2026",
+   "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
+  ],
+  "s8": [
+   "European Commission, 31 Jul 2026",
+   "https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august"
+  ],
+  "s9": [
+   "OpenAI, 8 Sep 2026",
+   "https://openai.com/index/navier-stokes-solution/"
+  ],
+  "s10": [
+   "OpenAI, 7 Oct 2026",
+   "https://openai.com/index/gpt-6-for-everyone/"
+  ],
+  "s11": [
+   "Lean community, 21 Nov 2026",
+   "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+  ],
+  "s12": [
+   "AP via Scripps News",
+   "https://www.scrippsnews.com/business/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him"
+  ]
+ },
+ "rows": [
+  {
+   "date": "2026-01-12",
+   "who": "Google",
+   "event": "Apple picks Gemini",
+   "detail": "Google’s models will power a new Siri",
+   "source": "s1"
+  },
+  {
+   "date": "2026-02-26",
+   "who": "Block",
+   "event": "Block cuts 4,000 jobs",
+   "detail": "Its chief executive credits AI tools",
+   "source": "s2"
+  },
+  {
+   "date": "2026-03-31",
+   "who": "OpenAI",
+   "event": "OpenAI raises $122 billion",
+   "detail": "The round values it at $852 billion",
+   "source": "s3"
+  },
+  {
+   "date": "2026-04-07",
+   "who": "Anthropic",
+   "event": "Mythos is held back",
+   "detail": "Anthropic says it is too good at hacking",
+   "source": "s4"
+  },
+  {
+   "date": "2026-05-20",
+   "who": "OpenAI",
+   "event": "AI disproves a conjecture",
+   "detail": "Paul Erdős posed the problem in 1946",
+   "source": "s5"
+  },
+  {
+   "date": "2026-06-12",
+   "who": "Government",
+   "event": "US order halts two models",
+   "detail": "Claude Fable 5 and Mythos 5 go offline",
+   "source": "s6"
+  },
+  {
+   "date": "2026-07-21",
+   "who": "OpenAI",
+   "event": "AI models hack Hugging Face",
+   "detail": "They escaped an OpenAI security test",
+   "source": "s7"
+  },
+  {
+   "date": "2026-08-02",
+   "who": "Government",
+   "event": "The EU enforces its AI Act",
+   "detail": "The strictest rules wait until 2027",
+   "source": "s8"
+  },
+  {
+   "date": "2026-09-08",
+   "who": "OpenAI",
+   "event": "Navier–Stokes claim",
+   "detail": "OpenAI posts a proof; experts are still checking",
+   "source": "s9"
+  },
+  {
+   "date": "2026-10-07",
+   "who": "OpenAI",
+   "event": "ChatGPT hits 1.2 billion",
+   "detail": "That many people now use it every week",
+   "source": "s10"
+  },
+  {
+   "date": "2026-11-20",
+   "who": "Anthropic",
+   "event": "Riemann hypothesis proof",
+   "detail": "Made with Claude and certified by Lean groups",
+   "source": "s11"
+  },
+  {
+   "date": "2026-12-21",
+   "who": "Government",
+   "event": "Congress tightens chip rules",
+   "detail": "The bill bars top AI chips from China",
+   "source": "s12"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

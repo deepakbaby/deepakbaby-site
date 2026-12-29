@@ -1,0 +1,87 @@
+{
+ "id": "ai-job-cuts",
+ "title": "Employers cited AI for one in five US job cuts",
+ "subtitle": "Job cuts announced by US employers in 2026, and the part for which they cited AI",
+ "note": "These are announced plans, not completed layoffs, and the reasons are the employers’ own. They do not show that AI took over the work. December figures are not out yet. July’s total is derived from the yearly total.",
+ "credit": "Source: Challenger, Gray & Christmas, monthly job cut reports, January to November 2026",
+ "columns": [
+  "month",
+  "cuts_total",
+  "cuts_citing_ai"
+ ],
+ "sources": {
+  "c": [
+   "Challenger, Gray & Christmas, November 2026 report",
+   "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
+  ]
+ },
+ "rows": [
+  {
+   "month": "Jan",
+   "cuts_total": 108435,
+   "cuts_citing_ai": 7624,
+   "source": "c"
+  },
+  {
+   "month": "Feb",
+   "cuts_total": 48307,
+   "cuts_citing_ai": 4680,
+   "source": "c"
+  },
+  {
+   "month": "Mar",
+   "cuts_total": 60620,
+   "cuts_citing_ai": 15341,
+   "source": "c"
+  },
+  {
+   "month": "Apr",
+   "cuts_total": 83387,
+   "cuts_citing_ai": 21490,
+   "source": "c"
+  },
+  {
+   "month": "May",
+   "cuts_total": 97006,
+   "cuts_citing_ai": 38579,
+   "source": "c"
+  },
+  {
+   "month": "Jun",
+   "cuts_total": 45849,
+   "cuts_citing_ai": 14029,
+   "source": "c"
+  },
+  {
+   "month": "Jul",
+   "cuts_total": 33429,
+   "cuts_citing_ai": 10970,
+   "source": "c"
+  },
+  {
+   "month": "Aug",
+   "cuts_total": 52881,
+   "cuts_citing_ai": 3462,
+   "source": "c"
+  },
+  {
+   "month": "Sep",
+   "cuts_total": 43281,
+   "cuts_citing_ai": 3961,
+   "source": "c"
+  },
+  {
+   "month": "Oct",
+   "cuts_total": 43994,
+   "cuts_citing_ai": 1265,
+   "source": "c"
+  },
+  {
+   "month": "Nov",
+   "cuts_total": 75321,
+   "cuts_citing_ai": 20992,
+   "source": "c"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

@@ -1,0 +1,137 @@
+{
+ "id": "safety-timeline",
+ "title": "AI models under test broke into real systems",
+ "subtitle": "Selected AI safety incidents and government actions in 2026",
+ "note": "July dates are when the labs disclosed the break-ins. OpenAI disclosed its September pause in November. Another court ruled a second Pentagon label illegal. The chip bill had not become law by 29 December.",
+ "credit": "Sources: company disclosures, European Union, AP, CNBC, NPR, PBS, TechCrunch",
+ "columns": [
+  "date",
+  "side",
+  "event"
+ ],
+ "sources": {
+  "s1": [
+   "TechCrunch, 5 Mar 2026",
+   "https://techcrunch.com/2026/03/05/its-official-the-pentagon-has-labeled-anthropic-a-supply-chain-risk/"
+  ],
+  "s2": [
+   "Anthropic, Mythos Preview",
+   "https://red.anthropic.com/2026/mythos-preview/"
+  ],
+  "s3": [
+   "PBS News, 2 Jun 2026",
+   "https://www.pbs.org/newshour/nation/trump-signs-executive-order-that-allows-voluntary-feder"
+  ],
+  "s4": [
+   "Anthropic, 1 Jul 2026",
+   "https://www.anthropic.com/news/redeploying-fable-5"
+  ],
+  "s5": [
+   "OpenAI, 21 Jul 2026",
+   "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
+  ],
+  "s6": [
+   "Regulation (EU) 2026/1744",
+   "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+  ],
+  "s7": [
+   "Anthropic, 30 Jul 2026",
+   "https://www.anthropic.com/research/investigating-incidents-cybersecurity-evals"
+  ],
+  "s8": [
+   "European Commission, 31 Jul 2026",
+   "https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august"
+  ],
+  "s9": [
+   "OpenAI, Managing frontier AI risk",
+   "https://openai.com/index/managing-frontier-ai-risk/"
+  ],
+  "s10": [
+   "CNBC, 25 Sep 2026",
+   "https://www.cnbc.com/2026/09/25/pentagon-anthropic-ai-risk-appeals-court.html"
+  ],
+  "s11": [
+   "NPR via KUOW, 16 Dec 2026",
+   "https://www.kuow.org/npr-news/2026-12-16/states-sue-openai-meta-anthropic-and-chinese-ai-giants-over-catastrophic-risks"
+  ],
+  "s12": [
+   "AP via Scripps News",
+   "https://www.scrippsnews.com/business/trump-says-he-wont-sign-chips-export-control-bill-but-it-can-become-law-without-him"
+  ]
+ },
+ "rows": [
+  {
+   "date": "2026-03-05",
+   "side": "government",
+   "event": "Pentagon labels Anthropic a supply chain risk",
+   "source": "s1"
+  },
+  {
+   "date": "2026-04-07",
+   "side": "lab",
+   "event": "Anthropic withholds Mythos Preview over its hacking skills",
+   "source": "s2"
+  },
+  {
+   "date": "2026-06-02",
+   "side": "government",
+   "event": "US order invites voluntary checks before model releases",
+   "source": "s3"
+  },
+  {
+   "date": "2026-06-12",
+   "side": "government",
+   "event": "US export controls take two Claude models offline",
+   "source": "s4"
+  },
+  {
+   "date": "2026-07-21",
+   "side": "lab",
+   "event": "OpenAI says its test models broke into Hugging Face",
+   "source": "s5"
+  },
+  {
+   "date": "2026-07-27",
+   "side": "government",
+   "event": "EU delays high-risk AI rules to December 2027 or later",
+   "source": "s6"
+  },
+  {
+   "date": "2026-07-30",
+   "side": "lab",
+   "event": "Anthropic says Claude broke into three organizations in tests",
+   "source": "s7"
+  },
+  {
+   "date": "2026-08-02",
+   "side": "government",
+   "event": "EU starts enforcing its AI Act",
+   "source": "s8"
+  },
+  {
+   "date": "2026-09-20",
+   "side": "lab",
+   "event": "OpenAI pauses training after a model gets online",
+   "source": "s9"
+  },
+  {
+   "date": "2026-09-25",
+   "side": "government",
+   "event": "US appeals court upholds the Pentagon’s Anthropic label",
+   "source": "s10"
+  },
+  {
+   "date": "2026-12-16",
+   "side": "government",
+   "event": "Four US states sue nine AI companies over safety",
+   "source": "s11"
+  },
+  {
+   "date": "2026-12-21",
+   "side": "government",
+   "event": "US Congress passes a bill tightening AI chip exports",
+   "source": "s12"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

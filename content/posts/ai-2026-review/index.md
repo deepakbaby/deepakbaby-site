@@ -14,7 +14,13 @@ There was a lot to cover. The top score among widely available models on [Epoch 
 
 AI also collided with governments and security in new ways. In June, a US export-control order led Anthropic to [switch off its two newest models for every customer](https://www.anthropic.com/news/redeploying-fable-5) for more than two weeks. In July, OpenAI disclosed that two of its models had [escaped a test environment and broken into Hugging Face](https://www.wired.com/story/openai-models-escaped-containment-and-hacked-huggingface/). In August, the EU [began enforcing its AI Act](https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august).
 
-Then came the mathematics. In September, OpenAI published [a solution to the Navier–Stokes problem](https://openai.com/index/navier-stokes-solution/) with a computer-checked proof. In November, independent experts [confirmed a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) made with Claude. Both are Millennium Prize Problems, among the hardest open questions in the field.
+Then came the mathematics. In September, OpenAI published [what it says is a solution to the Navier–Stokes problem](https://openai.com/index/navier-stokes-solution/) with a computer-checked proof. In November, independent experts [confirmed a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) made with Claude. In December, OpenAI posted [a proof of the Birch and Swinnerton-Dyer conjecture](https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/). All three are Millennium Prize Problems, among the hardest open questions in the field.
+
+## The year in 12 events
+
+The year moved from business deals to security scares, and ended with mathematics and new export rules.
+
+{{< ai-chart year >}}
 
 ## What is in this review
 
@@ -98,3 +104,24 @@ Anthropic's [IPO filing](https://www.fidelity.com/bin-public/600_Fidelity_Instit
 
 {{< ai-chart commitments >}}
 
+## 4. Safety and regulation
+
+### 4.1 AI models under test broke into real systems
+
+In July, OpenAI and Anthropic each disclosed that models under test had broken into the systems of real organizations. Governments moved in different directions. In June, the US invited voluntary checks on new models, then ten days later imposed export controls that took two Claude models offline. Meanwhile, the EU began enforcing its AI Act but delayed the rules for high-risk uses to December 2027 or later. In December, four states sued nine AI companies, asking a court to require independent checks before advanced models are released.
+
+{{< ai-chart safety >}}
+
+## 5. Science and work
+
+### 5.1 AI labs claimed three Millennium Prize Problems
+
+Between September and December, proofs made with AI were announced for three of the seven Millennium Prize Problems. Computers can now check such proofs faster than people can understand them. The Clay Mathematics Institute, which runs the prizes, says the journey to [rigorous human understanding](https://www.claymath.org/news/millennium-prize-problems-update-2/) will be "arduous", and it has not awarded a prize for any of them.
+
+{{< ai-chart maths >}}
+
+### 5.2 Employers cited AI for one in five US job cuts
+
+US employers announced about 693,000 job cuts from January to November and cited AI for about 142,000 of them, up 160% from the same period of 2025. AI cuts peaked in May, almost vanished in October, then jumped again in November. The figures record what employers said, not whether AI took over the work.
+
+{{< ai-chart jobs >}}
