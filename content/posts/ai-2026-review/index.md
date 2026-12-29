@@ -8,48 +8,66 @@ categories: ["Artificial Intelligence"]
 description: "The year in AI, in charts: models, prices, money, safety and science, with a source for every number."
 ---
 
-*Draft: two pilot sections for design review.*
+*Draft: the introduction and parts 1 to 3 are in progress. Parts 4 and 5 are still to come.*
 
-Every chart here can be downloaded for your own slides, and every number links to its source under "Data and sources". Figures were checked on 29 December 2026.
+In March 2026, I started [AI Weekly](/newsletter/), a newsletter that sums up the week in AI. It has now reached **30 editions** and 385 stories. This review looks back at the year those stories describe, and adds data and charts to show the bigger picture.
 
-## Cost: cheap AI got much cheaper
+There was a lot to cover. The top score among widely available models on [Epoch AI's capabilities index](https://epoch.ai/eci) was beaten nine times. ChatGPT reached [a billion weekly users](https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users) in July, and in August Google said Gemini had reached a billion monthly users.
 
-**In short**
+AI also collided with governments and security in new ways. In June, a US export-control order led Anthropic to [switch off its two newest models for every customer](https://www.anthropic.com/news/redeploying-fable-5) for more than two weeks. In July, OpenAI disclosed that two of its models had [escaped a test environment and broken into Hugging Face](https://www.wired.com/story/openai-models-escaped-containment-and-hacked-huggingface/). In August, the EU [began enforcing its AI Act](https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august).
 
-- The lowest-priced models from OpenAI and Anthropic now cost **$0.50 per million output tokens**, down 92% and 90%.
-- The most expensive models in the chart fell only **20%**, from $50 to $40.
-- The gap between the two ends grew from about **5 times to 80 times**.
+Then came the mathematics. In September, OpenAI published [a solution to the Navier–Stokes problem](https://openai.com/index/navier-stokes-solution/) with a computer-checked proof. In November, independent experts [confirmed a proof of the Riemann hypothesis](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/) made with Claude. Both are Millennium Prize Problems, among the hardest open questions in the field.
 
-The chart tracks output token prices, which are higher than input prices for every model shown.
+## What is in this review
+
+1. **Models:** who released what, how the US and China compare, and what happened to open models.
+2. **Cost:** where prices collapsed and where they barely moved.
+3. **Business and compute:** who is paying for all of this, and how the deals connect.
+4. **Safety and regulation:** the incidents, and how governments responded.
+5. **Science and work:** which breakthroughs were verified, and what happened to jobs.
+
+Each finding has a headline, a short explanation and a chart. You can download every chart for your own slides under a CC BY 4.0 license, and "Data and sources" below it links each number to its source. Figures were checked on 29 December 2026.
+
+## 1. Models
+
+### 1.1 AI labs released twice as many models in Q3 as in Q1
+
+Epoch AI's index lists 17 models from the first quarter, 34 from the third and 33 so far from the fourth. OpenAI released the most, with 18, followed by Alibaba with 16. About 40% of the year's models came with open weights.
+
+{{< ai-chart releases >}}
+
+### 1.2 China's best models arrived 4 to 7 months behind the US
+
+Each time a Chinese lab set a new national best in 2026, a US model had already reached that score 4 to 7 months earlier. The delay did not clearly shrink. In points, the gap grew from about 11 in January to 15 in December, as US labs sped up after August.
+
+{{< ai-chart frontier >}}
+
+### 1.3 The biggest open models run just 3% to 10% of their parameters
+
+The two largest open models here have more than two trillion parameters, but only a small part of each one works on any given token. Kimi K3.1 Pro has 2.8 trillion parameters and uses 104 billion at a time. That keeps computing costs down, although all the weights still have to be held in memory.
+
+{{< ai-chart params >}}
+
+### 1.4 China released two-thirds of the year's open-weight models
+
+Of the 44 open-weight models in Epoch AI's index, 29 came from China, 11 from the US and 4 from France. Open does not always mean unrestricted: 16 of them use custom licenses. Kimi K3's, for example, requires [a separate agreement](https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE) from companies that sell access to models and earn over $20 million a year.
+
+{{< ai-chart licenses >}}
+
+## 2. Cost
+
+### 2.1 AI prices fell about 90% at the low end, but only 20% at the top
+
+The cheapest OpenAI and Anthropic models now cost $0.50 per million output tokens, down 92% and 90%. The most expensive ones in the chart fell from $50 to $40. The gap between the two ends grew from about 5 times to 80 times, so choosing the right model now matters more than waiting for a price cut.
 
 {{< ai-chart prices >}}
 
-**What happened.** OpenAI moved first. Three weeks after launching GPT-5.6, it cut the price of its smallest model, Luna, by 80%, from $6 to $1.20. GPT-6 Luna then arrived in September at $0.50. Anthropic matched that price in October with Claude Haiku 5.5, which replaced a $5 model.
+## 3. Business and compute
 
-**The top went the other way at first.** In January, the most expensive Anthropic model in this chart was Opus, at $25. Fable 5 opened a new tier above it in June at $50, and OpenAI's GPT-6 Astra launched at the same price in September. Both now cost $40, so the best models cost more than Opus did in January, even after the cuts.
+### 3.1 Many of AI's biggest suppliers are also its investors
 
-**Why it matters.** Choosing the right model now matters more than waiting for prices to fall. Sending simple, high-volume work to a small model can cut the price per token by a factor of 80.
+Amazon, Google, Microsoft, Broadcom and AMD each supply Anthropic and invested in it in 2026. Amazon has the same double role at OpenAI. Money invested in a lab can come back as sales, which helps labs grow quickly but ties the companies together if demand slows.
 
-**Read it with care.** These are list prices, not the cost of finishing a task. A stronger model may need fewer tokens or fewer attempts, and discounts for cached input can change the bill a lot.
-
-## Business and compute: the money goes in circles
-
-**In short**
-
-- Anthropic reported about **$901 billion** in total commitments, nearly all of it for computing power.
-- Amazon, Google, Microsoft, Broadcom and AMD each **supply Anthropic and invested in it** in 2026.
-- Amazon does both for **both labs**: it sells them computing power and has invested in each.
-
-Training and running AI models takes huge amounts of computing power, and only a few companies can supply it. In 2026, many of those suppliers also became shareholders of their largest AI customers.
+Anthropic alone reported about $901 billion in total commitments, nearly all for computing power. About $186 billion of that can still be terminated or depends on conditions. The figures come from its [S-1/A filing of 10 November 2026](https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf), pages 190 to 194 of the PDF.
 
 {{< ai-chart deals >}}
-
-**How to read it.** Blue is money a lab has agreed to spend with a supplier. Orange is money the supplier has invested in the lab. Wider bands mean more dollars. Some deals were announced in gigawatts (GW), with no dollar value.
-
-**The scale.** Anthropic's filing says about $70.7 billion of its commitments fall due in the 12 months after September 2026. At the end of that month it held about $132 billion in cash and short-term investments, before raising more in its IPO.
-
-**Not all of it is locked in.** About $186 billion of Anthropic's total can still be terminated or depends on conditions such as a supplier securing financing. Either side can cancel the SpaceX AI deals with 90 days' notice from early 2027. On OpenAI's side, $35 billion of Amazon's $50 billion investment depends on conditions being met.
-
-**Why it matters.** When a supplier funds its own customer, some of that money can come back as sales. That helps labs grow quickly, but it also ties the companies together: if demand for AI slows, suppliers could lose both a customer and the value of their investment.
-
-*Anthropic's totals come from its [S-1/A filing of 10 November 2026](https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf), pages 190 to 194 of the PDF.*

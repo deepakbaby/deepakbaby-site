@@ -1,0 +1,592 @@
+{
+ "id": "open-weight-licenses",
+ "title": "China released two-thirds of the year’s open-weight models",
+ "subtitle": "Open-weight models released in 2026, by country of the lab and license type",
+ "note": "Covers open-weight models scored by Epoch AI. “Standard” means Apache 2.0, MIT or OpenMDW. “Custom” covers every other license, including modified MIT, and terms vary widely.",
+ "credit": "Sources: license fields on Hugging Face; model list from Epoch AI (CC BY), checked 29 Dec 2026",
+ "columns": [
+  "country",
+  "lab",
+  "model",
+  "date",
+  "license",
+  "terms"
+ ],
+ "sources": {
+  "Kimi K2.5": [
+   "Hugging Face: moonshotai/Kimi-K2.5",
+   "https://huggingface.co/moonshotai/Kimi-K2.5"
+  ],
+  "GLM-5": [
+   "Hugging Face: zai-org/GLM-5",
+   "https://huggingface.co/zai-org/GLM-5"
+  ],
+  "MiniMax-M2.5": [
+   "Hugging Face: MiniMaxAI/MiniMax-M2.5",
+   "https://huggingface.co/MiniMaxAI/MiniMax-M2.5"
+  ],
+  "Qwen3.5 397B-A17B": [
+   "Hugging Face: Qwen/Qwen3.5-397B-A17B",
+   "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+  ],
+  "Qwen3.5-35B-A3B": [
+   "Hugging Face: Qwen/Qwen3.5-35B-A3B",
+   "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+  ],
+  "Qwen3.5-9B": [
+   "Hugging Face: Qwen/Qwen3.5-9B",
+   "https://huggingface.co/Qwen/Qwen3.5-9B"
+  ],
+  "Gemma 4 31B": [
+   "Hugging Face: google/gemma-4-31B-it",
+   "https://huggingface.co/google/gemma-4-31B-it"
+  ],
+  "Gemma 4 26B A4B": [
+   "Hugging Face: google/gemma-4-26B-A4B-it",
+   "https://huggingface.co/google/gemma-4-26B-A4B-it"
+  ],
+  "GLM-5.1": [
+   "Hugging Face: zai-org/GLM-5.1",
+   "https://huggingface.co/zai-org/GLM-5.1"
+  ],
+  "Qwen 3.6 35B-A3B": [
+   "Hugging Face: Qwen/Qwen3.6-35B-A3B",
+   "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+  ],
+  "Kimi K2.6": [
+   "Hugging Face: moonshotai/Kimi-K2.6",
+   "https://huggingface.co/moonshotai/Kimi-K2.6"
+  ],
+  "Qwen3.6 27B": [
+   "Hugging Face: Qwen/Qwen3.6-27B",
+   "https://huggingface.co/Qwen/Qwen3.6-27B"
+  ],
+  "DeepSeek-V4-Pro": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4-Pro",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+  ],
+  "DeepSeek-V4-Flash": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4-Flash",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+  ],
+  "Mistral Medium 3.5": [
+   "Hugging Face: mistralai/Mistral-Medium-3.5-128B",
+   "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+  ],
+  "MiniMax-M3": [
+   "Hugging Face: MiniMaxAI/MiniMax-M3",
+   "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+  ],
+  "Nemotron 3 Ultra": [
+   "Hugging Face: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+  ],
+  "Kimi K2.7 Code": [
+   "Hugging Face: moonshotai/Kimi-K2.7-Code",
+   "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+  ],
+  "GLM-5.2": [
+   "Hugging Face: zai-org/GLM-5.2",
+   "https://huggingface.co/zai-org/GLM-5.2"
+  ],
+  "Inkling-Small": [
+   "Hugging Face: thinkingmachines/Inkling-Small",
+   "https://huggingface.co/thinkingmachines/Inkling-Small"
+  ],
+  "Inkling": [
+   "Hugging Face: thinkingmachines/Inkling",
+   "https://huggingface.co/thinkingmachines/Inkling"
+  ],
+  "Kimi K3": [
+   "Hugging Face: moonshotai/Kimi-K3",
+   "https://huggingface.co/moonshotai/Kimi-K3"
+  ],
+  "DeepSeek V4 Flash 0731": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4-Flash-0731",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"
+  ],
+  "DeepSeek V4 Pro 0813": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4-Pro-0813",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+  ],
+  "GLM-5.3": [
+   "Hugging Face: zai-org/GLM-5.3",
+   "https://huggingface.co/zai-org/GLM-5.3"
+  ],
+  "Qwen 3.8 27B": [
+   "Hugging Face: Qwen/Qwen3.8-27B",
+   "https://huggingface.co/Qwen/Qwen3.8-27B"
+  ],
+  "GLM-5.3-Flash": [
+   "Hugging Face: zai-org/GLM-5.3-Flash",
+   "https://huggingface.co/zai-org/GLM-5.3-Flash"
+  ],
+  "DeepSeek V4.1 Flash": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4.1-Flash",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  ],
+  "MiMo-V2.6 Pro": [
+   "Hugging Face: XiaomiMiMo/MiMo-V2.6-Pro-RL",
+   "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  ],
+  "Beam 1.0": [
+   "Hugging Face: reflection/Beam-1.0-501B-A23B",
+   "https://huggingface.co/reflection/Beam-1.0-501B-A23B"
+  ],
+  "Muse Spark Open": [
+   "Hugging Face: meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+   "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+  ],
+  "DeepSeek V4.1 Flash 1017": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  ],
+  "Kimi K3.1 Pro": [
+   "Hugging Face: moonshotai/Kimi-K3.1-Pro",
+   "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+  ],
+  "Mistral Large 4": [
+   "Hugging Face: mistralai/Mistral-Large-4-1T-A52B",
+   "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+  ],
+  "Tencent Hy4": [
+   "Hugging Face: tencent/Hy4",
+   "https://huggingface.co/tencent/Hy4"
+  ],
+  "Inkling 2 Small": [
+   "Hugging Face: thinkingmachines/Inkling-2-Small",
+   "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+  ],
+  "Inkling 2 Mini": [
+   "Hugging Face: thinkingmachines/Inkling-2-Mini",
+   "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+  ],
+  "GLM-5.4": [
+   "Hugging Face: zai-org/GLM-5.4",
+   "https://huggingface.co/zai-org/GLM-5.4"
+  ],
+  "Amazon Ergo": [
+   "Hugging Face: Amazon-FMR/Ergo",
+   "https://huggingface.co/Amazon-FMR/Ergo"
+  ],
+  "Qwen4-35B-A3B": [
+   "Hugging Face: Qwen/Qwen4-35B-A3B",
+   "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  ],
+  "DeepSeek V4.1 Flash 1214": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  ],
+  "Mistral 5 Flash Preview": [
+   "Hugging Face: mistralai/NemoChonk-Flash-422B-A24B-Preview",
+   "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+  ],
+  "Mistral 5 Nano Preview": [
+   "Hugging Face: mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  ],
+  "Muse Glimmer 1.5": [
+   "Hugging Face: meta-models/Muse-Glimmer-1.5-30B",
+   "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+  ]
+ },
+ "rows": [
+  {
+   "country": "China",
+   "lab": "Moonshot",
+   "model": "Kimi K2.5",
+   "date": "2026-01-27",
+   "license": "modified-mit",
+   "terms": "custom",
+   "source": "Kimi K2.5"
+  },
+  {
+   "country": "China",
+   "lab": "Z.ai",
+   "model": "GLM-5",
+   "date": "2026-02-11",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "GLM-5"
+  },
+  {
+   "country": "China",
+   "lab": "MiniMax",
+   "model": "MiniMax-M2.5",
+   "date": "2026-02-12",
+   "license": "modified-mit",
+   "terms": "custom",
+   "source": "MiniMax-M2.5"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen3.5 397B-A17B",
+   "date": "2026-02-13",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen3.5 397B-A17B"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen3.5-35B-A3B",
+   "date": "2026-02-24",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen3.5-35B-A3B"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen3.5-9B",
+   "date": "2026-02-24",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen3.5-9B"
+  },
+  {
+   "country": "US",
+   "lab": "Google",
+   "model": "Gemma 4 31B",
+   "date": "2026-04-02",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Gemma 4 31B"
+  },
+  {
+   "country": "US",
+   "lab": "Google",
+   "model": "Gemma 4 26B A4B",
+   "date": "2026-04-02",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Gemma 4 26B A4B"
+  },
+  {
+   "country": "China",
+   "lab": "Z.ai",
+   "model": "GLM-5.1",
+   "date": "2026-04-07",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "GLM-5.1"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen 3.6 35B-A3B",
+   "date": "2026-04-14",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen 3.6 35B-A3B"
+  },
+  {
+   "country": "China",
+   "lab": "Moonshot",
+   "model": "Kimi K2.6",
+   "date": "2026-04-20",
+   "license": "modified-mit",
+   "terms": "custom",
+   "source": "Kimi K2.6"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen3.6 27B",
+   "date": "2026-04-22",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen3.6 27B"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek-V4-Pro",
+   "date": "2026-04-24",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek-V4-Pro"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek-V4-Flash",
+   "date": "2026-04-24",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek-V4-Flash"
+  },
+  {
+   "country": "France",
+   "lab": "Mistral",
+   "model": "Mistral Medium 3.5",
+   "date": "2026-04-28",
+   "license": "custom",
+   "terms": "custom",
+   "source": "Mistral Medium 3.5"
+  },
+  {
+   "country": "China",
+   "lab": "MiniMax",
+   "model": "MiniMax-M3",
+   "date": "2026-06-01",
+   "license": "minimax-community",
+   "terms": "custom",
+   "source": "MiniMax-M3"
+  },
+  {
+   "country": "US",
+   "lab": "Nvidia",
+   "model": "Nemotron 3 Ultra",
+   "date": "2026-06-04",
+   "license": "OpenMDW 1.1",
+   "terms": "standard",
+   "source": "Nemotron 3 Ultra"
+  },
+  {
+   "country": "China",
+   "lab": "Moonshot",
+   "model": "Kimi K2.7 Code",
+   "date": "2026-06-12",
+   "license": "modified-mit",
+   "terms": "custom",
+   "source": "Kimi K2.7 Code"
+  },
+  {
+   "country": "China",
+   "lab": "Z.ai",
+   "model": "GLM-5.2",
+   "date": "2026-06-16",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "GLM-5.2"
+  },
+  {
+   "country": "US",
+   "lab": "Thinking Machines",
+   "model": "Inkling-Small",
+   "date": "2026-07-15",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Inkling-Small"
+  },
+  {
+   "country": "US",
+   "lab": "Thinking Machines",
+   "model": "Inkling",
+   "date": "2026-07-15",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Inkling"
+  },
+  {
+   "country": "China",
+   "lab": "Moonshot",
+   "model": "Kimi K3",
+   "date": "2026-07-16",
+   "license": "kimi-k3",
+   "terms": "custom",
+   "source": "Kimi K3"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4 Flash 0731",
+   "date": "2026-07-31",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek V4 Flash 0731"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4 Pro 0813",
+   "date": "2026-08-13",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek V4 Pro 0813"
+  },
+  {
+   "country": "China",
+   "lab": "Z.ai",
+   "model": "GLM-5.3",
+   "date": "2026-08-14",
+   "license": "glm-5.3",
+   "terms": "custom",
+   "source": "GLM-5.3"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen 3.8 27B",
+   "date": "2026-08-14",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen 3.8 27B"
+  },
+  {
+   "country": "China",
+   "lab": "Z.ai",
+   "model": "GLM-5.3-Flash",
+   "date": "2026-08-20",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "GLM-5.3-Flash"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4.1 Flash",
+   "date": "2026-09-09",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek V4.1 Flash"
+  },
+  {
+   "country": "China",
+   "lab": "Xiaomi",
+   "model": "MiMo-V2.6 Pro",
+   "date": "2026-09-21",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "MiMo-V2.6 Pro"
+  },
+  {
+   "country": "US",
+   "lab": "Reflection",
+   "model": "Beam 1.0",
+   "date": "2026-10-05",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Beam 1.0"
+  },
+  {
+   "country": "US",
+   "lab": "Meta",
+   "model": "Muse Spark Open",
+   "date": "2026-10-15",
+   "license": "muse-model-license",
+   "terms": "custom",
+   "source": "Muse Spark Open"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4.1 Flash 1017",
+   "date": "2026-10-17",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek V4.1 Flash 1017"
+  },
+  {
+   "country": "China",
+   "lab": "Moonshot",
+   "model": "Kimi K3.1 Pro",
+   "date": "2026-10-23",
+   "license": "kimi-k3.1-pro",
+   "terms": "custom",
+   "source": "Kimi K3.1 Pro"
+  },
+  {
+   "country": "France",
+   "lab": "Mistral",
+   "model": "Mistral Large 4",
+   "date": "2026-10-29",
+   "license": "custom",
+   "terms": "custom",
+   "source": "Mistral Large 4"
+  },
+  {
+   "country": "China",
+   "lab": "Tencent",
+   "model": "Tencent Hy4",
+   "date": "2026-11-04",
+   "license": "tencent-hy-license",
+   "terms": "custom",
+   "source": "Tencent Hy4"
+  },
+  {
+   "country": "US",
+   "lab": "Thinking Machines",
+   "model": "Inkling 2 Small",
+   "date": "2026-11-05",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Inkling 2 Small"
+  },
+  {
+   "country": "US",
+   "lab": "Thinking Machines",
+   "model": "Inkling 2 Mini",
+   "date": "2026-11-20",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Inkling 2 Mini"
+  },
+  {
+   "country": "China",
+   "lab": "Z.ai",
+   "model": "GLM-5.4",
+   "date": "2026-11-23",
+   "license": "custom",
+   "terms": "custom",
+   "source": "GLM-5.4"
+  },
+  {
+   "country": "US",
+   "lab": "Amazon",
+   "model": "Amazon Ergo",
+   "date": "2026-12-01",
+   "license": "amazon-ergo-open-weight-license",
+   "terms": "custom",
+   "source": "Amazon Ergo"
+  },
+  {
+   "country": "China",
+   "lab": "Alibaba",
+   "model": "Qwen4-35B-A3B",
+   "date": "2026-12-04",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Qwen4-35B-A3B"
+  },
+  {
+   "country": "China",
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4.1 Flash 1214",
+   "date": "2026-12-14",
+   "license": "MIT",
+   "terms": "standard",
+   "source": "DeepSeek V4.1 Flash 1214"
+  },
+  {
+   "country": "France",
+   "lab": "Mistral",
+   "model": "Mistral 5 Flash Preview",
+   "date": "2026-12-17",
+   "license": "mistral-5-ecosystem-open-weight-license",
+   "terms": "custom",
+   "source": "Mistral 5 Flash Preview"
+  },
+  {
+   "country": "France",
+   "lab": "Mistral",
+   "model": "Mistral 5 Nano Preview",
+   "date": "2026-12-17",
+   "license": "mistral-5-ecosystem-open-weight-license",
+   "terms": "custom",
+   "source": "Mistral 5 Nano Preview"
+  },
+  {
+   "country": "US",
+   "lab": "Meta",
+   "model": "Muse Glimmer 1.5",
+   "date": "2026-12-18",
+   "license": "Apache 2.0",
+   "terms": "standard",
+   "source": "Muse Glimmer 1.5"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

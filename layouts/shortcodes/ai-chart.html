@@ -6,7 +6,6 @@
 {{- $narrow := resources.Get (printf "ai2026/%s-narrow.svg" $d.id) -}}
 {{- $base := printf "/charts/ai-2026/%s" $d.id -}}
 <figure class="aic" id="chart-{{ $d.id }}">
-  <p class="aic-title">{{ $d.title }}</p>
   <p class="aic-sub">{{ $d.subtitle }}</p>
   <div class="aic-plot is-wide">{{ $wide.Content | safeHTML }}</div>
   <div class="aic-plot is-narrow">{{ $narrow.Content | safeHTML }}</div>

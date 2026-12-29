@@ -32,11 +32,12 @@ function wrap(s, max) {
 }
 const para = (x, y, s, max, lh, o) => wrap(s, max).map((l, i) => text(x, y + i * lh, l, o)).join('');
 
-const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server' };
+const LOGO = { OpenAI: 'openai', Anthropic: 'anthropic', Microsoft: 'microsoft-color', Amazon: 'aws-color', Google: 'google-color', Nvidia: 'nvidia-color', AMD: 'amd', Broadcom: 'broadcom', 'SpaceX AI': 'spacex', Lambda: 'lambda', Oracle: 'server', Nscale: 'server', Meta: 'meta-color', xAI: 'xai', Alibaba: 'qwen-color', DeepSeek: 'deepseek-color', Moonshot: 'moonshot', 'Z.ai': 'zai', Mistral: 'mistral-color', MiniMax: 'minimax-color', Xiaomi: 'xiaomimimo', Tencent: 'tencent-color', Reflection: 'reflection', LG: 'lg-color', 'Thinking Machines': 'cpu', Others: 'layers' };
+const GENERIC = ['server', 'cpu', 'layers'];
 function logo(name, x, y, size, c) {
   const raw = readFileSync(join(here, 'logos', `${LOGO[name]}.svg`), 'utf8');
   const body = raw.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>.*?<\/title>/, '').replaceAll('currentColor', c.ink);
-  const paint = LOGO[name] === 'server' ? `fill="none" stroke="${c.muted}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"` : `fill="${c.ink}"`;
+  const paint = GENERIC.includes(LOGO[name]) ? `fill="none" stroke="${c.muted}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"` : `fill="${c.ink}"`;
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" ${paint}>${body}</svg>`;
 }
 const tip = (s, inner) => `<g class="aic-mark" tabindex="0" role="img" aria-label="${esc(s)}" data-tip="${esc(s)}">${inner}</g>`;
@@ -159,6 +160,106 @@ function dealsNarrow(data, c) {
 }
 const deals = (data, c, layout) => (layout === 'narrow' ? dealsNarrow(data, c) : dealsWide(data, c));
 
+// ---------- chart 3: releases by lab ----------
+const LANES = ['OpenAI', 'Anthropic', 'Google', 'Meta', 'xAI', 'Thinking Machines', 'Alibaba', 'DeepSeek', 'Z.ai', 'Moonshot', 'Mistral', 'Others'];
+const key = (items, x, y, c, size, gap) => items.map(([col, l], i) => `<circle cx="${x + i * gap + size / 2}" cy="${y - size / 3}" r="${size / 2.4}" fill="${col}"/>` + text(x + i * gap + size + 8, y, l, { size, fill: c.muted })).join('');
+function months(x, y0, y1, c, fs, list) {
+  return list.map(([m, l]) => { const px = x(day(`2026-${m}-01`)); return `<line x1="${px}" x2="${px}" y1="${y0}" y2="${y1}" stroke="${c.grid}"/>` + text(px + 5, y1 + fs + 5, l, { size: fs, fill: c.muted }); }).join('');
+}
+const QTRS = [['01', 'Jan'], ['04', 'Apr'], ['07', 'Jul'], ['10', 'Oct']];
+function releases(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, lane = small ? 58 : 49, top = 40, rad = small ? 5 : 7.5;
+  const x = scaleTime([day('2026-01-01'), day('2026-12-31')], small ? [8, 404] : [250, 1390]);
+  const end = top + LANES.length * lane;
+  let s = key([[c.blue, 'Closed'], [c.amber, 'Open weights']], small ? 6 : 250, 16, c, small ? 14 : 16, small ? 100 : 130) + months(x, top, end, c, small ? 12 : 16, QTRS);
+  if (!small) s += text(1478, 16, 'Releases', { size: 15, fill: c.muted, anchor: 'end' });
+  LANES.forEach((name, i) => {
+    const rows = data.rows.filter((r) => (name === 'Others' ? !LANES.includes(r.lab) : r.lab === name));
+    const y = top + i * lane, cy = small ? y + 41 : y + lane / 2;
+    s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${c.grid}"/>`;
+    s += logo(name, 4, small ? y + 7 : cy - 13, small ? 17 : 26, c) + text(small ? 28 : 44, small ? y + 21 : cy + 6, name, { size: small ? 14 : 18, w: 600, fill: c.ink });
+    s += text(W - 4, small ? y + 21 : cy + 6, rows.length, { size: small ? 14 : 18, w: 700, fill: c.ink, anchor: 'end' });
+    const groups = [];
+    for (const r of rows) {
+      const px = x(day(r.date)), g = groups.at(-1);
+      if (g && px - g.x < rad * 1.9) g.rows.push(r); else groups.push({ x: px, rows: [r] });
+    }
+    for (const g of groups) g.rows.forEach((r, j) => {
+      const step = Math.min(rad * 1.75, (small ? 26 : 42) / g.rows.length), py = cy + (j - (g.rows.length - 1) / 2) * step;
+      s += tip(`${r.model} (${r.lab}), ${nice(r.date)}, ${r.weights === 'open' ? 'open weights' : 'closed'}`, `<circle cx="${g.x}" cy="${py}" r="${rad}" fill="${r.weights === 'open' ? c.amber : c.blue}" stroke="${c.bg}" stroke-width="2"/>`);
+    });
+  });
+  return { w: W, h: end + (small ? 24 : 30), body: s };
+}
+
+// ---------- chart 4: US and China frontier ----------
+function frontier(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, H = small ? 430 : 660, fs = small ? 12 : 16;
+  const x = scaleTime([day('2026-01-01'), day('2026-12-31')], [small ? 30 : 46, W - (small ? 92 : 210)]);
+  const lo = 144, hi = 179, y = (v) => 40 + ((hi - v) / (hi - lo)) * (H - 70);
+  let s = key([[c.blue, 'US'], [c.amber, 'China']], small ? 30 : 46, 14, c, small ? 14 : 16, small ? 70 : 90);
+  for (let v = 145; v <= 175; v += 5) s += `<line x1="${x.range()[0]}" x2="${x.range()[1]}" y1="${y(v)}" y2="${y(v)}" stroke="${c.grid}"/>` + text(x.range()[0] - 7, y(v) + 5, v, { size: fs - 1, fill: c.muted, anchor: 'end' });
+  s += QTRS.map(([m, l]) => text(x(day(`2026-${m}-01`)), H - 6, l, { size: fs, fill: c.muted })).join('');
+  const px = (r) => x(r.date < '2026-01-01' ? day('2026-01-01') : day(r.date));
+  const what = (r) => `${r.model} (${r.lab}), ${r.date < '2026-01-01' ? 'best at 1 Jan' : nice(r.date)}: ${r.score.toFixed(1)}, range ${r.low.toFixed(1)} to ${r.high.toFixed(1)}`;
+  for (const r of data.rows.filter((q) => q.kind === 'other' && q.score > lo)) s += tip(what(r), `<circle cx="${px(r)}" cy="${y(r.score)}" r="${small ? 3 : 4.5}" fill="${r.side === 'US' ? c.blue : c.amber}" fill-opacity="0.28"/>`);
+  for (const [side, col] of [['US', c.blue], ['China', c.amber]]) {
+    const pts = data.rows.filter((r) => r.side === side && r.kind === 'record'), last = pts.at(-1);
+    s += `<path d="${line().x(px).y((r) => y(r.score)).curve(curveStepAfter)([...pts, { ...last, date: '2026-12-31' }])}" fill="none" stroke="${col}" stroke-width="${small ? 3 : 4}" stroke-linejoin="round"/>`;
+    for (const r of pts) s += tip(what(r), `<circle cx="${px(r)}" cy="${y(r.score)}" r="14" fill="transparent"/><circle cx="${px(r)}" cy="${y(r.score)}" r="${small ? 4.5 : 6}" fill="${col}" stroke="${c.bg}" stroke-width="2"/>`);
+    s += text(x.range()[1] + 10, y(last.score) + 1, last.model.replace('Claude ', ''), { size: fs + 1, w: 700, fill: c.ink }) + text(x.range()[1] + 10, y(last.score) + (small ? 15 : 22), `${side} best, ${last.score.toFixed(0)}`, { size: fs - 1, fill: c.muted });
+  }
+  // Name each record: US above and to the left of its point, China below and to the right.
+  const crowded = ['Claude Fable 5', 'GLM-5.1', 'Kimi K2.6'];
+  for (const side of ['US', 'China']) data.rows.filter((r) => r.side === side && r.kind === 'record').slice(0, -1).forEach((r, i) => {
+    if (small && crowded.includes(r.model)) return;
+    const name = r.model.replace('Claude ', ''), up = (side === 'US' && !(small && i === 0)) || r.model === 'GLM-5.1', size = small ? 11 : 15, off = small ? 6 : 10;
+    const start = !up || i === 0, lx = start ? px(r) + (i === 0 ? 0 : off) : Math.max(px(r) - off, x.range()[0] + name.length * size * 0.58);
+    s += `<text x="${lx}" y="${y(r.score) + (up ? -off : size + off - 2)}" font-size="${size}" font-weight="600" fill="${c.ink}" text-anchor="${start ? 'start' : 'end'}" paint-order="stroke" stroke="${c.bg}" stroke-width="4" stroke-linejoin="round">${name}</text>`;
+  });
+  for (const r of data.rows.filter((q) => q.kind === 'limited')) s += tip(`${what(r)}. Limited access`, `<circle cx="${px(r)}" cy="${y(r.score)}" r="${small ? 4.5 : 6}" fill="${c.bg}" stroke="${c.blue}" stroke-width="2.5"/>`) + text(px(r) - 12, y(r.score) + 5, `${r.model}, limited access`, { size: fs - 1, fill: c.muted, anchor: 'end' });
+  // The lag: level reached by the latest Chinese best, and when the US first passed it.
+  const cn = data.rows.filter((r) => r.side === 'China' && r.kind === 'record').at(-1), us = data.rows.find((r) => r.side === 'US' && r.kind === 'record' && r.score >= cn.score);
+  const ly = y(cn.score) - (small ? 7 : 10), a = px(us), b = px(cn);
+  s += `<path d="M${a},${ly - 6}V${ly}H${b}V${ly - 6}" fill="none" stroke="${c.ink}" stroke-width="1.5"/>` + `<text x="${(a + b) / 2}" y="${ly + (small ? 16 : 24)}" font-size="${fs + 1}" font-weight="700" fill="${c.ink}" text-anchor="middle" paint-order="stroke" stroke="${c.bg}" stroke-width="5" stroke-linejoin="round">6 months</text>`;
+  return { w: W, h: H, body: s };
+}
+
+// ---------- chart 5: total and active parameters ----------
+function params(data, c, layout) {
+  const small = layout === 'narrow', cols = small ? 2 : 6, W = small ? 420 : 1480, cw = W / cols;
+  const R = (v) => Math.sqrt(v / 2800) * (small ? 82 : 100);
+  const amt = (v) => (v >= 1000 ? `${+(v / 1000).toFixed(2)}T` : `${Math.round(v)}B`);
+  let s = key([[c.ctx, 'Total'], [c.blue, 'Active per token']], small ? 6 : 10, 16, c, small ? 14 : 16, small ? 90 : 110);
+  let y = 34, base = 0;
+  data.rows.forEach((r, i) => {
+    // Rows are sorted by size, so the first model in each row sets its height.
+    if (i % cols === 0) { base = y + 2 * R(r.total_bn); y = base + (small ? 92 : 128); }
+    const cx = (i % cols) * cw + cw / 2, ro = R(r.total_bn), ri = R(r.active_bn), pct = ((100 * r.active_bn) / r.total_bn).toFixed(0);
+    s += tip(`${r.model} (${r.lab}, ${r.country}): ${amt(r.total_bn)} total, ${amt(r.active_bn)} active (${pct}%)`, `<circle cx="${cx}" cy="${base - ro}" r="${ro}" fill="${c.ctx}" fill-opacity="0.25"/><circle cx="${cx}" cy="${base - ri}" r="${ri}" fill="${c.blue}"/>` + text(cx, base - ri * 2 - (small ? 8 : 12), `${pct}%`, { size: small ? 17 : 22, w: 700, fill: c.ink, anchor: 'middle' }));
+    const fs = small ? 14 : 18, ls = small ? 20 : 28;
+    s += logo(r.lab, cx - ls / 2, base + 10, ls, c) + text(cx, base + (small ? 47 : 60), r.model, { size: fs, w: 600, fill: c.ink, anchor: 'middle' }) + text(cx, base + (small ? 65 : 84), `${amt(r.active_bn)} of ${amt(r.total_bn)}`, { size: fs - 2, fill: c.muted, anchor: 'middle' });
+  });
+  return { w: W, h: y - (small ? 20 : 36), body: s };
+}
+
+// ---------- chart 6: open-weight models by country and license ----------
+function licenses(data, c, layout) {
+  const small = layout === 'narrow', W = small ? 420 : 1480, per = small ? 2 : 5, gap = small ? 6 : 10, left = small ? 4 : 225, tw = (W - left - gap * (per - 1)) / per - (small ? 2 : 0), th = small ? 34 : 44;
+  let y = 44, s = key([[c.blue, 'Standard license'], [c.amber, 'Custom license']], left, 16, c, small ? 14 : 16, small ? 150 : 180);
+  for (const [country, name] of [['China', 'China'], ['US', 'United States'], ['France', 'France']]) {
+    const rows = data.rows.filter((r) => r.country === country).sort((a, b) => b.terms.localeCompare(a.terms) || a.lab.localeCompare(b.lab) || a.date.localeCompare(b.date));
+    const custom = rows.filter((r) => r.terms === 'custom').length;
+    if (small) { s += text(6, y + 16, `${name}: ${rows.length}`, { size: 17, w: 700, fill: c.ink }) + text(414, y + 16, `${custom} custom`, { size: 14, fill: c.muted, anchor: 'end' }); y += 28; } else s += text(0, y + 44, rows.length, { size: 48, w: 700, fill: c.ink }) + text(0, y + 72, name, { size: 20, w: 600, fill: c.ink }) + (rows.length > 9 ? text(0, y + 98, `${custom} with custom licenses`, { size: 16, fill: c.muted }) : text(0, y + 94, `${custom} with custom licenses`, { size: 16, fill: c.muted }));
+    rows.forEach((r, i) => {
+      const tx = left + (i % per) * (tw + gap), ty = y + Math.floor(i / per) * (th + gap), col = r.terms === 'standard' ? c.blue : c.amber, ls = small ? 17 : 24;
+      s += tip(`${r.model} (${r.lab}), ${nice(r.date)}: ${r.license}`, `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="6" fill="${c.panel}"/><rect x="${tx}" y="${ty + 6}" width="${small ? 4 : 5}" height="${th - 12}" rx="2" fill="${col}"/>` + logo(r.lab, tx + (small ? 10 : 14), ty + (th - ls) / 2, ls, c) + text(tx + (small ? 33 : 46), ty + th / 2 + (small ? 4 : 5), r.model.replace(/^(Tencent|Amazon) /, '').replace(/^DeepSeek-/, 'DeepSeek ').replace(/^Qwen (?=\d)/, 'Qwen'), { size: small ? 12 : 15, w: 600, fill: c.ink }));
+    });
+    y += Math.max(Math.ceil(rows.length / per) * (th + gap), small ? 0 : 104) + (small ? 14 : 26);
+  }
+  return { w: W, h: y - (small ? 14 : 26), body: s };
+}
+
 // ---------- output ----------
 const FONT = "Inter, -apple-system, 'Segoe UI', sans-serif";
 function check(d) {
@@ -184,7 +285,7 @@ const png = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: 3200 }, fon
 const csv = (d) => [[...d.columns, 'source_url'], ...d.rows.map((r) => [...d.columns.map((k) => r[k] ?? ''), d.sources[r.source][1]])]
   .map((r) => r.map((v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v)).join(',')).join('\n') + '\n';
 
-for (const [file, render] of [['prices', prices], ['deals', deals]]) {
+for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['deals', deals]]) {
   const d = JSON.parse(readFileSync(join(root, 'data/ai2026', `${file}.json`), 'utf8'));
   check(d);
   for (const l of ['wide', 'narrow']) writeFileSync(join(inlineDir, `${d.id}-${l}.svg`), inline(d, render, l));
