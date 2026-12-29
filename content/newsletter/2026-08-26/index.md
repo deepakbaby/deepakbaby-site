@@ -6,7 +6,7 @@ week_end: "2026-08-23"
 draft: false
 highlights:
   - "OpenAI's unreleased Astra model solved 10 decade-old open mathematics problems for ~$2,000 in compute, producing machine-checkable Lean 4 proofs — then OpenAI paused its training over cyber-risk concerns."
-  - "The EU AI Act became fully enforceable on August 2, while the White House finalised a voluntary safety testing framework the very next day — regulation and pragmatic governance converging on the same week."
+  - "The EU began enforcing its AI Act on August 2, while the White House finalised a voluntary safety testing framework the very next day — regulation and pragmatic governance converging on the same week."
   - "ChatGPT hit 1 billion weekly active users and Gemini hit 1 billion monthly users in the same week, as OpenAI cut GPT-5.6 Luna prices 80% and Meta returned to open weights with Muse Glimmer."
 news:
   - category: "Models & Releases"
@@ -60,11 +60,11 @@ news:
   - category: "Policy & Ethics"
     color: "#f59e0b"
     items:
-      - title: "EU AI Act Fully Enforceable From August 2"
+      - title: "EU Starts Enforcing Its AI Act on August 2"
         summary:
-          - "On August 2, 2026, the European Commission's AI Office and national authorities began enforcing the AI Act in full — including transparency requirements, GPAI model obligations, governance structures, and penalties for non-compliance."
+          - "On August 2, 2026, the European Commission's AI Office and national authorities began enforcing the AI Act — including transparency requirements, GPAI model obligations, governance structures, and penalties for non-compliance."
           - "Every EU member state was also required to have established at least one national AI regulatory sandbox by this date, per Article 57 of the Act."
-          - "The Digital Omnibus (Regulation 2026/1744), a companion measure, had entered force five days earlier on July 27 — meaning two layers of AI regulatory obligations activated simultaneously in the same week."
+          - "The Digital Omnibus (Regulation 2026/1744), a companion measure, had entered into force five days earlier on July 27, delaying the rules for high-risk AI systems to December 2027 and August 2028."
         url: "https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august"
       - title: "White House Finalises Voluntary Frontier AI Safety Tests"
         summary:

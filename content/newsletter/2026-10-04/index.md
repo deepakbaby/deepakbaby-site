@@ -25,7 +25,7 @@ news:
         summary:
           - "OpenAI has halved the usage limits on its $200/month ChatGPT Pro plan while introducing a new $500/month tier that matches the old $200 limits — effectively doubling the price for heavy users."
           - "The move is being read as a turning point: compute subsidies that made frontier model access cheap for power users are ending as OpenAI moves toward cost-recovery pricing."
-          - "The restructuring continues the [AI Model Pricing Race](/newsletter/2026-09-27/) thread — following Fable 5's pay-per-token shift (Jul 12) and Opus 5.5's 40% price cut — but flips direction, with the first major consumer price hike of the frontier era."
+          - "The restructuring continues the [AI Model Pricing Race](/newsletter/2026-09-27/) thread — following Fable 5's pay-per-token shift (Jul 12) and Opus 5.5's 20% price cut — but flips direction, with the first major consumer price hike of the frontier era."
         url: "https://i.redd.it/zgrwz1cyffsh1.png"
       - title: "GPT-3 Officially Discontinued"
         summary:

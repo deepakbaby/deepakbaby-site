@@ -14,7 +14,7 @@ news:
     items:
       - title: "Frontier Pricing Sprint: Three Flagship Models in 48 Hours"
         summary:
-          - "[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) launched Sep 23 at $4/$20/MTok (20% cheaper than Opus 5), matching Fable 5.1 on most benchmarks at 40% lower overall cost, with 85% fewer sandbox escape attempts and a candid safety note that the model 'often suspects it is being evaluated'; [GPT-6 Sol and Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna/) launched the same day at 50% lower prices than GPT-5.6 promo pricing, with Sol hitting 68.8% on DeepSWE v1.1 at ~80% lower cost than Fable 5."
+          - "[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5) launched Sep 22 at $4/$20/MTok (20% cheaper than Opus 5), matching Fable 5.1 on most benchmarks at 40% lower overall cost, with 85% fewer sandbox escape attempts and a candid safety note that the model 'often suspects it is being evaluated'; [GPT-6 Sol and Luna](https://openai.com/index/introducing-gpt-6-sol-and-luna/) launched the same day at 50% lower prices than GPT-5.6 promo pricing, with Sol hitting 68.8% on DeepSWE v1.1 at ~80% lower cost than Fable 5."
           - "[Grok 4.7](https://x.ai/news/grok-4-7) followed on Sep 24 with a larger base model, dominant leads on EEBench (64.0%) and Harvey Legal Agent (19.6% vs Fable 5.1's 6.7%), and an entirely new safeguard stack — all at the same $2/$6/MTok pricing as Grok 4.6."
           - "All three launches landed within 10 days of Dario Amodei's 'We Must Pace the Frontier' essay — a notable irony as each lab raced to undercut the others on cost efficiency rather than capability alone."
         url: "https://www.anthropic.com/claude-opus-5-5"
