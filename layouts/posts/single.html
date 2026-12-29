@@ -531,13 +531,20 @@
     }
 
     .prose-content a {
-        color: var(--accent);
-        text-decoration: underline;
+        color: #6480F5;
+        text-decoration: none;
         text-underline-offset: 3px;
         transition: color 0.2s;
     }
 
-    .prose-content a:hover {
+    [data-theme="light"] .prose-content a,
+    [data-theme="paper"] .prose-content a {
+        color: #1F5582;
+    }
+
+    .prose-content a:hover,
+    [data-theme="light"] .prose-content a:hover,
+    [data-theme="paper"] .prose-content a:hover {
         color: var(--accent-hover);
     }
 

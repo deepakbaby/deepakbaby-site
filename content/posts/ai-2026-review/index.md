@@ -8,8 +8,6 @@ categories: ["Artificial Intelligence"]
 description: "The year in AI, in charts: models, prices, money, safety and science, with a source for every number."
 ---
 
-*Draft: the introduction and parts 1 to 3 are in progress. Parts 4 and 5 are still to come.*
-
 In March 2026, I started [AI Weekly](/newsletter/), a newsletter that sums up the week in AI. It has now reached **30 editions** and 385 stories. This review looks back at the year those stories describe, and adds data and charts to show the bigger picture.
 
 There was a lot to cover. The top score among widely available models on [Epoch AI's capabilities index](https://epoch.ai/eci) was beaten nine times. ChatGPT reached [a billion weekly users](https://www.theverge.com/ai-artificial-intelligence/978113/chatgpt-gemini-1-billion-users) in July, and in August Google said Gemini had reached a billion monthly users.
@@ -26,7 +24,7 @@ Then came the mathematics. In September, OpenAI published [a solution to the Nav
 4. **Safety and regulation:** the incidents, and how governments responded.
 5. **Science and work:** which breakthroughs were verified, and what happened to jobs.
 
-Each finding has a headline, a short explanation and a chart. You can download every chart for your own slides under a CC BY 4.0 license, and "Data and sources" below it links each number to its source. Figures were checked on 29 December 2026.
+All charts are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## 1. Models
 
