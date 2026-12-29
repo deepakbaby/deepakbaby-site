@@ -14,7 +14,7 @@ news:
     items:
       - title: "Frontier Sprint: GPT-6 Astra, Fable 5.1, Gemini 3.8 Flash, Muse Spark 1.3"
         summary:
-          - "**GPT-6 Astra** (OpenAI, Sep 4): 99.9% ARC-AGI-3, 97.6% FrontierMath Tier 4, 100% ExploitBench, 88% SRE-Bench; new Codex cross-window memory; $10/$50/MTok — first deployed model to trigger Preparedness Framework 'Critical' threshold (see Policy); **Claude Fable 5.1 + Mythos 5.1** (Anthropic, Sep 1): 52.6% Terminal-Bench-Science 0.1, 73.4% CursorBench 3.2; cache reads $0.25/MTok (75% cheaper, ~25–45% total cost reduction); Mythos 5.1 engineered protein binders with 10× higher affinity than best Adaptyv Bio competition submissions."
+          - "**GPT-6 Astra** (OpenAI, Sep 3): 99.9% ARC-AGI-3, 97.6% FrontierMath Tier 4, 100% ExploitBench, 88% SRE-Bench; new Codex cross-window memory; $10/$50/MTok — first deployed model to trigger Preparedness Framework 'Critical' threshold (see Policy); **Claude Fable 5.1 + Mythos 5.1** (Anthropic, Sep 1): 52.6% Terminal-Bench-Science 0.1, 73.4% CursorBench 3.2; cache reads $0.25/MTok (75% cheaper, ~25–45% total cost reduction); Mythos 5.1 engineered protein binders with 10× higher affinity than best Adaptyv Bio competition submissions."
           - "**Gemini 3.8 Flash + 3.8 Flash Cyber** (Google, Sep 2): third Flash in six weeks; same price as 3.7 Flash; 3.8 Flash Cyber available via new Fairwind Program for trusted government/critical infra; 47.2% CWE-Bench patching pass@1; improved prompt injection robustness (Gray Swan); **Muse Spark 1.3** (Meta, Sep 4): ~20% fewer tool calls and ~25% fewer tokens vs 1.2; stronger prompt injection robustness; open weights release teased on roadmap — second Muse Spark update in ~2 months ([1.1 Jul 12](/newsletter/2026-07-12/), [1.2 Aug 26](/newsletter/2026-08-26/))."
           - "All four releases push frontier safety architecture: Fable 5.1 ships an EU AI Act-compliant invisible output watermark with a private-preview detection API; Gemini 3.8 Flash Cyber's Fairwind Program and OpenAI Daybreak both extend the [Glasswing trusted-access model (Apr 2026)](/newsletter/2026-04-11/) to government and critical infrastructure operators."
         url: "https://openai.com/index/gpt-6-astra/"
@@ -37,7 +37,7 @@ news:
         summary:
           - "Anthropic released its IPO prospectus after Labor Day (Sep 7 public filing per The Information), targeting an investor day in mid-September and a US exchange listing as early as late September or early October — building on the [confidential S-1 filed Jun 1](/newsletter/2026-06-07/)."
           - "Simultaneously, Anthropic sealed a $35B six-year cloud-computing deal with Lambda (NVIDIA-backed) for a Texas data center operated by Hut 8 in Nueces County, announced Aug 31, adding major NVIDIA GPU capacity for Claude models at scale."
-          - "The compute deal directly addresses the single largest investor concern ahead of the IPO — Claude's infrastructure dependency — while the $35B figure dwarfs the [Anthropic+AWS $100B / 5GW deal from April](/newsletter/2026-04-25/) in headline value."
+          - "The compute deal directly addresses the single largest investor concern ahead of the IPO — Claude's infrastructure dependency — while the $35B figure is about a third of the [Anthropic+AWS $100B / 5GW deal from April](/newsletter/2026-04-25/)."
         url: "https://www.bloomberg.com/news/articles/2026-08-31/anthropic-seals-35-billion-cloud-deal-with-nvidia-backed-lambda"
       - title: "NVIDIA Acquires Hugging Face for $12.93B"
         summary:

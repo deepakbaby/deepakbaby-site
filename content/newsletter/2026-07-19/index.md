@@ -20,7 +20,7 @@ news:
         url: "https://www.kimi.com/blog/kimi-k3"
       - title: "Inkling: Thinking Machines Lab's 975B Open-Weights Multimodal MoE"
         summary:
-          - "Thinking Machines Lab released Inkling (MIT licence) — 975B total / 41B active MoE, pretrained on 45T tokens of text, images, audio, and video, with a 1M-token context window."
+          - "Thinking Machines Lab released Inkling (Apache 2.0 licence) — 975B total / 41B active MoE, pretrained on 45T tokens of text, images, audio, and video, with a 1M-token context window."
           - "Key differentiator: controllable reasoning effort (0.2–0.99 sweep); at mid-effort it matches Nemotron 3 Ultra on Terminal-Bench 2.1 at a third of the tokens; at max effort scores 77.6% SWE-Bench Verified and 97.1% AIME 2026."
           - "Available for fine-tuning on the company's Tinker platform; bootstrapped from Kimi K2.5 synthetic data; companion Inkling-Small (276B/12B active) matches it on most benchmarks at lower cost."
         url: "https://thinkingmachines.ai/news/introducing-inkling/"
