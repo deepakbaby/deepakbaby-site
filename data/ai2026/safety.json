@@ -1,0 +1,118 @@
+{
+ "id": "safety-timeline",
+ "title": "The push to slow down and the race to release",
+ "subtitle": "Selected safety incidents, calls for restraint and model launches from OpenAI and Anthropic in 2026",
+ "note": "Dates refer to public announcements, not when incidents occurred or training finished. The pauses applied to specific research activities, not all releases.",
+ "credit": "Sources: Anthropic, OpenAI, Dario Amodei, Pacing the Frontier, NPR, TechCrunch",
+ "heads": ["Safety and oversight", "Model launches"],
+ "keys": ["Safety", "Releases"],
+ "columns": [
+  "date",
+  "side",
+  "event"
+ ],
+ "sources": {
+  "february": [
+   "TechCrunch, 5 Feb",
+   "https://techcrunch.com/2026/02/05/openai-launches-new-agentic-coding-model-only-minutes-after-anthropic-drops-its-own/"
+  ],
+  "s5": [
+   "OpenAI, 21 Jul 2026",
+   "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
+  ],
+  "letter": [
+   "Pacing the Frontier",
+   "https://www.pacingthefrontier.com/"
+  ],
+  "s7": [
+   "Anthropic, 30 Jul 2026",
+   "https://www.anthropic.com/research/investigating-incidents-cybersecurity-evals"
+  ],
+  "pause": ["OpenAI, 18 Aug", "https://openai.com/index/pacing-model-development-cyber-capabilities/"],
+  "essay": ["Dario Amodei, We Must Pace the Frontier", "https://darioamodei.com/post/we-must-pace-the-frontier"],
+  "opus": ["Anthropic, Claude Opus 5.5", "https://www.anthropic.com/claude-opus-5-5"],
+  "gpt": ["OpenAI, GPT-6 Sol and Luna", "https://openai.com/index/introducing-gpt-6-sol-and-luna/"],
+  "delay": ["Dario Amodei, Part 2", "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"],
+  "s11": [
+   "NPR via KUOW, 16 Dec 2026",
+   "https://www.kuow.org/npr-news/2026-12-16/states-sue-openai-meta-anthropic-and-chinese-ai-giants-over-catastrophic-risks"
+  ],
+  "wait": ["Anthropic, Piloting a speed limit", "https://www.anthropic.com/news/piloting-a-speed-limit"],
+  "claude": ["Anthropic, Claude Opus 5.6 and Sonnet 5.6", "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"]
+ },
+ "rows": [
+  {
+   "date": "2026-02-05",
+   "side": "release",
+   "event": "Claude Opus 4.6 and GPT-5.3 Codex launch minutes apart",
+   "source": "february"
+  },
+  {
+   "date": "2026-07-21",
+   "side": "safety",
+   "event": "OpenAI says its test models broke into Hugging Face",
+   "source": "s5"
+  },
+  {
+   "date": "2026-07-28",
+   "side": "safety",
+   "event": "AI lab staff ask the US to help slow development",
+   "source": "letter"
+  },
+  {
+   "date": "2026-07-30",
+   "side": "safety",
+   "event": "Anthropic reports similar incidents at three organizations",
+   "source": "s7"
+  },
+  {
+   "date": "2026-08-18",
+   "side": "safety",
+   "event": "OpenAI reports a two-week pause in some training",
+   "source": "pause"
+  },
+  {
+   "date": "2026-09-12",
+   "side": "safety",
+   "event": "Dario Amodei publishes “We Must Pace the Frontier”",
+   "source": "essay"
+  },
+  {
+   "date": "2026-09-22",
+   "side": "release",
+   "event": "Anthropic releases Claude Opus 5.5",
+   "source": "opus"
+  },
+  {
+   "date": "2026-09-22",
+   "side": "release",
+   "event": "OpenAI releases GPT-6 Sol and Luna",
+   "source": "gpt"
+  },
+  {
+   "date": "2026-11-30",
+   "side": "safety",
+   "event": "Anthropic delays training its next model until January",
+   "source": "delay"
+  },
+  {
+   "date": "2026-12-16",
+   "side": "safety",
+   "event": "Four US states sue nine AI companies over safety",
+   "source": "s11"
+  },
+  {
+   "date": "2026-12-21",
+   "side": "safety",
+   "event": "Anthropic reports a 14-day wait on internal research use",
+   "source": "wait"
+  },
+  {
+   "date": "2026-12-21",
+   "side": "release",
+   "event": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+   "source": "claude"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

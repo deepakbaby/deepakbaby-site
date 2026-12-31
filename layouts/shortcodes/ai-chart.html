@@ -1,0 +1,45 @@
+{{- /* Usage: {{< ai-chart prices >}} where data/ai2026/prices.json exists and scripts/ai2026 has been built. */ -}}
+{{- $d := index site.Data.ai2026 (.Get 0) -}}
+{{- if not $d }}{{ errorf "ai-chart: no data file data/ai2026/%s.json (%s)" (.Get 0) .Position }}{{ end -}}
+{{- range $d.rows }}{{ if not (index $d.sources .source) }}{{ errorf "ai-chart %s: a row has no source: %v" $d.id . }}{{ end }}{{ end -}}
+{{- /* readFile always gives the current chart; a running server can serve stale or missing resources. The resources.Get calls only make it re-render when a chart changes. */ -}}
+{{- $wide := printf "assets/ai2026/%s-wide.svg" $d.id -}}
+{{- $narrow := printf "assets/ai2026/%s-narrow.svg" $d.id -}}
+{{- if not (and (fileExists $wide) (fileExists $narrow)) }}{{ errorf "ai-chart: run scripts/ai2026/build.mjs, no SVG for %s" $d.id }}{{ end -}}
+{{- $base := printf "/charts/ai-2026/%s" $d.id -}}
+<figure class="aic" id="chart-{{ $d.id }}">
+  <p class="aic-sub">{{ $d.subtitle }}</p>
+  <div class="aic-plot is-wide">{{ $_ := resources.Get (strings.TrimPrefix "assets/" $wide) }}{{ readFile $wide | safeHTML }}</div>
+  <div class="aic-plot is-narrow">{{ $_ := resources.Get (strings.TrimPrefix "assets/" $narrow) }}{{ readFile $narrow | safeHTML }}</div>
+  <div class="aic-tip" role="status" hidden></div>
+  <p class="aic-note">{{ $d.note }}</p>
+  <details class="aic-downloads">
+    <summary aria-label="Download chart: {{ $d.title }}" title="Download chart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path>
+      </svg>
+    </summary>
+    <div class="aic-links">
+      <a href="{{ $base }}.png" download>PNG</a>
+      <a href="{{ $base }}-dark.png" download>PNG, dark</a>
+      <a href="{{ $base }}.svg" download>SVG</a>
+      <a href="{{ $base }}.csv" download>CSV</a>
+    </div>
+  </details>
+  <details class="aic-sources">
+    <summary>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        <path d="M3 9h18M3 14.5h18M10 9v11"></path>
+      </svg>
+      Data and sources
+      <svg class="aic-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>
+    </summary>
+    <div class="aic-scroll" tabindex="0" role="region" aria-label="Data and sources: {{ $d.title }}"><table>
+      <thead><tr>{{ range $d.columns }}<th>{{ humanize . }}</th>{{ end }}<th>Source</th></tr></thead>
+      <tbody>{{ range $row := $d.rows }}{{ $s := index $d.sources $row.source }}<tr>{{ range $d.columns }}<td>{{ if isset $row . }}{{ index $row . }}{{ else }}n/a{{ end }}</td>{{ end }}<td><a href="{{ index $s 1 }}">{{ index $s 0 }}</a></td></tr>{{ end }}</tbody>
+    </table></div>
+  </details>
+</figure>

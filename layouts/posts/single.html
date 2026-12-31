@@ -1,6 +1,7 @@
 {{ define "header" }}
+{{ if .HasShortcode "ai-chart" }}{{ partial "ai-chart-assets.html" . }}{{ end }}
 <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Title }}{{ end }}" />
-{{ if site.Params.features.math.enable }}
+{{ if and site.Params.features.math.enable (ne .Params.math false) }}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
 {{ end }}
 {{ with .Params.relcanonical }}
@@ -51,6 +52,7 @@
             </div>
 
             <h1 class="post-title">{{ .Page.Title }}</h1>
+            {{ with .Params.subtitle }}<p class="post-subtitle">{{ . }}</p>{{ end }}
 
             <div class="post-meta-info">
                 {{ if site.Params.features.blog.showAuthor | default true }}
@@ -72,7 +74,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>{{ .ReadingTime }} min read</span>
+                    <span>{{ partial "helpers/post-reading-time.html" . }} min read</span>
                     {{ end }}
                 </div>
             </div>
@@ -312,7 +314,15 @@
         letter-spacing: -0.02em;
     }
 
-    [data-theme="light"] .post-title {
+    .post-subtitle {
+        color: #e2e8f0;
+        font-size: 1.05rem;
+        line-height: 1.5;
+        margin: -.5rem 0 1.25rem;
+    }
+
+    [data-theme="light"] .post-title,
+    [data-theme="light"] .post-subtitle {
         color: #1e293b;
     }
 
@@ -530,13 +540,20 @@
     }
 
     .prose-content a {
-        color: var(--accent);
-        text-decoration: underline;
+        color: #6480F5;
+        text-decoration: none;
         text-underline-offset: 3px;
         transition: color 0.2s;
     }
 
-    .prose-content a:hover {
+    [data-theme="light"] .prose-content a,
+    [data-theme="paper"] .prose-content a {
+        color: #1F5582;
+    }
+
+    .prose-content a:hover,
+    [data-theme="light"] .prose-content a:hover,
+    [data-theme="paper"] .prose-content a:hover {
         color: var(--accent-hover);
     }
 
@@ -907,7 +924,7 @@
 
 {{ define "scripts" }}
 <!-- KaTeX Math Rendering -->
-{{ if site.Params.features.math.enable }}
+{{ if and site.Params.features.math.enable (ne .Params.math false) }}
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
     integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8"
     crossorigin="anonymous"></script>

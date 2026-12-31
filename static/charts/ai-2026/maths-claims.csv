@@ -1,0 +1,7 @@
+date,lab,problem,kind,status,evidence,source_url
+2026-05-20,OpenAI,Erdős unit distance conjecture,disproved,reviewed,Outside mathematicians checked the proof and wrote a companion paper,https://openai.com/index/model-disproves-discrete-geometry-conjecture/
+2026-09-04,Anthropic,Fermat’s Last Theorem,first full computer check of a known result,checked,An expert who led earlier work on it said it proves the theorem,https://www.anthropic.com/research/formalizing-fermats-last-theorem
+2026-09-08,OpenAI,Navier–Stokes problem,Millennium Prize Problem,disputed,Outside study: the written and computer-checked proofs do not fully match,https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question
+2026-11-20,Anthropic,Riemann hypothesis,Millennium Prize Problem,checked,Two Lean groups certified it; mathematicians still need to understand it,https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+2026-11-23,Both,VP versus VNP,open for 47 years,review,Both labs posted proofs; the problem’s author is “totally positive”,https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai
+2026-12-19,OpenAI,Birch and Swinnerton-Dyer conjecture,Millennium Prize Problem,checked,An MIT mathematician confirmed the computer check; review has just begun,https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/

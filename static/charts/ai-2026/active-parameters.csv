@@ -1,0 +1,13 @@
+model,lab,country,total_bn,active_bn,source_url
+Kimi K3.1 Pro,Moonshot,China,2800,104,https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+Qwen3.8 2.4T,Alibaba,China,2400,95,https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
+DeepSeek V4 Pro,DeepSeek,China,1600,49,https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
+Ergo,Amazon,US,1100,55,https://huggingface.co/Amazon-FMR/Ergo
+MiMo V2.5 Pro,Xiaomi,China,1020,42,https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro
+Mistral Large 4,Mistral,France,1000,49,https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B
+Inkling,Thinking Machines,US,975,41,https://huggingface.co/thinkingmachines/Inkling
+Muse Spark Open,Meta,US,816,42,https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4
+Hy4,Tencent,China,770,49,https://huggingface.co/tencent/Hy4
+K-EXAONE 2.0,LG,South Korea,750,37,https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B
+GLM-5,Z.ai,China,744,40,https://huggingface.co/zai-org/GLM-5
+Nemotron 3 Ultra,Nvidia,US,550,55,https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16

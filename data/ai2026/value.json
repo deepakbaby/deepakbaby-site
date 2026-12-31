@@ -1,0 +1,301 @@
+{
+ "id": "price-performance",
+ "title": "Similar scores, very different prices: $168 versus $0.35",
+ "subtitle": "Output price per million tokens (log scale) and score on the Epoch Capabilities Index, late December 2026",
+ "note": "List prices for short prompts; DeepSeek’s is its peak rate. Scores near the top are uncertain by up to 5 points. Models also differ in how many tokens they need for a task.",
+ "credit": "Sources: Epoch AI, Epoch Capabilities Index (CC BY); each lab’s price page, checked 29 Dec 2026",
+ "columns": [
+  "model",
+  "lab",
+  "input",
+  "output",
+  "score",
+  "low",
+  "high"
+ ],
+ "sources": {
+  "GPT-5.2 Pro": [
+   "OpenAI price; score from Epoch AI",
+   "https://developers.openai.com/api/docs/models/gpt-5.2-pro"
+  ],
+  "GPT-6.3 Astra": [
+   "OpenAI price; score from Epoch AI",
+   "https://openai.com/index/introducing-gpt-6-3-astra/"
+  ],
+  "GPT-6.2 Sol": [
+   "OpenAI price; score from Epoch AI",
+   "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+  ],
+  "GPT-6.1 Terra": [
+   "OpenAI price; score from Epoch AI",
+   "https://openai.com/index/introducing-gpt-6-1-terra/"
+  ],
+  "GPT-6 Luna": [
+   "OpenAI price; score from Epoch AI",
+   "https://openai.com/index/introducing-gpt-6-sol-and-luna/"
+  ],
+  "Claude Fable 5.2": [
+   "Anthropic price; score from Epoch AI",
+   "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+  ],
+  "Claude Opus 5.6": [
+   "Anthropic price; score from Epoch AI",
+   "https://www.anthropic.com/claude-opus-5-6"
+  ],
+  "Claude Sonnet 5.6": [
+   "Anthropic price; score from Epoch AI",
+   "https://www.anthropic.com/claude-opus-5-6"
+  ],
+  "Claude Haiku 5.5": [
+   "Anthropic price; score from Epoch AI",
+   "https://www.anthropic.com/claude-haiku-5-5"
+  ],
+  "Gemini 4 Carbon": [
+   "Google price; score from Epoch AI",
+   "https://ai.google.dev/gemini-api/docs/pricing"
+  ],
+  "Gemini 4 Neon": [
+   "Google price; score from Epoch AI",
+   "https://ai.google.dev/gemini-api/docs/pricing"
+  ],
+  "Gemini Helium": [
+   "Google price; score from Epoch AI",
+   "https://ai.google.dev/gemini-api/docs/pricing"
+  ],
+  "Muse Wonder": [
+   "Meta price; score from Epoch AI",
+   "https://dev.meta.ai/docs/pricing"
+  ],
+  "Muse Spark 1.3": [
+   "Meta price; score from Epoch AI",
+   "https://dev.meta.ai/docs/pricing"
+  ],
+  "Muse Ember 1.1": [
+   "Meta price; score from Epoch AI",
+   "https://dev.meta.ai/docs/pricing"
+  ],
+  "Grok 4.7": [
+   "xAI price; score from Epoch AI",
+   "https://docs.x.ai/docs/pricing"
+  ],
+  "Kimi K3.1 Pro": [
+   "Moonshot price; score from Epoch AI",
+   "https://platform.moonshot.ai/docs/pricing/chat-k3"
+  ],
+  "DeepSeek V4.1 Flash 1214": [
+   "DeepSeek price; score from Epoch AI",
+   "https://api-docs.deepseek.com/quick_start/pricing"
+  ],
+  "GLM-5.4": [
+   "Z.ai price; score from Epoch AI",
+   "https://docs.z.ai/guides/overview/pricing"
+  ],
+  "Qwen4-Max": [
+   "Alibaba price; score from Epoch AI",
+   "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+  ]
+ },
+ "rows": [
+  {
+   "model": "GPT-5.2 Pro",
+   "lab": "OpenAI",
+   "input": 21,
+   "output": 168,
+   "score": 157.24,
+   "low": 154.93,
+   "high": 159.75,
+   "source": "GPT-5.2 Pro"
+  },
+  {
+   "model": "GPT-6.3 Astra",
+   "lab": "OpenAI",
+   "input": 8,
+   "output": 40,
+   "score": 174.5,
+   "low": 170.65,
+   "high": 178.84,
+   "source": "GPT-6.3 Astra"
+  },
+  {
+   "model": "GPT-6.2 Sol",
+   "lab": "OpenAI",
+   "input": 2,
+   "output": 10,
+   "score": 169.64,
+   "low": 166.48,
+   "high": 173.18,
+   "source": "GPT-6.2 Sol"
+  },
+  {
+   "model": "GPT-6.1 Terra",
+   "lab": "OpenAI",
+   "input": 1,
+   "output": 5,
+   "score": 167.61,
+   "low": 164.76,
+   "high": 170.85,
+   "source": "GPT-6.1 Terra"
+  },
+  {
+   "model": "GPT-6 Luna",
+   "lab": "OpenAI",
+   "input": 0.1,
+   "output": 0.5,
+   "score": 156.89,
+   "low": 155.02,
+   "high": 158.98,
+   "source": "GPT-6 Luna"
+  },
+  {
+   "model": "Claude Fable 5.2",
+   "lab": "Anthropic",
+   "input": 8,
+   "output": 40,
+   "score": 172.61,
+   "low": 169.23,
+   "high": 176.51,
+   "source": "Claude Fable 5.2"
+  },
+  {
+   "model": "Claude Opus 5.6",
+   "lab": "Anthropic",
+   "input": 4,
+   "output": 20,
+   "score": 176.46,
+   "low": 171.72,
+   "high": 181.76,
+   "source": "Claude Opus 5.6"
+  },
+  {
+   "model": "Claude Sonnet 5.6",
+   "lab": "Anthropic",
+   "input": 2,
+   "output": 10,
+   "score": 169.65,
+   "low": 166.25,
+   "high": 173.52,
+   "source": "Claude Sonnet 5.6"
+  },
+  {
+   "model": "Claude Haiku 5.5",
+   "lab": "Anthropic",
+   "input": 0.1,
+   "output": 0.5,
+   "score": 160.03,
+   "low": 157.92,
+   "high": 162.4,
+   "source": "Claude Haiku 5.5"
+  },
+  {
+   "model": "Gemini 4 Carbon",
+   "lab": "Google",
+   "input": 4,
+   "output": 20,
+   "score": 169.82,
+   "low": 166.76,
+   "high": 173.27,
+   "source": "Gemini 4 Carbon"
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "lab": "Google",
+   "input": 3,
+   "output": 15,
+   "score": 171.15,
+   "low": 167.94,
+   "high": 174.73,
+   "source": "Gemini 4 Neon"
+  },
+  {
+   "model": "Gemini Helium",
+   "lab": "Google",
+   "input": 1.5,
+   "output": 7.5,
+   "score": 167.0,
+   "low": 163.98,
+   "high": 170.43,
+   "source": "Gemini Helium"
+  },
+  {
+   "model": "Muse Wonder",
+   "lab": "Meta",
+   "input": 4,
+   "output": 20,
+   "score": 161.68,
+   "low": 159.4,
+   "high": 164.28,
+   "source": "Muse Wonder"
+  },
+  {
+   "model": "Muse Spark 1.3",
+   "lab": "Meta",
+   "input": 1.25,
+   "output": 4.25,
+   "score": 158.18,
+   "low": 156.18,
+   "high": 160.43,
+   "source": "Muse Spark 1.3"
+  },
+  {
+   "model": "Muse Ember 1.1",
+   "lab": "Meta",
+   "input": 0.07,
+   "output": 0.35,
+   "score": 159.89,
+   "low": 157.52,
+   "high": 162.58,
+   "source": "Muse Ember 1.1"
+  },
+  {
+   "model": "Grok 4.7",
+   "lab": "xAI",
+   "input": 2,
+   "output": 6,
+   "score": 156.37,
+   "low": 154.45,
+   "high": 158.48,
+   "source": "Grok 4.7"
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "lab": "Moonshot",
+   "input": 2,
+   "output": 10,
+   "score": 161.21,
+   "low": 159.02,
+   "high": 163.71,
+   "source": "Kimi K3.1 Pro"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1214",
+   "lab": "DeepSeek",
+   "input": 0.3,
+   "output": 1.2,
+   "score": 160.33,
+   "low": 157.49,
+   "high": 163.56,
+   "source": "DeepSeek V4.1 Flash 1214"
+  },
+  {
+   "model": "GLM-5.4",
+   "lab": "Z.ai",
+   "input": 1.4,
+   "output": 4.4,
+   "score": 157.48,
+   "low": 155.31,
+   "high": 159.84,
+   "source": "GLM-5.4"
+  },
+  {
+   "model": "Qwen4-Max",
+   "lab": "Alibaba",
+   "input": 1.5,
+   "output": 4.5,
+   "score": 159.61,
+   "low": 157.44,
+   "high": 162.01,
+   "source": "Qwen4-Max"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

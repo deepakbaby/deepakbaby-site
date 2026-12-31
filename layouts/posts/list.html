@@ -103,7 +103,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                           d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
-                                {{ $post.ReadingTime }} min
+                                {{ partial "helpers/post-reading-time.html" $post }} min
                             </span>
                             <span class="meta-divider like-count-divider" style="display:none">•</span>
                             <span class="meta-item like-count-item" data-path="{{ $post.RelPermalink }}" style="display:none">

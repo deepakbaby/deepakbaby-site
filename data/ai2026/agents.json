@@ -1,0 +1,92 @@
+{
+ "id": "coding-agents",
+ "title": "Two in three respondents had tried Claude Code",
+ "subtitle": "Coding agents and assistants used in the past year, % of 12,255 developers who answered",
+ "note": "Ten most used of 33 tools; people could pick several. Respondents were recruited through Stack Overflow’s own channels, June to August 2026, so they may not represent all developers.",
+ "credit": "Source: Stack Overflow Developer Survey 2026",
+ "columns": [
+  "tool",
+  "maker",
+  "respondents",
+  "percent"
+ ],
+ "sources": {
+  "s": [
+   "Stack Overflow Developer Survey 2026",
+   "https://survey.stackoverflow.co/2026/ai/data"
+  ]
+ },
+ "rows": [
+  {
+   "tool": "Claude Code",
+   "maker": "Anthropic",
+   "respondents": 8030,
+   "percent": 65.5,
+   "source": "s"
+  },
+  {
+   "tool": "GitHub Copilot",
+   "maker": "Microsoft",
+   "respondents": 7196,
+   "percent": 58.7,
+   "source": "s"
+  },
+  {
+   "tool": "OpenAI Codex",
+   "maker": "OpenAI",
+   "respondents": 3620,
+   "percent": 29.5,
+   "source": "s"
+  },
+  {
+   "tool": "Cursor",
+   "maker": "Tool",
+   "respondents": 3127,
+   "percent": 25.5,
+   "source": "s"
+  },
+  {
+   "tool": "Google Antigravity",
+   "maker": "Google",
+   "respondents": 1956,
+   "percent": 16.0,
+   "source": "s"
+  },
+  {
+   "tool": "Gemini Code Assist",
+   "maker": "Google",
+   "respondents": 1789,
+   "percent": 14.6,
+   "source": "s"
+  },
+  {
+   "tool": "Open Code",
+   "maker": "Tool",
+   "respondents": 1662,
+   "percent": 13.6,
+   "source": "s"
+  },
+  {
+   "tool": "JetBrains AI",
+   "maker": "Tool",
+   "respondents": 1569,
+   "percent": 12.8,
+   "source": "s"
+  },
+  {
+   "tool": "Windsurf",
+   "maker": "Tool",
+   "respondents": 796,
+   "percent": 6.5,
+   "source": "s"
+  },
+  {
+   "tool": "Warp",
+   "maker": "Tool",
+   "respondents": 641,
+   "percent": 5.2,
+   "source": "s"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

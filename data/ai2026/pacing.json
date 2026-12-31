@@ -1,0 +1,129 @@
+{
+ "id": "pacing-timeline",
+ "title": "AI labs began to slow some of their own work",
+ "subtitle": "Selected statements and steps on pacing frontier AI in 2026",
+ "heads": [
+  "What people said",
+  "What companies did"
+ ],
+ "keys": [
+  "Said",
+  "Did"
+ ],
+ "note": "Steps are as the companies described them, and dates are when they were announced. The waiting period delays using a new model for AI capability research. The accord covers safety controls and audits, not speed.",
+ "credit": "Sources: OpenAI, Anthropic, Dario Amodei, Pacing the Frontier, The American Presidency Project, UC Berkeley, PYMNTS, RuntimeWire",
+ "columns": [
+  "date",
+  "side",
+  "event"
+ ],
+ "sources": {
+  "s0": [
+   "Anthropic Institute",
+   "https://www.anthropic.com/institute/recursive-self-improvement"
+  ],
+  "s1": [
+   "Pacing the Frontier",
+   "https://www.pacingthefrontier.com/"
+  ],
+  "s2": [
+   "OpenAI, 18 Aug 2026",
+   "https://openai.com/index/pacing-model-development-cyber-capabilities/"
+  ],
+  "s3": [
+   "Dario Amodei",
+   "https://darioamodei.com/post/we-must-pace-the-frontier"
+  ],
+  "s4": [
+   "PYMNTS, 16 Sep 2026",
+   "https://pymnts.com/cpi-posts/nvidias-huang-rejects-ai-slowdown-plan-and-call-for-antitrust-waivers"
+  ],
+  "s5": [
+   "White House accord",
+   "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence"
+  ],
+  "s6": [
+   "UC Berkeley",
+   "https://news.berkeley.edu/2026/10/09/a-global-hardwired-pause-of-frontier-ai-training-is-feasible-says-new-report/"
+  ],
+  "s7": [
+   "OpenAI, 16 Nov 2026",
+   "https://openai.com/index/our-first-phase-of-embedded-assessments/"
+  ],
+  "s8": [
+   "Dario Amodei, part 2",
+   "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+  ],
+  "s9": [
+   "Anthropic, 21 Dec 2026",
+   "https://www.anthropic.com/news/piloting-a-speed-limit"
+  ],
+  "z": [
+   "RuntimeWire, 16 Sep 2026",
+   "https://runtimewire.com/article/mark-zuckerberg-rejects-coordinated-ai-slowdown"
+  ]
+ },
+ "rows": [
+  {
+   "date": "2026-06-04",
+   "side": "call",
+   "event": "Anthropic says having the option to pause would be good",
+   "source": "s0"
+  },
+  {
+   "date": "2026-07-28",
+   "side": "call",
+   "event": "AI lab staff ask the US to help build tools to pace AI",
+   "source": "s1"
+  },
+  {
+   "date": "2026-08-18",
+   "side": "step",
+   "event": "OpenAI says it paused some training for two weeks",
+   "source": "s2"
+  },
+  {
+   "date": "2026-09-12",
+   "side": "call",
+   "event": "Anthropic’s CEO calls for slower capability gains",
+   "source": "s3"
+  },
+  {
+   "date": "2026-09-15",
+   "side": "call",
+   "event": "Nvidia’s and Meta’s CEOs reject a joint slowdown",
+   "source": "s4"
+  },
+  {
+   "date": "2026-09-29",
+   "side": "step",
+   "event": "Six companies sign a White House accord on AI controls",
+   "source": "s5"
+  },
+  {
+   "date": "2026-10-09",
+   "side": "call",
+   "event": "Academics set out a plan for a 10-year training pause",
+   "source": "s6"
+  },
+  {
+   "date": "2026-11-16",
+   "side": "step",
+   "event": "OpenAI signs up four outside safety assessors",
+   "source": "s7"
+  },
+  {
+   "date": "2026-11-30",
+   "side": "step",
+   "event": "Anthropic delays training its next model to January",
+   "source": "s8"
+  },
+  {
+   "date": "2026-12-21",
+   "side": "step",
+   "event": "Anthropic reports on its first 14-day waiting period",
+   "source": "s9"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

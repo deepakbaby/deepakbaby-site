@@ -1,0 +1,112 @@
+lab,model,date,weights,source_url
+Moonshot,Kimi K2.5,2026-01-27,open,https://epoch.ai/eci
+Anthropic,Claude Opus 4.6,2026-02-05,closed,https://epoch.ai/eci
+Z.ai,GLM-5,2026-02-11,open,https://epoch.ai/eci
+MiniMax,MiniMax-M2.5,2026-02-12,open,https://epoch.ai/eci
+Alibaba,Qwen3.5 397B-A17B,2026-02-13,open,https://epoch.ai/eci
+ByteDance,Doubao-Seed-2.0 Pro,2026-02-14,closed,https://epoch.ai/eci
+Anthropic,Claude Sonnet 4.6,2026-02-17,closed,https://epoch.ai/eci
+xAI,Grok 4.20,2026-02-17,closed,https://epoch.ai/eci
+Google,Gemini 3.1 Pro,2026-02-19,closed,https://epoch.ai/eci
+Alibaba,Qwen3.5-35B-A3B,2026-02-24,open,https://epoch.ai/eci
+Alibaba,Qwen3.5-9B,2026-02-24,open,https://epoch.ai/eci
+Google,Gemini 3.1 Flash-Lite,2026-03-03,closed,https://epoch.ai/eci
+OpenAI,GPT-5.4 Pro,2026-03-05,closed,https://epoch.ai/eci
+OpenAI,GPT-5.4,2026-03-05,closed,https://epoch.ai/eci
+OpenAI,GPT-5.4 Mini,2026-03-17,closed,https://epoch.ai/eci
+OpenAI,GPT-5.4 Nano,2026-03-17,closed,https://epoch.ai/eci
+Alibaba,Qwen 3.6 Plus,2026-03-31,closed,https://epoch.ai/eci
+Google,Gemma 4 31B,2026-04-02,open,https://epoch.ai/eci
+Google,Gemma 4 26B A4B,2026-04-02,open,https://epoch.ai/eci
+Z.ai,GLM-5.1,2026-04-07,open,https://epoch.ai/eci
+Meta,Muse Spark,2026-04-08,closed,https://epoch.ai/eci
+Alibaba,Qwen 3.6 35B-A3B,2026-04-14,open,https://epoch.ai/eci
+Anthropic,Claude Opus 4.7,2026-04-16,closed,https://epoch.ai/eci
+xAI,Grok 4.3 Beta,2026-04-17,closed,https://epoch.ai/eci
+Moonshot,Kimi K2.6,2026-04-20,open,https://epoch.ai/eci
+Alibaba,Qwen 3.6 Max (Preview),2026-04-20,closed,https://epoch.ai/eci
+Alibaba,Qwen3.6 27B,2026-04-22,open,https://epoch.ai/eci
+OpenAI,GPT-5.5 Pro,2026-04-23,closed,https://epoch.ai/eci
+OpenAI,GPT-5.5,2026-04-23,closed,https://epoch.ai/eci
+DeepSeek,DeepSeek-V4-Pro,2026-04-24,open,https://epoch.ai/eci
+DeepSeek,DeepSeek-V4-Flash,2026-04-24,open,https://epoch.ai/eci
+Alibaba,Qwen 3.6 Flash,2026-04-27,closed,https://epoch.ai/eci
+ByteDance,Doubao Seed 2.0 Lite (Apr 2026),2026-04-28,closed,https://epoch.ai/eci
+Mistral,Mistral Medium 3.5,2026-04-28,open,https://epoch.ai/eci
+Google,Gemini 3.5 Flash,2026-05-19,closed,https://epoch.ai/eci
+Alibaba,Qwen3.7-Max,2026-05-19,closed,https://epoch.ai/eci
+Anthropic,Claude Opus 4.8,2026-05-28,closed,https://epoch.ai/eci
+MiniMax,MiniMax-M3,2026-06-01,open,https://epoch.ai/eci
+Alibaba,Qwen3.7-Plus,2026-06-02,closed,https://epoch.ai/eci
+Nvidia,Nemotron 3 Ultra,2026-06-04,open,https://epoch.ai/eci
+Anthropic,Claude Fable 5,2026-06-09,closed,https://epoch.ai/eci
+Moonshot,Kimi K2.7 Code,2026-06-12,open,https://epoch.ai/eci
+Z.ai,GLM-5.2,2026-06-16,open,https://epoch.ai/eci
+Anthropic,Claude Sonnet 5,2026-06-30,closed,https://epoch.ai/eci
+xAI,Grok 4.5,2026-07-08,closed,https://epoch.ai/eci
+OpenAI,GPT-5.6 Sol,2026-07-09,closed,https://epoch.ai/eci
+OpenAI,GPT-5.6 Terra,2026-07-09,closed,https://epoch.ai/eci
+OpenAI,GPT-5.6 Luna,2026-07-09,closed,https://epoch.ai/eci
+Meta,Muse Spark 1.1,2026-07-09,closed,https://epoch.ai/eci
+Thinking Machines,Inkling-Small,2026-07-15,open,https://epoch.ai/eci
+Thinking Machines,Inkling,2026-07-15,open,https://epoch.ai/eci
+Moonshot,Kimi K3,2026-07-16,open,https://epoch.ai/eci
+Google,Gemini 3.6 Flash,2026-07-21,closed,https://epoch.ai/eci
+Google,Gemini 3.5 Flash-Lite,2026-07-21,closed,https://epoch.ai/eci
+Anthropic,Claude Opus 5,2026-07-24,closed,https://epoch.ai/eci
+Alibaba,Qwen3.7 Flash,2026-07-27,closed,https://epoch.ai/eci
+DeepSeek,DeepSeek V4 Flash 0731,2026-07-31,open,https://epoch.ai/eci
+Alibaba,Qwen 3.8 Max,2026-08-02,closed,https://epoch.ai/eci
+Meta,Muse Spark 1.2,2026-08-05,closed,https://epoch.ai/eci
+xAI,Grok 4.6,2026-08-12,closed,https://epoch.ai/eci
+Google,Gemini 3.7 Flash,2026-08-13,closed,https://epoch.ai/eci
+DeepSeek,DeepSeek V4 Pro 0813,2026-08-13,open,https://epoch.ai/eci
+Z.ai,GLM-5.3,2026-08-14,open,https://epoch.ai/eci
+Alibaba,Qwen 3.8 27B,2026-08-14,open,https://epoch.ai/eci
+Z.ai,GLM-5.3-Flash,2026-08-20,open,https://epoch.ai/eci
+Anthropic,Claude Fable 5.1,2026-09-01,closed,https://epoch.ai/eci
+Alibaba,Qwen3.8 Max (0902),2026-09-01,closed,https://epoch.ai/eci
+Google,Gemini 3.8 Flash,2026-09-02,closed,https://epoch.ai/eci
+Meta,Muse Spark 1.3,2026-09-02,closed,https://epoch.ai/eci
+OpenAI,GPT-6 Astra,2026-09-03,closed,https://epoch.ai/eci
+DeepSeek,DeepSeek V4.1 Flash,2026-09-09,open,https://epoch.ai/eci
+Xiaomi,MiMo-V2.6 Pro,2026-09-21,open,https://epoch.ai/eci
+xAI,Grok 4.7,2026-09-21,closed,https://epoch.ai/eci
+Anthropic,Claude Opus 5.5,2026-09-22,closed,https://epoch.ai/eci
+OpenAI,GPT-6 Sol,2026-09-22,closed,https://epoch.ai/eci
+OpenAI,GPT-6 Luna,2026-09-22,closed,https://epoch.ai/eci
+Anthropic,Claude Sonnet 5.5,2026-09-28,closed,https://epoch.ai/eci
+OpenAI,GPT-6.1 Sol,2026-09-29,closed,https://epoch.ai/eci
+Reflection,Beam 1.0,2026-10-05,open,https://epoch.ai/eci
+Anthropic,Claude Haiku 5.5,2026-10-07,closed,https://epoch.ai/eci
+Meta,Muse Wonder,2026-10-12,closed,https://epoch.ai/eci
+Google,Gemini 4 Argon,2026-10-13,closed,https://epoch.ai/eci
+Meta,Muse Spark Open,2026-10-15,open,https://epoch.ai/eci
+DeepSeek,DeepSeek V4.1 Flash 1017,2026-10-17,open,https://epoch.ai/eci
+Moonshot,Kimi K3.1 Pro,2026-10-23,open,https://epoch.ai/eci
+OpenAI,GPT-6.1 Terra,2026-10-26,closed,https://epoch.ai/eci
+Mistral,Mistral Large 4,2026-10-29,open,https://epoch.ai/eci
+Tencent,Tencent Hy4,2026-11-04,open,https://epoch.ai/eci
+Thinking Machines,Inkling 2 Small,2026-11-05,open,https://epoch.ai/eci
+Anthropic,Claude Fable 5.2,2026-11-09,closed,https://epoch.ai/eci
+Meta,Muse Ember,2026-11-09,closed,https://epoch.ai/eci
+Google,Gemini 4 Carbon,2026-11-10,closed,https://epoch.ai/eci
+Google,Gemini 4 Hydrogen,2026-11-12,closed,https://epoch.ai/eci
+Alibaba,Qwen4-Max,2026-11-16,closed,https://epoch.ai/eci
+OpenAI,GPT-6.2 Astra,2026-11-17,closed,https://epoch.ai/eci
+OpenAI,GPT-6.2 Sol,2026-11-17,closed,https://epoch.ai/eci
+Google,Gemini 4 Neon,2026-11-18,closed,https://epoch.ai/eci
+Thinking Machines,Inkling 2 Mini,2026-11-20,open,https://epoch.ai/eci
+Z.ai,GLM-5.4,2026-11-23,open,https://epoch.ai/eci
+Amazon,Amazon Ergo,2026-12-01,open,https://epoch.ai/eci
+Alibaba,Qwen4-35B-A3B,2026-12-04,open,https://epoch.ai/eci
+Meta,Muse Ember 1.1,2026-12-08,closed,https://epoch.ai/eci
+OpenAI,GPT-6.3 Astra,2026-12-11,closed,https://epoch.ai/eci
+DeepSeek,DeepSeek V4.1 Flash 1214,2026-12-14,open,https://epoch.ai/eci
+Mistral,Mistral 5 Flash Preview,2026-12-17,open,https://epoch.ai/eci
+Mistral,Mistral 5 Nano Preview,2026-12-17,open,https://epoch.ai/eci
+Google,Gemini Helium,2026-12-18,closed,https://epoch.ai/eci
+Meta,Muse Glimmer 1.5,2026-12-18,open,https://epoch.ai/eci
+OpenAI,GPT-Ada,2026-12-21,closed,https://epoch.ai/eci
+Anthropic,Claude Opus 5.6,2026-12-21,closed,https://epoch.ai/eci
+Anthropic,Claude Sonnet 5.6,2026-12-21,closed,https://epoch.ai/eci

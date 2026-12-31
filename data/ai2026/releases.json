@@ -1,0 +1,799 @@
+{
+ "id": "model-releases",
+ "title": "Epoch tracked twice as many releases in Q3 as in Q1",
+ "subtitle": "2026 models tracked by Epoch AI, by lab and release date",
+ "note": "Counts the 111 models Epoch AI has scored, leaving out quantized and hosted duplicates. Smaller or unscored releases are missing, so treat counts as a guide to pace.",
+ "credit": "Source: Epoch AI, Epoch Capabilities Index (CC BY), accessed 29 Dec 2026; open-weight status checked on Hugging Face",
+ "columns": [
+  "lab",
+  "model",
+  "date",
+  "weights"
+ ],
+ "sources": {
+  "epoch": [
+   "Epoch AI, Epoch Capabilities Index (CC BY)",
+   "https://epoch.ai/eci"
+  ]
+ },
+ "rows": [
+  {
+   "lab": "Moonshot",
+   "model": "Kimi K2.5",
+   "date": "2026-01-27",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Opus 4.6",
+   "date": "2026-02-05",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Z.ai",
+   "model": "GLM-5",
+   "date": "2026-02-11",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "MiniMax",
+   "model": "MiniMax-M2.5",
+   "date": "2026-02-12",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.5 397B-A17B",
+   "date": "2026-02-13",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "ByteDance",
+   "model": "Doubao-Seed-2.0 Pro",
+   "date": "2026-02-14",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Sonnet 4.6",
+   "date": "2026-02-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "xAI",
+   "model": "Grok 4.20",
+   "date": "2026-02-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.1 Pro",
+   "date": "2026-02-19",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.5-35B-A3B",
+   "date": "2026-02-24",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.5-9B",
+   "date": "2026-02-24",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.1 Flash-Lite",
+   "date": "2026-03-03",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.4 Pro",
+   "date": "2026-03-05",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.4",
+   "date": "2026-03-05",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.4 Mini",
+   "date": "2026-03-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.4 Nano",
+   "date": "2026-03-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen 3.6 Plus",
+   "date": "2026-03-31",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemma 4 31B",
+   "date": "2026-04-02",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemma 4 26B A4B",
+   "date": "2026-04-02",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Z.ai",
+   "model": "GLM-5.1",
+   "date": "2026-04-07",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Spark",
+   "date": "2026-04-08",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen 3.6 35B-A3B",
+   "date": "2026-04-14",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Opus 4.7",
+   "date": "2026-04-16",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "xAI",
+   "model": "Grok 4.3 Beta",
+   "date": "2026-04-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Moonshot",
+   "model": "Kimi K2.6",
+   "date": "2026-04-20",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen 3.6 Max (Preview)",
+   "date": "2026-04-20",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.6 27B",
+   "date": "2026-04-22",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.5 Pro",
+   "date": "2026-04-23",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.5",
+   "date": "2026-04-23",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek-V4-Pro",
+   "date": "2026-04-24",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek-V4-Flash",
+   "date": "2026-04-24",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen 3.6 Flash",
+   "date": "2026-04-27",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "ByteDance",
+   "model": "Doubao Seed 2.0 Lite (Apr 2026)",
+   "date": "2026-04-28",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Mistral",
+   "model": "Mistral Medium 3.5",
+   "date": "2026-04-28",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.5 Flash",
+   "date": "2026-05-19",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.7-Max",
+   "date": "2026-05-19",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Opus 4.8",
+   "date": "2026-05-28",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "MiniMax",
+   "model": "MiniMax-M3",
+   "date": "2026-06-01",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.7-Plus",
+   "date": "2026-06-02",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Nvidia",
+   "model": "Nemotron 3 Ultra",
+   "date": "2026-06-04",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Fable 5",
+   "date": "2026-06-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Moonshot",
+   "model": "Kimi K2.7 Code",
+   "date": "2026-06-12",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Z.ai",
+   "model": "GLM-5.2",
+   "date": "2026-06-16",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Sonnet 5",
+   "date": "2026-06-30",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "xAI",
+   "model": "Grok 4.5",
+   "date": "2026-07-08",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.6 Sol",
+   "date": "2026-07-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.6 Terra",
+   "date": "2026-07-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-5.6 Luna",
+   "date": "2026-07-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Spark 1.1",
+   "date": "2026-07-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Thinking Machines",
+   "model": "Inkling-Small",
+   "date": "2026-07-15",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Thinking Machines",
+   "model": "Inkling",
+   "date": "2026-07-15",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Moonshot",
+   "model": "Kimi K3",
+   "date": "2026-07-16",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.6 Flash",
+   "date": "2026-07-21",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.5 Flash-Lite",
+   "date": "2026-07-21",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Opus 5",
+   "date": "2026-07-24",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.7 Flash",
+   "date": "2026-07-27",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4 Flash 0731",
+   "date": "2026-07-31",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen 3.8 Max",
+   "date": "2026-08-02",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Spark 1.2",
+   "date": "2026-08-05",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "xAI",
+   "model": "Grok 4.6",
+   "date": "2026-08-12",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.7 Flash",
+   "date": "2026-08-13",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4 Pro 0813",
+   "date": "2026-08-13",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Z.ai",
+   "model": "GLM-5.3",
+   "date": "2026-08-14",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen 3.8 27B",
+   "date": "2026-08-14",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Z.ai",
+   "model": "GLM-5.3-Flash",
+   "date": "2026-08-20",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Fable 5.1",
+   "date": "2026-09-01",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen3.8 Max (0902)",
+   "date": "2026-09-01",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 3.8 Flash",
+   "date": "2026-09-02",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Spark 1.3",
+   "date": "2026-09-02",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6 Astra",
+   "date": "2026-09-03",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4.1 Flash",
+   "date": "2026-09-09",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Xiaomi",
+   "model": "MiMo-V2.6 Pro",
+   "date": "2026-09-21",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "xAI",
+   "model": "Grok 4.7",
+   "date": "2026-09-21",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Opus 5.5",
+   "date": "2026-09-22",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6 Sol",
+   "date": "2026-09-22",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6 Luna",
+   "date": "2026-09-22",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Sonnet 5.5",
+   "date": "2026-09-28",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6.1 Sol",
+   "date": "2026-09-29",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Reflection",
+   "model": "Beam 1.0",
+   "date": "2026-10-05",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-10-07",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Wonder",
+   "date": "2026-10-12",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 4 Argon",
+   "date": "2026-10-13",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Spark Open",
+   "date": "2026-10-15",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4.1 Flash 1017",
+   "date": "2026-10-17",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Moonshot",
+   "model": "Kimi K3.1 Pro",
+   "date": "2026-10-23",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6.1 Terra",
+   "date": "2026-10-26",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Mistral",
+   "model": "Mistral Large 4",
+   "date": "2026-10-29",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Tencent",
+   "model": "Tencent Hy4",
+   "date": "2026-11-04",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Thinking Machines",
+   "model": "Inkling 2 Small",
+   "date": "2026-11-05",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Fable 5.2",
+   "date": "2026-11-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Ember",
+   "date": "2026-11-09",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 4 Carbon",
+   "date": "2026-11-10",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 4 Hydrogen",
+   "date": "2026-11-12",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen4-Max",
+   "date": "2026-11-16",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6.2 Astra",
+   "date": "2026-11-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6.2 Sol",
+   "date": "2026-11-17",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini 4 Neon",
+   "date": "2026-11-18",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Thinking Machines",
+   "model": "Inkling 2 Mini",
+   "date": "2026-11-20",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Z.ai",
+   "model": "GLM-5.4",
+   "date": "2026-11-23",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Amazon",
+   "model": "Amazon Ergo",
+   "date": "2026-12-01",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Alibaba",
+   "model": "Qwen4-35B-A3B",
+   "date": "2026-12-04",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Ember 1.1",
+   "date": "2026-12-08",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-6.3 Astra",
+   "date": "2026-12-11",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "DeepSeek",
+   "model": "DeepSeek V4.1 Flash 1214",
+   "date": "2026-12-14",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Mistral",
+   "model": "Mistral 5 Flash Preview",
+   "date": "2026-12-17",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Mistral",
+   "model": "Mistral 5 Nano Preview",
+   "date": "2026-12-17",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "Google",
+   "model": "Gemini Helium",
+   "date": "2026-12-18",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Meta",
+   "model": "Muse Glimmer 1.5",
+   "date": "2026-12-18",
+   "weights": "open",
+   "source": "epoch"
+  },
+  {
+   "lab": "OpenAI",
+   "model": "GPT-Ada",
+   "date": "2026-12-21",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Opus 5.6",
+   "date": "2026-12-21",
+   "weights": "closed",
+   "source": "epoch"
+  },
+  {
+   "lab": "Anthropic",
+   "model": "Claude Sonnet 5.6",
+   "date": "2026-12-21",
+   "weights": "closed",
+   "source": "epoch"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

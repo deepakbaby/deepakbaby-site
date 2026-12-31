@@ -1,0 +1,98 @@
+{
+ "id": "maths-claims",
+ "title": "Three proposed Millennium proofs, at different stages of review",
+ "subtitle": "Major mathematics results announced with AI in 2026, and how far each had been verified by 29 December",
+ "note": "A computer check confirms the logic of a proof written in code, not that people understand it. The Navier–Stokes study did not show that the proof is wrong. No Millennium Prize has been awarded for these results.",
+ "credit": "Sources: OpenAI, Anthropic, Lean community, King’s College London, Harvard, Scientific American",
+ "columns": [
+  "date",
+  "lab",
+  "problem",
+  "kind",
+  "status",
+  "evidence"
+ ],
+ "sources": {
+  "s1": [
+   "OpenAI, 20 May 2026",
+   "https://openai.com/index/model-disproves-discrete-geometry-conjecture/"
+  ],
+  "s2": [
+   "Anthropic, Formalizing Fermat’s Last Theorem",
+   "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+  ],
+  "s3": [
+   "King’s College London",
+   "https://www.kcl.ac.uk/news/openais-navier-stokes-proof-called-into-question"
+  ],
+  "s4": [
+   "Lean community, 21 Nov 2026",
+   "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+  ],
+  "s5": [
+   "Harvard, 17 Dec 2026",
+   "https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai"
+  ],
+  "s6": [
+   "Scientific American, 20 Dec 2026",
+   "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/"
+  ]
+ },
+ "rows": [
+  {
+   "date": "2026-05-20",
+   "lab": "OpenAI",
+   "problem": "Erdős unit distance conjecture",
+   "kind": "disproved",
+   "status": "reviewed",
+   "evidence": "Outside mathematicians checked the proof and wrote a companion paper",
+   "source": "s1"
+  },
+  {
+   "date": "2026-09-04",
+   "lab": "Anthropic",
+   "problem": "Fermat’s Last Theorem",
+   "kind": "first full computer check of a known result",
+   "status": "checked",
+   "evidence": "An expert who led earlier work on it said it proves the theorem",
+   "source": "s2"
+  },
+  {
+   "date": "2026-09-08",
+   "lab": "OpenAI",
+   "problem": "Navier–Stokes problem",
+   "kind": "Millennium Prize Problem",
+   "status": "disputed",
+   "evidence": "Outside study: the written and computer-checked proofs do not fully match",
+   "source": "s3"
+  },
+  {
+   "date": "2026-11-20",
+   "lab": "Anthropic",
+   "problem": "Riemann hypothesis",
+   "kind": "Millennium Prize Problem",
+   "status": "checked",
+   "evidence": "Two Lean groups certified it; mathematicians still need to understand it",
+   "source": "s4"
+  },
+  {
+   "date": "2026-11-23",
+   "lab": "Both",
+   "problem": "VP versus VNP",
+   "kind": "open for 47 years",
+   "status": "review",
+   "evidence": "Both labs posted proofs; the problem’s author is “totally positive”",
+   "source": "s5"
+  },
+  {
+   "date": "2026-12-19",
+   "lab": "OpenAI",
+   "problem": "Birch and Swinnerton-Dyer conjecture",
+   "kind": "Millennium Prize Problem",
+   "status": "checked",
+   "evidence": "An MIT mathematician confirmed the computer check; review has just begun",
+   "source": "s6"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

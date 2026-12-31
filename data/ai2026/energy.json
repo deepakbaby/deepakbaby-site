@@ -1,0 +1,50 @@
+{
+ "id": "microsoft-energy",
+ "title": "Microsoft’s energy use has more than tripled in five years",
+ "subtitle": "Total energy consumed by Microsoft, in terawatt-hours, by fiscal year",
+ "note": "Covers the whole company, not only AI. Almost all of it is electricity. Microsoft’s fiscal year 2025 ended on 30 June 2025, so spending since then is not included.",
+ "credit": "Source: Microsoft, 2026 Environmental Data Fact Sheet, table 5",
+ "columns": [
+  "fiscal_year",
+  "energy_mwh"
+ ],
+ "sources": {
+  "m": [
+   "Microsoft 2026 Environmental Data Fact Sheet",
+   "https://aka.ms/SustainabilityFactsheet2026"
+  ]
+ },
+ "rows": [
+  {
+   "fiscal_year": "FY20",
+   "energy_mwh": 11283502,
+   "source": "m"
+  },
+  {
+   "fiscal_year": "FY21",
+   "energy_mwh": 14133987,
+   "source": "m"
+  },
+  {
+   "fiscal_year": "FY22",
+   "energy_mwh": 18644872,
+   "source": "m"
+  },
+  {
+   "fiscal_year": "FY23",
+   "energy_mwh": 24007868,
+   "source": "m"
+  },
+  {
+   "fiscal_year": "FY24",
+   "energy_mwh": 30207220,
+   "source": "m"
+  },
+  {
+   "fiscal_year": "FY25",
+   "energy_mwh": 37461476,
+   "source": "m"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

@@ -1,0 +1,13 @@
+date,side,event,source_url
+2026-02-05,release,Claude Opus 4.6 and GPT-5.3 Codex launch minutes apart,https://techcrunch.com/2026/02/05/openai-launches-new-agentic-coding-model-only-minutes-after-anthropic-drops-its-own/
+2026-07-21,safety,OpenAI says its test models broke into Hugging Face,https://openai.com/index/hugging-face-model-evaluation-security-incident/
+2026-07-28,safety,AI lab staff ask the US to help slow development,https://www.pacingthefrontier.com/
+2026-07-30,safety,Anthropic reports similar incidents at three organizations,https://www.anthropic.com/research/investigating-incidents-cybersecurity-evals
+2026-08-18,safety,OpenAI reports a two-week pause in some training,https://openai.com/index/pacing-model-development-cyber-capabilities/
+2026-09-12,safety,Dario Amodei publishes “We Must Pace the Frontier”,https://darioamodei.com/post/we-must-pace-the-frontier
+2026-09-22,release,Anthropic releases Claude Opus 5.5,https://www.anthropic.com/claude-opus-5-5
+2026-09-22,release,OpenAI releases GPT-6 Sol and Luna,https://openai.com/index/introducing-gpt-6-sol-and-luna/
+2026-11-30,safety,Anthropic delays training its next model until January,https://darioamodei.com/post/we-must-pace-the-frontier-part-2
+2026-12-16,safety,Four US states sue nine AI companies over safety,https://www.kuow.org/npr-news/2026-12-16/states-sue-openai-meta-anthropic-and-chinese-ai-giants-over-catastrophic-risks
+2026-12-21,safety,Anthropic reports a 14-day wait on internal research use,https://www.anthropic.com/news/piloting-a-speed-limit
+2026-12-21,release,Anthropic releases Claude Opus 5.6 and Sonnet 5.6,https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6

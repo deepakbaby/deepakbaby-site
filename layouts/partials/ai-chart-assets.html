@@ -1,0 +1,159 @@
+{{- /* Styles and tooltips for the ai-chart shortcode; loaded by posts/single.html when a page uses it. */ -}}
+<style>
+#post-content :is(h2,h3,.aic)[id]{scroll-margin-top:6rem}
+#post-content hr:has(+ #data-and-methodology) {
+  margin:3rem 0 2rem;
+  border-top:1px solid var(--border-color);
+  opacity:1;
+}
+#post-content #top-stories + ol {
+  /* Cap the grid at three columns and wrap based on article width beside the TOC. */
+  grid-template-columns:repeat(auto-fit,minmax(clamp(30%,14rem,100%),1fr));
+  list-style:none;
+  padding:0;
+  margin:1.25rem 0 2.5rem;
+}
+#top-stories + ol li {display:flex;margin:0}
+#top-stories + ol a {
+  position:relative;
+  width:100%;
+  text-decoration:none;
+}
+#top-stories + ol strong {
+  display:block;
+  padding-right:1.5rem;
+  color:var(--text-primary);
+}
+#top-stories + ol a::after {
+  content:"↓" / "";
+  position:absolute;
+  right:1.05rem;
+  top:1.05rem;
+  font-size:1rem;
+  line-height:1.35;
+  color:var(--text-muted);
+}
+#top-stories + ol a:is(:hover,:focus-visible)::after{color:var(--nl-accent)}
+.aic{--aic-bg:#fff;--aic-panel:#f5f7fa;--aic-ink:#16202c;--aic-muted:#5a6878;--aic-grid:#e3e8ee;--aic-ctx:#93a1b0;--aic-blue:#256a9f;--aic-amber:#c2701c; --aic-red: #d70015;display:flow-root;position:relative;box-sizing:border-box;width:100%;height:auto;margin:2.5rem 0;padding:1.5rem;background:var(--aic-bg);border:1px solid var(--aic-grid);border-radius:12px;color:var(--aic-ink)}
+html[data-theme='dark'] .aic{--aic-bg:#111827;--aic-panel:#1b2536;--aic-ink:#f1f5f9;--aic-muted:#a3b1c2;--aic-grid:#2a3648;--aic-ctx:#73839a;--aic-blue:#4f95d1;--aic-amber:#cf7f2e;--aic-red:#ff6159}
+.aic .aic-title{margin:0 0 .25rem;font-size:1.35rem;font-weight:700;line-height:1.3;color:var(--aic-ink)}
+.aic .aic-sub,.aic .aic-note{margin:0 0 1rem;font-size:.95rem;line-height:1.5;color:var(--aic-muted)}
+.aic .aic-note{margin:1rem 0 .75rem;font-size:.82rem}
+.aic-plot>svg{display:block;width:100%;height:auto;max-width:none;margin:0}
+.aic-plot.is-narrow{display:none}
+.aic-mark{cursor:default}
+.aic-mark:focus-visible{outline:2px solid var(--aic-blue);outline-offset:2px}
+.aic-mark .aic-flow{transition:stroke-opacity .15s}
+.aic-mark:hover .aic-flow,.aic-mark:focus .aic-flow{stroke-opacity:.8}
+.aic-tip{position:absolute;z-index:5;max-width:260px;padding:.5rem .7rem;border-radius:8px;background:var(--aic-ink);color:var(--aic-bg);font-size:.82rem;line-height:1.4;pointer-events:none}
+.aic-tip[hidden]{display:none}
+.aic details{font-size:.85rem}
+.aic summary{cursor:pointer;white-space:nowrap;line-height:2.5rem;color:var(--aic-ink);font-weight:600;list-style:none;border-radius:8px}
+.aic summary::-webkit-details-marker{display:none}
+.aic :is(summary,.aic-scroll,.aic-links a):focus-visible{outline:2px solid var(--aic-blue);outline-offset:-2px}
+.aic-downloads {
+  position:relative;
+  float:right;
+  box-sizing:border-box;
+  max-width:100%;
+  min-height:2.5rem;
+  padding-right:2.5rem;
+}
+.aic-downloads summary {
+  position:absolute;
+  inset:0 0 auto auto;
+  display:grid;
+  place-items:center;
+  width:2.5rem;
+  height:2.5rem;
+  color:var(--aic-muted);
+}
+.aic-downloads[open] summary,.aic-downloads summary:hover {
+  background:var(--aic-panel);
+  color:var(--aic-blue);
+}
+.aic-links{display:flex;flex-wrap:wrap;justify-content:flex-end;padding-right:.25rem}
+.aic .aic-links a {
+  padding:0 .55rem;
+  line-height:2.5rem;
+  white-space:nowrap;
+  font-weight:600;
+  color:var(--aic-blue);
+}
+.aic .aic-links a:hover{text-decoration:underline}
+.aic-sources summary {
+  display:flex;
+  align-items:center;
+  width:fit-content;
+  gap:.5rem;
+}
+.aic-sources summary svg{color:var(--aic-blue)}
+.aic-sources summary:is(:hover,:focus-visible),.aic-sources[open] summary {
+  color:var(--aic-blue);
+}
+.aic-sources[open] .aic-chevron{transform:rotate(180deg)}
+@media (prefers-reduced-motion:no-preference){
+  .aic-downloads[open] .aic-links{animation:aic-reveal .18s ease-out}
+  @keyframes aic-reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+  .aic-sources summary{transition:color .18s}
+  .aic-chevron{transition:transform .18s}
+  .aic-sources[open] .aic-scroll{animation:aic-expand .18s ease-out}
+  @keyframes aic-expand{from{opacity:0;transform:translateY(-4px)}}
+}
+.aic-scroll {
+  clear:both;
+  margin-top:.75rem;
+  max-height:min(55vh,25rem);
+  overflow:auto;
+}
+#post-content .aic-scroll table{width:100%;margin:0;border:0;font-size:.85rem;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+#post-content .aic-scroll tr{background:var(--aic-bg)}
+#post-content .aic-scroll :is(th,td){border:0;padding:.55rem .75rem;text-align:left;vertical-align:top;color:var(--aic-ink)}
+#post-content .aic-scroll th{position:sticky;top:0;background:var(--aic-panel);white-space:nowrap}
+#post-content .aic-scroll tr:not(:last-child) td,#post-content .aic-scroll th{border-bottom:1px solid var(--aic-grid)}
+#post-content .aic-scroll tbody tr:hover{background:var(--aic-panel)}
+#post-content .aic-scroll a{color:var(--aic-blue);text-decoration:underline}
+@media (max-width:700px){.aic{padding:1rem .75rem}.aic .aic-title{font-size:1.15rem}.aic-plot.is-wide{display:none}.aic-plot.is-narrow{display:block}.aic details{font-size:.8rem}}
+@media (max-width:480px){
+  #post-content .aic{width:calc(100% + 3rem);margin-inline:-1.5rem}
+  .aic .aic-links a{padding:0 .4rem}
+  .aic-downloads[open] + details{clear:both}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('click', function (event) {
+    document.querySelectorAll('.aic-downloads[open]').forEach(function (downloads) {
+      if (!downloads.contains(event.target)) downloads.open = false;
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var downloads = event.target.closest('.aic-downloads[open]');
+    if (downloads) {
+      downloads.open = false;
+      downloads.querySelector('summary').focus();
+    }
+  });
+  document.querySelectorAll('.aic').forEach(function (fig) {
+    var tip = fig.querySelector('.aic-tip');
+    function show(mark, x, y) {
+      var box = fig.getBoundingClientRect();
+      tip.textContent = mark.dataset.tip;
+      tip.hidden = false;
+      tip.style.left = Math.max(8, Math.min(x - box.left + 14, box.width - tip.offsetWidth - 8)) + 'px';
+      tip.style.top = Math.max(8, y - box.top - tip.offsetHeight - 14) + 'px';
+    }
+    fig.addEventListener('pointermove', function (e) {
+      var mark = e.target.closest('.aic-mark');
+      if (mark) show(mark, e.clientX, e.clientY); else tip.hidden = true;
+    });
+    fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') tip.hidden = true; });
+    fig.addEventListener('focusin', function (e) {
+      var mark = e.target.closest('.aic-mark');
+      if (mark) { var r = mark.getBoundingClientRect(); show(mark, r.left + r.width / 2, r.top + r.height / 2); }
+    });
+    fig.addEventListener('focusout', function () { tip.hidden = true; });
+  });
+});
+</script>

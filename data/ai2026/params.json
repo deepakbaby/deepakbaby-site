@@ -1,0 +1,163 @@
+{
+ "id": "active-parameters",
+ "title": "The biggest open models run just 3% to 10% of their parameters",
+ "subtitle": "Total and active parameters of large open-weight models released in 2026 (billions; circle area is to scale)",
+ "note": "All are mixture-of-experts models, which run only some parameters for each token. One model per lab. Mistral counts 52B active with embedding and output layers. Meta’s figures come from the model’s name.",
+ "credit": "Source: model cards on Hugging Face, checked 29 Dec 2026",
+ "columns": [
+  "model",
+  "lab",
+  "country",
+  "total_bn",
+  "active_bn"
+ ],
+ "sources": {
+  "Kimi K3.1 Pro": [
+   "Hugging Face: moonshotai/Kimi-K3.1-Pro",
+   "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+  ],
+  "Qwen3.8 2.4T": [
+   "Hugging Face: Qwen/Qwen3.8-2.4T-A95B",
+   "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+  ],
+  "DeepSeek V4 Pro": [
+   "Hugging Face: deepseek-ai/DeepSeek-V4-Pro",
+   "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+  ],
+  "Ergo": [
+   "Hugging Face: Amazon-FMR/Ergo",
+   "https://huggingface.co/Amazon-FMR/Ergo"
+  ],
+  "MiMo V2.5 Pro": [
+   "Hugging Face: XiaomiMiMo/MiMo-V2.5-Pro",
+   "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro"
+  ],
+  "Mistral Large 4": [
+   "Hugging Face: mistralai/Mistral-Large-4-1T-A52B",
+   "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+  ],
+  "Inkling": [
+   "Hugging Face: thinkingmachines/Inkling",
+   "https://huggingface.co/thinkingmachines/Inkling"
+  ],
+  "Muse Spark Open": [
+   "Hugging Face: meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+   "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4"
+  ],
+  "Hy4": [
+   "Hugging Face: tencent/Hy4",
+   "https://huggingface.co/tencent/Hy4"
+  ],
+  "K-EXAONE 2.0": [
+   "Hugging Face: LGAI-EXAONE/K-EXAONE-2.0-750B-A37B",
+   "https://huggingface.co/LGAI-EXAONE/K-EXAONE-2.0-750B-A37B"
+  ],
+  "GLM-5": [
+   "Hugging Face: zai-org/GLM-5",
+   "https://huggingface.co/zai-org/GLM-5"
+  ],
+  "Nemotron 3 Ultra": [
+   "Hugging Face: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16"
+  ]
+ },
+ "rows": [
+  {
+   "model": "Kimi K3.1 Pro",
+   "lab": "Moonshot",
+   "country": "China",
+   "total_bn": 2800,
+   "active_bn": 104,
+   "source": "Kimi K3.1 Pro"
+  },
+  {
+   "model": "Qwen3.8 2.4T",
+   "lab": "Alibaba",
+   "country": "China",
+   "total_bn": 2400,
+   "active_bn": 95,
+   "source": "Qwen3.8 2.4T"
+  },
+  {
+   "model": "DeepSeek V4 Pro",
+   "lab": "DeepSeek",
+   "country": "China",
+   "total_bn": 1600,
+   "active_bn": 49,
+   "source": "DeepSeek V4 Pro"
+  },
+  {
+   "model": "Ergo",
+   "lab": "Amazon",
+   "country": "US",
+   "total_bn": 1100,
+   "active_bn": 55,
+   "source": "Ergo"
+  },
+  {
+   "model": "MiMo V2.5 Pro",
+   "lab": "Xiaomi",
+   "country": "China",
+   "total_bn": 1020,
+   "active_bn": 42,
+   "source": "MiMo V2.5 Pro"
+  },
+  {
+   "model": "Mistral Large 4",
+   "lab": "Mistral",
+   "country": "France",
+   "total_bn": 1000,
+   "active_bn": 49,
+   "source": "Mistral Large 4"
+  },
+  {
+   "model": "Inkling",
+   "lab": "Thinking Machines",
+   "country": "US",
+   "total_bn": 975,
+   "active_bn": 41,
+   "source": "Inkling"
+  },
+  {
+   "model": "Muse Spark Open",
+   "lab": "Meta",
+   "country": "US",
+   "total_bn": 816,
+   "active_bn": 42,
+   "source": "Muse Spark Open"
+  },
+  {
+   "model": "Hy4",
+   "lab": "Tencent",
+   "country": "China",
+   "total_bn": 770,
+   "active_bn": 49,
+   "source": "Hy4"
+  },
+  {
+   "model": "K-EXAONE 2.0",
+   "lab": "LG",
+   "country": "South Korea",
+   "total_bn": 750,
+   "active_bn": 37,
+   "source": "K-EXAONE 2.0"
+  },
+  {
+   "model": "GLM-5",
+   "lab": "Z.ai",
+   "country": "China",
+   "total_bn": 744,
+   "active_bn": 40,
+   "source": "GLM-5"
+  },
+  {
+   "model": "Nemotron 3 Ultra",
+   "lab": "Nvidia",
+   "country": "US",
+   "total_bn": 550,
+   "active_bn": 55,
+   "source": "Nemotron 3 Ultra"
+  }
+ ],
+ "as_of": "2026-12-29"
+}

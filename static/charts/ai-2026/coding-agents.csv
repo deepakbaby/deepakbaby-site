@@ -1,0 +1,11 @@
+tool,maker,respondents,percent,source_url
+Claude Code,Anthropic,8030,65.5,https://survey.stackoverflow.co/2026/ai/data
+GitHub Copilot,Microsoft,7196,58.7,https://survey.stackoverflow.co/2026/ai/data
+OpenAI Codex,OpenAI,3620,29.5,https://survey.stackoverflow.co/2026/ai/data
+Cursor,Tool,3127,25.5,https://survey.stackoverflow.co/2026/ai/data
+Google Antigravity,Google,1956,16,https://survey.stackoverflow.co/2026/ai/data
+Gemini Code Assist,Google,1789,14.6,https://survey.stackoverflow.co/2026/ai/data
+Open Code,Tool,1662,13.6,https://survey.stackoverflow.co/2026/ai/data
+JetBrains AI,Tool,1569,12.8,https://survey.stackoverflow.co/2026/ai/data
+Windsurf,Tool,796,6.5,https://survey.stackoverflow.co/2026/ai/data
+Warp,Tool,641,5.2,https://survey.stackoverflow.co/2026/ai/data

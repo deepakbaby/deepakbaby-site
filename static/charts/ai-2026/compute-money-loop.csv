@@ -1,0 +1,22 @@
+lab,supplier,kind,usd_bn,label,detail,source_url
+OpenAI,Microsoft,compute,250,$250B,Additional Azure services contracted in October 2025,https://openai.com/index/next-chapter-of-microsoft-openai-partnership/
+OpenAI,Amazon,compute,138,$138B,$38B agreement expanded by $100B over 8 years; includes about 2 GW of Trainium,https://openai.com/index/amazon-partnership/
+OpenAI,Amazon,investment,50,up to $50B,$15B up front; $35B only when conditions are met,https://openai.com/index/amazon-partnership/
+OpenAI,Nvidia,investment,30,$30B,Share of the $122B round closed in March 2026,https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round
+OpenAI,Broadcom,compute,,10 GW,Custom accelerators designed by OpenAI; no dollar value disclosed,https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/
+OpenAI,AMD,compute,,6 GW,AMD GPUs; AMD also issued OpenAI a warrant for up to 160M AMD shares,https://openai.com/index/openai-amd-strategic-partnership/
+OpenAI,Oracle,compute,,4.5 GW,Stargate data center capacity; no dollar value in the announcement,https://openai.com/index/stargate-advances-with-partnership-with-oracle/
+Anthropic,Broadcom,compute,161.2,$161B,"Five-year leases of TPU-based equipment, excluding interest",https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Google,compute,121.3,$121B,"Minimum cloud spend, April 2026 to July 2033",https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,SpaceX AI,compute,120.5,up to $121B,Up to $120.5B into 2029; either side can cancel on 90 days’ notice after early 2027,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Amazon,compute,110,$110B,"Minimum spend, May 2026 to April 2036",https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Microsoft,compute,47.2,$47B,"Minimum of $47.2B and up to $49.2B, November 2026 to June 2033",https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Nscale,compute,44.6,up to $45B,Up to $44.6B into 2033; depends on Nscale’s financing,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Lambda,compute,41.3,$41B,$34.9B of this could be terminated by either party as of the filing,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,AMD,compute,,over $20B est.,Company estimate if the full first tranche is bought; no fixed commitment,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Google,investment,30,$30B,"$10B Series G-2, $10B Series H and $10B in the IPO private placement",https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Amazon,investment,10,$10B,$5B Series G-2 and $5B Series H; up to $15B more is conditional,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Nvidia,investment,10,$10B,IPO private placement only,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,AMD,investment,2.5,$2.5B,IPO private placement,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Broadcom,investment,1,$1B,IPO private placement,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf
+Anthropic,Microsoft,investment,1,$1B,IPO private placement only,https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf

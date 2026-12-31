@@ -1,0 +1,43 @@
+{
+  "id": "compute-money-loop",
+  "title": "Many of AI’s biggest suppliers are also its investors",
+  "subtitle": "Compute contracts signed by OpenAI and Anthropic, and 2026 investments by the same suppliers (US$ billions)",
+  "note": "OpenAI figures are announced deals, some from 2025; Anthropic’s are committed spend in its 10 Nov 2026 IPO filing. Bases differ, so compare within a lab, not across. Deals in GW or marked “est.” have no fixed dollar value.",
+  "credit": "Sources: Anthropic S-1/A; OpenAI, Amazon and Bloomberg announcements, checked 29 Dec 2026",
+  "as_of": "2026-12-29",
+  "columns": ["lab", "supplier", "kind", "usd_bn", "label", "detail"],
+  "sources": {
+    "s1": ["Anthropic S-1/A, 10 November 2026 (contractual obligations, pp. 191–193 of the PDF)", "https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf"],
+    "s1inv": ["Anthropic S-1/A, 10 November 2026 (financing notes, pp. 32, 403–405 and 426 of the PDF)", "https://www.fidelity.com/bin-public/600_Fidelity_Institutional/fidelityinstitutional/Application/AP154833/documents/clients/ANTLLV/ANTLLVred.pdf"],
+    "ipo": ["Anthropic: IPO closing", "https://www.anthropic.com/news/ipo-close"],
+    "oms": ["OpenAI: next chapter of the Microsoft partnership, October 2025", "https://openai.com/index/next-chapter-of-microsoft-openai-partnership/"],
+    "oamzn": ["OpenAI: Amazon partnership, February 2026", "https://openai.com/index/amazon-partnership/"],
+    "oorcl": ["OpenAI: Stargate and Oracle, July 2025", "https://openai.com/index/stargate-advances-with-partnership-with-oracle/"],
+    "oamd": ["OpenAI: AMD partnership, October 2025", "https://openai.com/index/openai-amd-strategic-partnership/"],
+    "oavgo": ["OpenAI: Broadcom collaboration, October 2025", "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/"],
+    "onv": ["Bloomberg: OpenAI completes $122 billion round", "https://www.bloomberg.com/news/articles/2026-03-31/openai-valued-at-852-billion-after-completing-122-billion-round"]
+  },
+  "rows": [
+    {"lab":"OpenAI","supplier":"Microsoft","kind":"compute","usd_bn":250,"label":"$250B","detail":"Additional Azure services contracted in October 2025","source":"oms"},
+    {"lab":"OpenAI","supplier":"Amazon","kind":"compute","usd_bn":138,"label":"$138B","detail":"$38B agreement expanded by $100B over 8 years; includes about 2 GW of Trainium","source":"oamzn"},
+    {"lab":"OpenAI","supplier":"Amazon","kind":"investment","usd_bn":50,"label":"up to $50B","detail":"$15B up front; $35B only when conditions are met","source":"oamzn"},
+    {"lab":"OpenAI","supplier":"Nvidia","kind":"investment","usd_bn":30,"label":"$30B","detail":"Share of the $122B round closed in March 2026","source":"onv"},
+    {"lab":"OpenAI","supplier":"Broadcom","kind":"compute","usd_bn":null,"label":"10 GW","detail":"Custom accelerators designed by OpenAI; no dollar value disclosed","source":"oavgo"},
+    {"lab":"OpenAI","supplier":"AMD","kind":"compute","usd_bn":null,"label":"6 GW","detail":"AMD GPUs; AMD also issued OpenAI a warrant for up to 160M AMD shares","source":"oamd"},
+    {"lab":"OpenAI","supplier":"Oracle","kind":"compute","usd_bn":null,"label":"4.5 GW","detail":"Stargate data center capacity; no dollar value in the announcement","source":"oorcl"},
+    {"lab":"Anthropic","supplier":"Broadcom","kind":"compute","usd_bn":161.2,"label":"$161B","detail":"Five-year leases of TPU-based equipment, excluding interest","source":"s1"},
+    {"lab":"Anthropic","supplier":"Google","kind":"compute","usd_bn":121.3,"label":"$121B","detail":"Minimum cloud spend, April 2026 to July 2033","source":"s1"},
+    {"lab":"Anthropic","supplier":"SpaceX AI","kind":"compute","usd_bn":120.5,"label":"up to $121B","detail":"Up to $120.5B into 2029; either side can cancel on 90 days’ notice after early 2027","source":"s1"},
+    {"lab":"Anthropic","supplier":"Amazon","kind":"compute","usd_bn":110,"label":"$110B","detail":"Minimum spend, May 2026 to April 2036","source":"s1"},
+    {"lab":"Anthropic","supplier":"Microsoft","kind":"compute","usd_bn":47.2,"label":"$47B","detail":"Minimum of $47.2B and up to $49.2B, November 2026 to June 2033","source":"s1"},
+    {"lab":"Anthropic","supplier":"Nscale","kind":"compute","usd_bn":44.6,"label":"up to $45B","detail":"Up to $44.6B into 2033; depends on Nscale’s financing","source":"s1"},
+    {"lab":"Anthropic","supplier":"Lambda","kind":"compute","usd_bn":41.3,"label":"$41B","detail":"$34.9B of this could be terminated by either party as of the filing","source":"s1"},
+    {"lab":"Anthropic","supplier":"AMD","kind":"compute","usd_bn":null,"label":"over $20B est.","detail":"Company estimate if the full first tranche is bought; no fixed commitment","source":"s1"},
+    {"lab":"Anthropic","supplier":"Google","kind":"investment","usd_bn":30,"label":"$30B","detail":"$10B Series G-2, $10B Series H and $10B in the IPO private placement","source":"s1inv"},
+    {"lab":"Anthropic","supplier":"Amazon","kind":"investment","usd_bn":10,"label":"$10B","detail":"$5B Series G-2 and $5B Series H; up to $15B more is conditional","source":"s1inv"},
+    {"lab":"Anthropic","supplier":"Nvidia","kind":"investment","usd_bn":10,"label":"$10B","detail":"IPO private placement only","source":"s1inv"},
+    {"lab":"Anthropic","supplier":"AMD","kind":"investment","usd_bn":2.5,"label":"$2.5B","detail":"IPO private placement","source":"s1inv"},
+    {"lab":"Anthropic","supplier":"Broadcom","kind":"investment","usd_bn":1,"label":"$1B","detail":"IPO private placement","source":"s1inv"},
+    {"lab":"Anthropic","supplier":"Microsoft","kind":"investment","usd_bn":1,"label":"$1B","detail":"IPO private placement only","source":"s1inv"}
+  ]
+}
