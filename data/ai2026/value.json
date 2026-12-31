@@ -1,6 +1,6 @@
 {
  "id": "price-performance",
- "title": "January’s top score now costs over 99% less",
+ "title": "Similar scores, very different prices: $168 versus $0.35",
  "subtitle": "Output price per million tokens (log scale) and score on the Epoch Capabilities Index, late December 2026",
  "note": "List prices for short prompts; DeepSeek’s is its peak rate. Scores near the top are uncertain by up to 5 points. Models also differ in how many tokens they need for a task.",
  "credit": "Sources: Epoch AI, Epoch Capabilities Index (CC BY); each lab’s price page, checked 29 Dec 2026",

@@ -1,0 +1,497 @@
+{
+  "id": "ai-weekly-topics",
+  "title": "What I shared in AI Weekly in 2026",
+  "subtitle": "Share of 439 newsletter items by topic and publication month, March to December 2026",
+  "note": "Each item counts once in its original section. Research includes both Papers and Resources. August had only one edition. The mix reflects my reading choices, not overall industry activity.",
+  "credit": "Source: Deepak Baby, AI Weekly, 34 published editions, 14 March to 26 December 2026",
+  "as_of": "2026-12-26",
+  "columns": [
+    "date",
+    "models",
+    "products",
+    "research",
+    "business",
+    "policy",
+    "stories"
+  ],
+  "sources": {
+    "2026-03-14": [
+      "AI Weekly, 2026-03-14",
+      "https://deepakbaby.in/newsletter/2026-03-14/"
+    ],
+    "2026-03-21": [
+      "AI Weekly, 2026-03-21",
+      "https://deepakbaby.in/newsletter/2026-03-21/"
+    ],
+    "2026-03-28": [
+      "AI Weekly, 2026-03-28",
+      "https://deepakbaby.in/newsletter/2026-03-28/"
+    ],
+    "2026-04-04": [
+      "AI Weekly, 2026-04-04",
+      "https://deepakbaby.in/newsletter/2026-04-04/"
+    ],
+    "2026-04-11": [
+      "AI Weekly, 2026-04-11",
+      "https://deepakbaby.in/newsletter/2026-04-11/"
+    ],
+    "2026-04-18": [
+      "AI Weekly, 2026-04-18",
+      "https://deepakbaby.in/newsletter/2026-04-18/"
+    ],
+    "2026-04-25": [
+      "AI Weekly, 2026-04-25",
+      "https://deepakbaby.in/newsletter/2026-04-25/"
+    ],
+    "2026-05-02": [
+      "AI Weekly, 2026-05-02",
+      "https://deepakbaby.in/newsletter/2026-05-02/"
+    ],
+    "2026-05-10": [
+      "AI Weekly, 2026-05-09",
+      "https://deepakbaby.in/newsletter/2026-05-10/"
+    ],
+    "2026-05-17": [
+      "AI Weekly, 2026-05-17",
+      "https://deepakbaby.in/newsletter/2026-05-17/"
+    ],
+    "2026-05-24": [
+      "AI Weekly, 2026-05-24",
+      "https://deepakbaby.in/newsletter/2026-05-24/"
+    ],
+    "2026-05-31": [
+      "AI Weekly, 2026-05-30",
+      "https://deepakbaby.in/newsletter/2026-05-31/"
+    ],
+    "2026-06-07": [
+      "AI Weekly, 2026-06-06",
+      "https://deepakbaby.in/newsletter/2026-06-07/"
+    ],
+    "2026-06-14": [
+      "AI Weekly, 2026-06-13",
+      "https://deepakbaby.in/newsletter/2026-06-14/"
+    ],
+    "2026-07-12": [
+      "AI Weekly, 2026-07-12",
+      "https://deepakbaby.in/newsletter/2026-07-12/"
+    ],
+    "2026-07-19": [
+      "AI Weekly, 2026-07-18",
+      "https://deepakbaby.in/newsletter/2026-07-19/"
+    ],
+    "2026-07-26": [
+      "AI Weekly, 2026-07-26",
+      "https://deepakbaby.in/newsletter/2026-07-26/"
+    ],
+    "2026-08-26": [
+      "AI Weekly, 2026-08-26",
+      "https://deepakbaby.in/newsletter/2026-08-26/"
+    ],
+    "2026-09-06": [
+      "AI Weekly, 2026-09-05",
+      "https://deepakbaby.in/newsletter/2026-09-06/"
+    ],
+    "2026-09-13": [
+      "AI Weekly, 2026-09-13",
+      "https://deepakbaby.in/newsletter/2026-09-13/"
+    ],
+    "2026-09-20": [
+      "AI Weekly, 2026-09-19",
+      "https://deepakbaby.in/newsletter/2026-09-20/"
+    ],
+    "2026-09-27": [
+      "AI Weekly, 2026-09-27",
+      "https://deepakbaby.in/newsletter/2026-09-27/"
+    ],
+    "2026-10-04": [
+      "AI Weekly, 2026-10-04",
+      "https://deepakbaby.in/newsletter/2026-10-04/"
+    ],
+    "2026-10-11": [
+      "AI Weekly, 2026-10-11",
+      "https://deepakbaby.in/newsletter/2026-10-11/"
+    ],
+    "2026-10-18": [
+      "AI Weekly, 2026-10-18",
+      "https://deepakbaby.in/newsletter/2026-10-18/"
+    ],
+    "2026-10-25": [
+      "AI Weekly, 2026-10-24",
+      "https://deepakbaby.in/newsletter/2026-10-25/"
+    ],
+    "2026-11-01": [
+      "AI Weekly, 2026-10-31",
+      "https://deepakbaby.in/newsletter/2026-11-01/"
+    ],
+    "2026-11-07": [
+      "AI Weekly, 2026-11-07",
+      "https://deepakbaby.in/newsletter/2026-11-07/"
+    ],
+    "2026-11-14": [
+      "AI Weekly, 2026-11-14",
+      "https://deepakbaby.in/newsletter/2026-11-14/"
+    ],
+    "2026-11-28": [
+      "AI Weekly, 2026-11-28",
+      "https://deepakbaby.in/newsletter/2026-11-28/"
+    ],
+    "2026-12-05": [
+      "AI Weekly, 2026-12-05",
+      "https://deepakbaby.in/newsletter/2026-12-05/"
+    ],
+    "2026-12-12": [
+      "AI Weekly, 2026-12-12",
+      "https://deepakbaby.in/newsletter/2026-12-12/"
+    ],
+    "2026-12-19": [
+      "AI Weekly, 2026-12-19",
+      "https://deepakbaby.in/newsletter/2026-12-19/"
+    ],
+    "2026-12-26": [
+      "AI Weekly, 2026-12-26",
+      "https://deepakbaby.in/newsletter/2026-12-26/"
+    ]
+  },
+  "rows": [
+    {
+      "date": "2026-03-14",
+      "models": 3,
+      "products": 2,
+      "research": 2,
+      "business": 5,
+      "policy": 4,
+      "stories": 16,
+      "source": "2026-03-14"
+    },
+    {
+      "date": "2026-03-21",
+      "models": 2,
+      "products": 5,
+      "research": 4,
+      "business": 3,
+      "policy": 3,
+      "stories": 17,
+      "source": "2026-03-21"
+    },
+    {
+      "date": "2026-03-28",
+      "models": 4,
+      "products": 3,
+      "research": 4,
+      "business": 1,
+      "policy": 2,
+      "stories": 14,
+      "source": "2026-03-28"
+    },
+    {
+      "date": "2026-04-04",
+      "models": 4,
+      "products": 2,
+      "research": 3,
+      "business": 3,
+      "policy": 2,
+      "stories": 14,
+      "source": "2026-04-04"
+    },
+    {
+      "date": "2026-04-11",
+      "models": 4,
+      "products": 3,
+      "research": 2,
+      "business": 3,
+      "policy": 3,
+      "stories": 15,
+      "source": "2026-04-11"
+    },
+    {
+      "date": "2026-04-18",
+      "models": 5,
+      "products": 2,
+      "research": 4,
+      "business": 0,
+      "policy": 3,
+      "stories": 14,
+      "source": "2026-04-18"
+    },
+    {
+      "date": "2026-04-25",
+      "models": 4,
+      "products": 3,
+      "research": 2,
+      "business": 4,
+      "policy": 2,
+      "stories": 15,
+      "source": "2026-04-25"
+    },
+    {
+      "date": "2026-05-02",
+      "models": 2,
+      "products": 5,
+      "research": 2,
+      "business": 3,
+      "policy": 3,
+      "stories": 15,
+      "source": "2026-05-02"
+    },
+    {
+      "date": "2026-05-09",
+      "models": 2,
+      "products": 2,
+      "research": 4,
+      "business": 3,
+      "policy": 3,
+      "stories": 14,
+      "source": "2026-05-10"
+    },
+    {
+      "date": "2026-05-17",
+      "models": 3,
+      "products": 5,
+      "research": 3,
+      "business": 1,
+      "policy": 3,
+      "stories": 15,
+      "source": "2026-05-17"
+    },
+    {
+      "date": "2026-05-24",
+      "models": 3,
+      "products": 2,
+      "research": 1,
+      "business": 3,
+      "policy": 2,
+      "stories": 11,
+      "source": "2026-05-24"
+    },
+    {
+      "date": "2026-05-30",
+      "models": 3,
+      "products": 2,
+      "research": 3,
+      "business": 5,
+      "policy": 2,
+      "stories": 15,
+      "source": "2026-05-31"
+    },
+    {
+      "date": "2026-06-06",
+      "models": 4,
+      "products": 4,
+      "research": 2,
+      "business": 3,
+      "policy": 2,
+      "stories": 15,
+      "source": "2026-06-07"
+    },
+    {
+      "date": "2026-06-13",
+      "models": 3,
+      "products": 2,
+      "research": 1,
+      "business": 3,
+      "policy": 3,
+      "stories": 12,
+      "source": "2026-06-14"
+    },
+    {
+      "date": "2026-07-12",
+      "models": 5,
+      "products": 3,
+      "research": 3,
+      "business": 2,
+      "policy": 2,
+      "stories": 15,
+      "source": "2026-07-12"
+    },
+    {
+      "date": "2026-07-18",
+      "models": 2,
+      "products": 1,
+      "research": 2,
+      "business": 3,
+      "policy": 3,
+      "stories": 11,
+      "source": "2026-07-19"
+    },
+    {
+      "date": "2026-07-26",
+      "models": 1,
+      "products": 2,
+      "research": 1,
+      "business": 4,
+      "policy": 2,
+      "stories": 10,
+      "source": "2026-07-26"
+    },
+    {
+      "date": "2026-08-26",
+      "models": 4,
+      "products": 1,
+      "research": 1,
+      "business": 3,
+      "policy": 3,
+      "stories": 12,
+      "source": "2026-08-26"
+    },
+    {
+      "date": "2026-09-05",
+      "models": 3,
+      "products": 3,
+      "research": 2,
+      "business": 5,
+      "policy": 2,
+      "stories": 15,
+      "source": "2026-09-06"
+    },
+    {
+      "date": "2026-09-13",
+      "models": 1,
+      "products": 4,
+      "research": 4,
+      "business": 1,
+      "policy": 2,
+      "stories": 12,
+      "source": "2026-09-13"
+    },
+    {
+      "date": "2026-09-19",
+      "models": 2,
+      "products": 2,
+      "research": 2,
+      "business": 1,
+      "policy": 2,
+      "stories": 9,
+      "source": "2026-09-20"
+    },
+    {
+      "date": "2026-09-27",
+      "models": 2,
+      "products": 3,
+      "research": 2,
+      "business": 3,
+      "policy": 2,
+      "stories": 12,
+      "source": "2026-09-27"
+    },
+    {
+      "date": "2026-10-04",
+      "models": 1,
+      "products": 2,
+      "research": 3,
+      "business": 2,
+      "policy": 4,
+      "stories": 12,
+      "source": "2026-10-04"
+    },
+    {
+      "date": "2026-10-11",
+      "models": 3,
+      "products": 2,
+      "research": 2,
+      "business": 1,
+      "policy": 3,
+      "stories": 11,
+      "source": "2026-10-11"
+    },
+    {
+      "date": "2026-10-18",
+      "models": 2,
+      "products": 2,
+      "research": 3,
+      "business": 2,
+      "policy": 3,
+      "stories": 12,
+      "source": "2026-10-18"
+    },
+    {
+      "date": "2026-10-24",
+      "models": 2,
+      "products": 2,
+      "research": 2,
+      "business": 2,
+      "policy": 2,
+      "stories": 10,
+      "source": "2026-10-25"
+    },
+    {
+      "date": "2026-10-31",
+      "models": 2,
+      "products": 0,
+      "research": 1,
+      "business": 3,
+      "policy": 3,
+      "stories": 9,
+      "source": "2026-11-01"
+    },
+    {
+      "date": "2026-11-07",
+      "models": 2,
+      "products": 2,
+      "research": 4,
+      "business": 3,
+      "policy": 1,
+      "stories": 12,
+      "source": "2026-11-07"
+    },
+    {
+      "date": "2026-11-14",
+      "models": 3,
+      "products": 2,
+      "research": 4,
+      "business": 2,
+      "policy": 3,
+      "stories": 14,
+      "source": "2026-11-14"
+    },
+    {
+      "date": "2026-11-28",
+      "models": 3,
+      "products": 1,
+      "research": 6,
+      "business": 2,
+      "policy": 2,
+      "stories": 14,
+      "source": "2026-11-28"
+    },
+    {
+      "date": "2026-12-05",
+      "models": 3,
+      "products": 1,
+      "research": 1,
+      "business": 3,
+      "policy": 3,
+      "stories": 11,
+      "source": "2026-12-05"
+    },
+    {
+      "date": "2026-12-12",
+      "models": 2,
+      "products": 2,
+      "research": 6,
+      "business": 1,
+      "policy": 3,
+      "stories": 14,
+      "source": "2026-12-12"
+    },
+    {
+      "date": "2026-12-19",
+      "models": 3,
+      "products": 3,
+      "research": 2,
+      "business": 1,
+      "policy": 3,
+      "stories": 12,
+      "source": "2026-12-19"
+    },
+    {
+      "date": "2026-12-26",
+      "models": 3,
+      "products": 0,
+      "research": 3,
+      "business": 1,
+      "policy": 3,
+      "stories": 10,
+      "source": "2026-12-26"
+    }
+  ]
+}

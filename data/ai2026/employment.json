@@ -1,0 +1,18 @@
+{
+  "id": "employment-by-exposure",
+  "title": "The employment gap was wider for younger workers",
+  "subtitle": "Change in employment in the same US firms, May 2025 to May 2026, by age and occupational exposure to AI",
+  "note": "The most and least exposed groups are the top and bottom fifths of occupations by tasks AI could do. Exposure is not measured adoption. The ADP sample does not represent all US employment or establish causation.",
+  "credit": "Source: Stanford Digital Economy Lab and ADP Research, AI Economic Indicators: June 2026 Update, Fig. 1",
+  "as_of": "2026-05-31",
+  "columns": ["ages", "exposure", "employment_change_pct"],
+  "sources": {
+    "adp": ["Stanford Digital Economy Lab, Fig. 1", "https://digitaleconomy.stanford.edu/app/uploads/2026/08/ai_economic_indicators_june_2026_update.pdf"]
+  },
+  "rows": [
+    {"ages":"22–25","exposure":"Most exposed","employment_change_pct":-4.8,"source":"adp"},
+    {"ages":"22–25","exposure":"Least exposed","employment_change_pct":-1.2,"source":"adp"},
+    {"ages":"All ages","exposure":"Most exposed","employment_change_pct":-0.5,"source":"adp"},
+    {"ages":"All ages","exposure":"Least exposed","employment_change_pct":0.2,"source":"adp"}
+  ]
+}

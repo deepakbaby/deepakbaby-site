@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { scaleLog, scaleTime } from 'd3-scale';
 import { line, curveStepAfter } from 'd3-shape';
 import { Resvg } from '@resvg/resvg-js';
+import { weekly, topics } from './weekly.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '../..');
@@ -329,7 +330,7 @@ function funding(data, c, layout) {
   return { w: W, h: data.rows.length * row - (small ? 14 : 36), body: s };
 }
 
-// ---------- chart 12: safety incidents and government actions ----------
+// Safety and releases, or the standalone pacing chronology.
 function safety(data, c, layout) {
   const heads = data.heads ?? ['What happened at the labs', 'What governments did'], keys = data.keys ?? ['Labs', 'Governments'];
   const small = layout === 'narrow', W = small ? 420 : 1480, row = small ? 48 : 49, top = small ? 38 : 52, mid = W / 2;
@@ -338,11 +339,11 @@ function safety(data, c, layout) {
   const x = small ? 6 : mid, end = top + data.rows.length * row;
   s += small ? `<line x1="${x}" x2="${x}" y1="${top}" y2="${end - 26}" stroke="${c.grid}" stroke-width="2"/>` : '';
   data.rows.forEach((r, i) => {
-    const y = top + i * row, lab = r.side === 'lab' || r.side === 'call', col = lab ? c.amber : c.blue;
+    const y = top + i * row, left = r.side === 'safety' || r.side === 'call', col = left ? c.amber : c.blue;
     let g;
     if (small) g = `<circle cx="${x}" cy="${y + 6}" r="5" fill="${col}"/>` + text(20, y + 10, nice(r.date), { size: 12, fill: c.muted }) + para(76, y + 10, r.event, 46, 17, { size: 13, w: 600, fill: c.ink });
     else g = `<rect x="${mid - 44}" y="${y - 2}" width="88" height="30" rx="15" fill="${c.panel}"/>` + text(mid, y + 19, nice(r.date), { size: 16, w: 600, fill: c.ink, anchor: 'middle' }) +
-      `<circle cx="${lab ? mid - 60 : mid + 60}" cy="${y + 13}" r="6" fill="${col}"/>` + text(lab ? mid - 80 : mid + 80, y + 20, r.event, { size: 20, w: 600, fill: c.ink, anchor: lab ? 'end' : 'start' });
+      `<circle cx="${left ? mid - 60 : mid + 60}" cy="${y + 13}" r="6" fill="${col}"/>` + text(left ? mid - 80 : mid + 80, y + 20, r.event, { size: 20, w: 600, fill: c.ink, anchor: left ? 'end' : 'start' });
     s += tip(`${nice(r.date)}: ${r.event}`, g);
   });
   return { w: W, h: end - 14, body: s };
@@ -433,6 +434,88 @@ function energy(data, c, layout) {
   return { w: W, h: base + (small ? 28 : 42), body: s };
 }
 
+// ---------- agent traffic ----------
+const monthLabel = month => day(`${month}-01`).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+function traffic(data, c, layout) {
+  const small = layout === 'narrow', w = small ? 420 : 1480, h = small ? 280 : 630;
+  const left = small ? 42 : 90, right = w - (small ? 102 : 248), base = h - (small ? 36 : 66);
+  const fs = small ? 13 : 25, x = i => left + i * (right - left) / (data.rows.length - 1);
+  const y = v => base - v / 100 * (base - fs);
+  let body = '';
+  for (const v of [0, 25, 50, 75, 100]) {
+    body += `<line x1="${left}" x2="${right}" y1="${y(v)}" y2="${y(v)}" stroke="${c.grid}" stroke-width="2"/>` +
+      text(left - 8, y(v) + fs / 3, `${v}%`, { size: fs, fill: c.muted, anchor: 'end' });
+  }
+  const series = [['tokens_pct', 'Tokens', c.blue], ['spend_pct', 'Spend', c.amber], ['generations_pct', 'Generations', c.ink]];
+  for (const [field, label, color] of series) {
+    const path = line().x((r, i) => x(i)).y(r => y(r[field]))(data.rows);
+    const end = data.rows.at(-1)[field];
+    body += `<path d="${path}" fill="none" stroke="${color}" stroke-width="${small ? 3 : 6}"/>` +
+      text(right + fs, y(end) - fs / 4, label, { size: fs, w: 600, fill: c.ink }) +
+      text(right + fs, y(end) + fs, `${end}%`, { size: fs, w: 700, fill: c.ink });
+  }
+  data.rows.forEach((r, i) => {
+    if (!small || i % 3 === 0 || i === data.rows.length - 1) {
+      body += text(x(i), base + fs * 2, monthLabel(r.month), { size: fs, fill: c.muted, anchor: 'middle' });
+    }
+    const step = x(1) - x(0);
+    body += tip(`${r.month}: ${series.map(([field, label]) => `${label} ${r[field]}%`).join(', ')}`,
+      `<rect x="${x(i) - step / 2}" y="0" width="${step}" height="${base}" fill="transparent"/>` +
+      series.map(([field, , color]) => `<circle cx="${x(i)}" cy="${y(r[field])}" r="${small ? 3 : 7}" fill="${color}"/>`).join(''));
+  });
+  return { w, h, body };
+}
+
+// ---------- employment by exposure ----------
+function employment(data, c, layout) {
+  const small = layout === 'narrow', w = small ? 420 : 1480, row = small ? 42 : 105;
+  const zero = w * 0.82, fs = small ? 14 : 27, groupGap = fs * 2;
+  let body = '';
+  data.rows.forEach((r, i) => {
+    const v = r.employment_change_pct, change = `${v > 0 ? '+' : ''}${v}%`;
+    const y = row * (i + 0.5) + groupGap * (1 + Math.floor(i / 2)), end = zero + v * w * 0.08;
+    if (i % 2 === 0) {
+      body += text(0, y - row / 2 - 6, r.ages === 'All ages' ? r.ages : `Ages ${r.ages}`, { size: fs, w: 700, fill: c.ink }) +
+        `<line x1="${zero}" x2="${zero}" y1="${y - row / 2}" y2="${y + row * 1.5}" stroke="${c.muted}" stroke-width="2"/>`;
+    }
+    body += tip(`${r.ages}, ${r.exposure.toLowerCase()}: ${change} year over year`,
+      text(0, y + fs / 3, r.exposure, { size: fs, fill: c.ink }) +
+      `<rect x="${Math.min(zero, end)}" y="${y - row * 0.3}" width="${Math.abs(end - zero)}" height="${row * 0.6}" fill="${i % 2 ? c.ctx : c.blue}"/>` +
+      text(end + Math.sign(v) * fs / 2, y + fs / 3, change, { size: fs, w: 700, fill: c.ink, anchor: v < 0 ? 'end' : 'start' }));
+  });
+  return { w, h: row * data.rows.length + groupGap * 2, body };
+}
+
+// ---------- AI Weekly: stack shares by publication month; keep the issue counts in the CSV ----------
+function coverage(data, c, layout) {
+  const small = layout === 'narrow', w = small ? 420 : 1480, row = small ? 39 : 56, top = small ? 64 : 68;
+  const fs = small ? 14 : 24, left = small ? 41 : 92, right = w - (small ? 38 : 112);
+  const colors = ['#256a9f', '#38786e', '#74589a', '#576579', '#a85819'];
+  const labels = topics.map(t => t[0].toUpperCase() + t.slice(1));
+  let body = labels.map((label, i) => {
+    const x = small ? (i % 3) * 139 : i * 265, y = fs + (small && i > 2 ? 25 : 0);
+    return `<rect x="${x}" y="${y - fs + 2}" width="${fs}" height="${fs}" rx="3" fill="${colors[i]}"/>` +
+      text(x + fs + 7, y, label, { size: fs, fill: c.ink });
+  }).join('');
+  body += text(w - 1, top - 6, small ? 'Total' : 'Stories', { size: fs, fill: c.muted, anchor: 'end' });
+  const months = Object.entries(Object.groupBy(data.rows, r => r.date.slice(0, 7)));
+  months.forEach(([month, rows], i) => {
+    const sum = field => rows.reduce((n, r) => n + r[field], 0);
+    const total = sum('stories'), y = top + row * i, baseline = y + row * 0.4 + fs / 3;
+    let x = left;
+    body += text(0, baseline, monthLabel(month), { size: fs, w: 600, fill: c.ink }) +
+      text(w - 1, baseline, total, { size: fs, fill: c.muted, anchor: 'end' });
+    topics.forEach((topic, j) => {
+      const n = sum(topic), width = (right - left) * n / total, pct = `${Math.round(100 * n / total)}%`;
+      body += tip(`${monthLabel(month)}, ${labels[j]}: ${n} of ${total} stories (${pct})`,
+        `<rect x="${x}" y="${y}" width="${width}" height="${row * 0.8}" fill="${colors[j]}" stroke="${c.bg}" stroke-width="1"/>` +
+        text(x + width / 2, baseline, pct, { size: Math.min(fs, width / 2.25), w: 600, fill: '#fff', anchor: 'middle' }));
+      x += width;
+    });
+  });
+  return { w, h: top + row * months.length, body };
+}
+
 // ---------- output ----------
 const FONT = "Inter, -apple-system, 'Segoe UI', sans-serif";
 function check(d) {
@@ -458,8 +541,9 @@ const png = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: 3200 }, fon
 const csv = (d) => [[...d.columns, 'source_url'], ...d.rows.map((r) => [...d.columns.map((k) => r[k] ?? ''), d.sources[r.source][1]])]
   .map((r) => r.map((v) => (/[",\n]/.test(v) ? `"${String(v).replaceAll('"', '""')}"` : v)).join(',')).join('\n') + '\n';
 
-for (const [file, render] of [['releases', releases], ['frontier', frontier], ['params', params], ['licenses', licenses], ['prices', prices], ['value', value], ['users', users], ['capex', capex], ['funding', funding], ['deals', deals], ['safety', safety], ['maths', maths], ['jobs', jobs], ['year', year], ['agents', agents], ['energy', energy], ['pacing', safety]]) {
-  const d = JSON.parse(readFileSync(join(root, 'data/ai2026', `${file}.json`), 'utf8'));
+const charts = { releases, frontier, params, licenses, prices, value, users, capex, funding, deals, safety, maths, jobs, year, agents, energy, pacing: safety, traffic, employment, weekly: coverage };
+for (const [file, render] of Object.entries(charts)) {
+  const d = file === 'weekly' ? weekly(root) : JSON.parse(readFileSync(join(root, 'data/ai2026', `${file}.json`), 'utf8'));
   check(d);
   for (const l of ['wide', 'narrow']) writeFileSync(join(inlineDir, `${d.id}-${l}.svg`), inline(d, render, l));
   const light = slide(d, render, LIGHT);

@@ -1,6 +1,6 @@
 {
  "id": "model-releases",
- "title": "AI labs released twice as many models in Q3 as in Q1",
+ "title": "Epoch tracked twice as many releases in Q3 as in Q1",
  "subtitle": "2026 models tracked by Epoch AI, by lab and release date",
  "note": "Counts the 111 models Epoch AI has scored, leaving out quantized and hosted duplicates. Smaller or unscored releases are missing, so treat counts as a guide to pace.",
  "credit": "Source: Epoch AI, Epoch Capabilities Index (CC BY), accessed 29 Dec 2026; open-weight status checked on Hugging Face",

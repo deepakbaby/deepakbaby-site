@@ -254,7 +254,7 @@
    "date": "2026-09-08",
    "who": "OpenAI",
    "event": "Navier–Stokes claim",
-   "detail": "Experts are still checking it",
+   "detail": "Written proof later questioned",
    "source": "s19"
   },
   {
@@ -288,8 +288,8 @@
   {
    "date": "2026-11-20",
    "who": "Anthropic",
-   "event": "Riemann hypothesis proof",
-   "detail": "Made with Claude",
+   "event": "Riemann proof claim",
+   "detail": "Formal checks confirmed",
    "source": "s24"
   },
   {
@@ -309,15 +309,15 @@
   {
    "date": "2026-12-19",
    "who": "OpenAI",
-   "event": "A third Millennium proof",
+   "event": "A third proof claim",
    "detail": "Expert review has just begun",
    "source": "s27"
   },
   {
    "date": "2026-12-21",
    "who": "Government",
-   "event": "Congress tightens chip rules",
-   "detail": "To keep top AI chips from China",
+   "event": "Congress passes chip bill",
+   "detail": "To limit exports to China",
    "source": "s28"
   }
  ],

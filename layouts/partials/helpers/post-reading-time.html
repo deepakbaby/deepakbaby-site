@@ -1,0 +1,7 @@
+{{- /* Hugo counts both chart layouts and the collapsed data tables as prose. */ -}}
+{{- $minutes := .ReadingTime -}}
+{{- if .HasShortcode "ai-chart" -}}
+  {{- $prose := .Content | replaceRE `(?s)<figure class="aic".*?</figure>` "" | plainify -}}
+  {{- $minutes = math.Ceil (div (countwords $prose) 213.0) | int -}}
+{{- end -}}
+{{- return $minutes -}}

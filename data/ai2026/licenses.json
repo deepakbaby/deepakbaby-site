@@ -1,6 +1,6 @@
 {
  "id": "open-weight-licenses",
- "title": "China released two-thirds of the year’s open-weight models",
+ "title": "Chinese labs released 29 of the 44 open models tracked by Epoch",
  "subtitle": "Open-weight models released in 2026, by country of the lab and license type",
  "note": "Covers open-weight models scored by Epoch AI. “Standard” means Apache 2.0, MIT or OpenMDW. “Custom” covers every other license, including modified MIT, and terms vary widely.",
  "credit": "Sources: license fields on Hugging Face; model list from Epoch AI (CC BY), checked 29 Dec 2026",
